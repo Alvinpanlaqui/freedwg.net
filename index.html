@@ -303,13 +303,20 @@
             </div>
         </div>
 
-        <!-- Technical Drafting & Implementation Guide (Unique per Block) -->
-        <section id="subpage-tech-guide" class="mt-10 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-            <div class="border-b border-slate-800 pb-4">
-                <span class="text-[11px] uppercase font-bold tracking-wider text-accent-blue bg-accent-blue/10 px-3 py-1 rounded-full border border-accent-blue/20">Drafting & Standards Guide</span>
-                <h2 id="subpage-guide-heading" class="text-lg sm:text-xl font-extrabold text-white mt-3">CAD Integration, Layer Setup & Plotting Specifications</h2>
+        <!-- Block-Specific Frequently Asked Questions (FAQs) Section -->
+        <section id="subpage-faq-section" class="mt-10 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+            <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <span class="text-[11px] uppercase font-bold tracking-wider text-accent-blue bg-accent-blue/10 px-3 py-1 rounded-full border border-accent-blue/20">Block Technical FAQs</span>
+                    <h2 id="subpage-faq-heading" class="text-lg sm:text-xl font-extrabold text-white mt-3">Frequently Asked Questions</h2>
+                </div>
+                <span id="subpage-faq-badge" class="text-xs text-slate-400 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl shrink-0">
+                    <i class="fa-solid fa-layer-group text-accent-amber mr-1"></i> DWG Support & Specs
+                </span>
             </div>
-            <div id="subpage-guide-content" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+
+            <!-- Accordion Container Populated Dynamically per Block -->
+            <div id="subpage-faq-list" class="space-y-3">
             </div>
         </section>
 
@@ -2515,6 +2522,151 @@
             }).join('');
         }
 
+
+        function generateBlockFaqs(item) {
+            const cleanTitle = item.title.replace(/\s*\|\s*.*$/, '').trim();
+            const tagsList = (item.tags && item.tags.length) ? item.tags.join(', ') : item.category;
+            const primaryTag = (item.tags && item.tags[0]) ? item.tags[0] : item.category;
+
+            const disciplineGuidance = {
+                Architecture: {
+                    layers: "AIA architectural layers (A-WALL, A-DOOR, A-GLAZ, A-FLOR, and A-ANNO) with properties set to BYLAYER",
+                    codeCheck: "local building egress widths, accessibility clearances, room area minimums, and fire-rated wall assemblies"
+                },
+                Structural: {
+                    layers: "structural detailing layers (S-CONC, S-REBR, S-FNDN, and S-DIMS) aligned with ACI 318 / AS 3600 conventions",
+                    codeCheck: "concrete compressive strength grades, minimum clear cover tolerances, rebar lap splice lengths, and site geotechnical reports"
+                },
+                Plumbing: {
+                    layers: "sanitary and hydraulic MEP layers (P-SANR-PIPE, P-DOMW-PIPE, P-STRM-PIPE, and P-EQPM)",
+                    codeCheck: "invert elevations, minimum 1% to 2% gravity drainage slopes, trap-seal protection, and pipe diameters per UPC/IPC standards"
+                },
+                Mechanical: {
+                    layers: "HVAC and mechanical piping layers (M-HVAC-PIPE, M-HVAC-EQPM, M-HVAC-DUCT, and M-ANNO)",
+                    codeCheck: "refrigerant line sizing, condensate drain slopes, acoustic vibration isolation, and equipment manufacturer submittals"
+                },
+                Electrical: {
+                    layers: "IEEE/IEC electrical schematic layers (E-POWR, E-LITE, E-SYMB, and E-ANNO)",
+                    codeCheck: "overcurrent breaker ratings, conductor sizing, grounding electrode connections, and balanced panel load schedules"
+                },
+                Landscape: {
+                    layers: "site and botanical layers (L-PLNT-TREE, L-PLNT-SHRB, L-HARD-PAVE, and L-ANNO)",
+                    codeCheck: "planting spacing, root-ball clearances from underground utilities, and positive surface drainage slopes"
+                },
+                Roofing: {
+                    layers: "roof framing and weatherproofing layers (S-ROOF, A-ROOF-FLSH, and A-ANNO)",
+                    codeCheck: "minimum roof slope requirements for the specified cladding profile, gutter downspout capacities, and wind-uplift fastener spacing"
+                },
+                Details: {
+                    layers: "construction detailing layer A-DETL with separated lineweights for substrates, fasteners, finishes, and leaders",
+                    codeCheck: "material gauges, weld sizes, anchor embedment depths, and waterproofing flashing overlaps prior to shop fabrication"
+                },
+                Furniture: {
+                    layers: "interior space-planning layer A-FURN drawn at true 1:1 metric scale",
+                    codeCheck: "ADA wheelchair turning radii, workstation ergonomics, and clear egress aisle widths"
+                },
+                Vehicles: {
+                    layers: "site transportation entourage layer C-SITE-VEHC in orthographic plan and elevation views",
+                    codeCheck: "municipal parking stall dimensions, aisle backing clearances, and swept-path turning radii"
+                },
+                Industrial: {
+                    layers: "industrial facility layers (I-EQPM, S-FNDN, and C-SITE) separating equipment pads and operational zones",
+                    codeCheck: "equipment dead/live loads, utility hookups, biosecurity/safety clearances, and manufacturer installation manuals"
+                }
+            };
+
+            const spec = disciplineGuidance[item.category] || {
+                layers: "standard CAD discipline layers with properties assigned BYLAYER for clean monochrome CTB plotting",
+                codeCheck: "project-specific engineering calculations and local municipal building codes"
+            };
+
+            return [
+                {
+                    q: `What specific CAD elements are included in the "${cleanTitle}" DWG file?`,
+                    a: `This ${item.category} drawing (${item.fileSize}) includes verified 2D vector geometry covering ${tagsList}. All entities are audited for zero-length lines and organized so you can copy, explode, or XREF individual components like ${primaryTag} directly into your project sheets.`
+                },
+                {
+                    q: `What scale and drawing units are used in this ${item.category} CAD block?`,
+                    a: `The "${cleanTitle}" block is drafted at true 1:1 metric scale (millimeters/meters) and formatted for crisp plotting on 1:20, 1:50, and 1:100 construction sheets. When inserting into an imperial (feet/inches) drawing, set your AutoCAD INSUNITS or apply a 0.03937 (mm to inches) scale factor.`
+                },
+                {
+                    q: `Which AutoCAD versions and CAD programs can open this ${item.fileSize} DWG file?`,
+                    a: `This file is saved in standard AutoCAD DWG format compatible with AutoCAD 2004 through AutoCAD 2026, AutoCAD LT, Civil 3D, BricsCAD, ZWCAD, DraftSight, and LibreCAD/QCAD (via DWG import) without requiring third-party plugins.`
+                },
+                {
+                    q: `How are layers and lineweights organized in this ${item.category} drawing?`,
+                    a: `Entities are structured onto ${spec.layers}. Keeping properties assigned BYLAYER ensures that your office CTB or STB monochrome plot style table renders clear visual hierarchy between primary outlines, hatching, and dimension callouts.`
+                },
+                {
+                    q: `Can I use and modify "${cleanTitle}" for commercial or permit construction drawings?`,
+                    a: `Yes—all FREEDWG blocks are free to download, customize, and integrate into residential, commercial, and academic projects. Before issuing permit or construction sets, always verify ${spec.codeCheck}.`
+                }
+            ];
+        }
+
+        window.toggleFaqAccordion = function(index) {
+            const answerEl = document.getElementById(`faq-answer-${index}`);
+            const iconEl = document.getElementById(`faq-icon-${index}`);
+            const btnEl = answerEl ? answerEl.previousElementSibling : null;
+            if (!answerEl || !iconEl) return;
+
+            const isHidden = answerEl.classList.contains('hidden');
+            answerEl.classList.toggle('hidden', !isHidden);
+            iconEl.classList.toggle('rotate-180', isHidden);
+            if (btnEl) btnEl.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        };
+
+        function renderBlockFaqs(item) {
+            const headingEl = document.getElementById('subpage-faq-heading');
+            const badgeEl = document.getElementById('subpage-faq-badge');
+            const listEl = document.getElementById('subpage-faq-list');
+            if (!listEl) return;
+
+            const cleanTitle = item.title.replace(/\s*\|\s*.*$/, '').trim();
+            if (headingEl) {
+                headingEl.textContent = `FAQs: ${cleanTitle}`;
+            }
+            if (badgeEl) {
+                badgeEl.innerHTML = `<i class="fa-solid fa-layer-group text-accent-amber mr-1"></i> ${item.category} • ${item.fileSize}`;
+            }
+
+            const faqs = generateBlockFaqs(item);
+
+            listEl.innerHTML = faqs.map((faq, idx) => `
+                <div class="bg-slate-950 border border-slate-800/90 rounded-2xl overflow-hidden transition-colors hover:border-slate-700">
+                    <button type="button" onclick="toggleFaqAccordion(${idx})" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-xs sm:text-sm font-bold text-white leading-snug">${faq.q}</span>
+                        <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 shrink-0">
+                            <i id="faq-icon-${idx}" class="fa-solid fa-chevron-down text-xs transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}"></i>
+                        </span>
+                    </button>
+                    <div id="faq-answer-${idx}" class="px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3 ${idx === 0 ? '' : 'hidden'}">
+                        ${faq.a}
+                    </div>
+                </div>
+            `).join('');
+
+            let faqSchemaEl = document.getElementById('block-faq-schema');
+            if (!faqSchemaEl) {
+                faqSchemaEl = document.createElement('script');
+                faqSchemaEl.id = 'block-faq-schema';
+                faqSchemaEl.type = 'application/ld+json';
+                document.head.appendChild(faqSchemaEl);
+            }
+            faqSchemaEl.textContent = JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": faqs.map(f => ({
+                    "@type": "Question",
+                    "name": f.q,
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": f.a
+                    }
+                }))
+            });
+        }
+
         function renderSubpage(id) {
             const item = dwgDatabase.find(i => i.id === id);
             if (!item) {
@@ -2534,43 +2686,7 @@
 
             updateSeoMeta({ title: pageTitle, description: pageDesc, url: pageUrl, type: "article" });
 
-            const guideHeading = document.getElementById("subpage-guide-heading");
-            const guideContent = document.getElementById("subpage-guide-content");
-            if (guideHeading) {
-                guideHeading.textContent = `Technical Specifications & CAD Integration: ${item.title}`;
-            }
-            if (guideContent) {
-                const layerMap = {
-                    Architecture: "A-WALL, A-DOOR, A-FLOR, A-ANNO",
-                    Structural: "S-CONC, S-REBR, S-GRID, S-DIMS",
-                    Electrical: "E-POWR, E-LITE, E-SYMB, E-ANNO",
-                    Mechanical: "M-HVAC, M-PIPE, M-EQPM, M-ANNO",
-                    Plumbing: "P-SANR, P-DOMW, P-STRM, P-EQPM",
-                    Landscape: "L-PLNT, L-HARD, L-SITE, L-ANNO",
-                    Furniture: "A-FURN, A-AREA, A-ANNO",
-                    Vehicles: "C-SITE-VEHC, C-PRKG, C-ANNO",
-                    Details: "A-DETL, A-MATL, A-HATC, A-ANNO",
-                    Roofing: "A-ROOF, S-ROOF, A-FLSH, A-ANNO",
-                    Industrial: "I-EQPM, S-FNDN, I-ZONE, I-ANNO"
-                };
-                const layers = layerMap[item.category] || "G-ANNO, G-DETL";
-                const tagBadges = item.tags.map(t => `<code class="mr-1">${t}</code>`).join(" ");
-
-                guideContent.innerHTML = `
-                    <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-5">
-                        <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-layer-group text-accent-blue"></i> Discipline & Layer Mapping</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Discipline: <strong class="text-slate-200">${item.category}</strong> (${item.fileSize}). Recommended AIA layer set: <code>${layers}</code> with entity properties set to <code>BYLAYER</code> and insertion units set to Metric (mm/m).</p>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-5">
-                        <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-tags text-accent-amber"></i> Included Drawing Elements</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Indexed components in this DWG file: ${tagBadges}. Audited for clean vector polylines and compatibility across AutoCAD 2004–2026, BricsCAD, and ZWCAD.</p>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-5">
-                        <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-emerald-400"></i> Pre-Construction Verification</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Verify dimensions, member sizes, pipe slopes, and code clearances against local building regulations and stamped engineering calculations prior to construction issue.</p>
-                    </div>
-                `;
-            }
+            renderBlockFaqs(item);
 
             document.getElementById("subpage-breadcrumb-cat").textContent = item.category;
             document.getElementById("subpage-breadcrumb-cat").setAttribute("onclick", `navigateTo('?category=${encodeURIComponent(item.category)}'); return false;`);
@@ -2993,6 +3109,9 @@
                 renderSubpage(blockId);
                 return;
             }
+
+            const existingFaqSchema = document.getElementById('block-faq-schema');
+            if (existingFaqSchema) existingFaqSchema.remove();
 
             if (articleSlug) {
                 renderArticleSubpage(articleSlug);
