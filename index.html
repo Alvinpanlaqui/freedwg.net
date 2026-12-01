@@ -2696,14 +2696,14 @@
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '');
 
-    function setRoute(route) {
-        if (route && window.location.hash !== route) {
-            history.pushState(null, '', route);
+    function setRoute(hash) {
+        if (hash && window.location.hash !== hash) {
+            history.pushState(null, '', hash);
         }
     }
 
     function clearRoute(fallback = '#catalog') {
-        if (window.location.hash.startsWith('#route/')) {
+        if (window.location.hash && window.location.hash !== fallback) {
             history.pushState(null, '', fallback);
         }
         document.title = 'FREEDWG - Free Professional CAD Drawings, Blocks & Blueprints';
@@ -2711,7 +2711,7 @@
         if (canonical) canonical.href = 'https://freedwg.net/';
     }
 
-    // 1. Sync all CAD Block cards in #dwg-grid -> #route/block/<id>-<slug>
+    // 1. Sync all CAD Block cards in #dwg-grid -> #<id>-<title-slug>
     function syncDwgGridRoutes() {
         const grid = document.getElementById('dwg-grid');
         if (!grid || typeof dwgDatabase === 'undefined') return;
@@ -2724,7 +2724,7 @@
             const item = dwgDatabase.find(b => b.title.trim() === titleEl.textContent.trim());
             if (!item) return;
 
-            const route = `#route/block/${item.id}-${slugify(item.title)}`;
+            const route = `#${item.id}-${slugify(item.title)}`;
             card.dataset.routeReady = 'true';
             card.dataset.route = route;
             card.id = `block-card-${item.id}`;
@@ -2739,7 +2739,7 @@
             if (!card.querySelector(`a[href="${route}"]`)) {
                 const link = document.createElement('a');
                 link.href = route;
-                link.textContent = `#route/block/${item.id}`;
+                link.textContent = `#${item.id}-${slugify(item.title).slice(0, 24)}...`;
                 link.className = 'inline-block mt-2 text-[11px] font-mono text-accent-blue hover:underline';
                 link.onclick = function (e) {
                     e.preventDefault();
@@ -2751,7 +2751,7 @@
         });
     }
 
-    // 2. Sync all Blog cards in #blog-grid -> #route/blog/<slug>
+    // 2. Sync all Blog cards in #blog-grid -> #<article-slug>
     function syncBlogGridRoutes() {
         const blogGrid = document.getElementById('blog-grid');
         if (!blogGrid || typeof blogArticlesDatabase === 'undefined') return;
@@ -2764,7 +2764,7 @@
             const article = blogArticlesDatabase.find(a => a.title.trim() === titleEl.textContent.trim());
             if (!article) return;
 
-            const route = `#route/blog/${article.slug}`;
+            const route = `#${article.slug}`;
             card.dataset.routeReady = 'true';
             card.dataset.route = route;
 
@@ -2790,7 +2790,7 @@
         });
     }
 
-    // 3. Sync Category Filter buttons & Footer Category links -> #route/category/<slug>
+    // 3. Sync Category Filter buttons & Footer Category links -> #<category-slug>
     function syncCategoryRoutes() {
         const filters = document.getElementById('category-filters');
         if (filters) {
@@ -2799,9 +2799,7 @@
                 const label = btn.textContent.replace(/\(\d+\)/g, '').trim();
                 if (!label) return;
                 const catSlug = slugify(label);
-                const route = catSlug === 'all' || catSlug === 'all-blocks'
-                    ? '#route/category/all'
-                    : `#route/category/${catSlug}`;
+                const route = catSlug === 'all' || catSlug === 'all-blocks' ? '#all' : `#${catSlug}`;
 
                 btn.dataset.routeReady = 'true';
                 btn.dataset.route = route;
@@ -2809,54 +2807,31 @@
             });
         }
 
-        // Also update footer category <a> links
         document.querySelectorAll('footer a[onclick*="filterByCategory"]').forEach(a => {
             const label = a.textContent.trim();
             if (label) {
-                a.setAttribute('href', `#route/category/${slugify(label)}`);
+                a.setAttribute('href', `#${slugify(label)}`);
             }
         });
     }
 
-    // Wrap filterByCategory if defined globally so any category selection updates #route/category/<slug>
     const origFilterByCategory = window.filterByCategory;
     if (typeof origFilterByCategory === 'function') {
         window.filterByCategory = function (category, ...args) {
             origFilterByCategory.apply(this, [category, ...args]);
             if (category) {
-                setRoute(`#route/category/${slugify(category)}`);
+                setRoute(`#${slugify(category)}`);
             }
         };
     }
 
-    // 4. Sync Header & Footer Nav Links -> #route/<page>
-    function syncNavRoutes() {
-        const pageMap = {
-            '#about': '#route/about',
-            '#contact': '#route/contact',
-            '#privacy': '#route/privacy',
-            '#terms': '#route/terms',
-            '#catalog': '#route/library',
-            '#shortcuts-section': '#route/shortcuts',
-            '#blog-section': '#route/blog',
-            '#cad-sandbox-section': '#route/sandbox'
-        };
-        document.querySelectorAll('a[href]').forEach(a => {
-            if (a.getAttribute('onclick')?.includes('filterByCategory')) return;
-            const href = a.getAttribute('href');
-            if (pageMap[href]) {
-                a.setAttribute('href', pageMap[href]);
-            }
-        });
-    }
-
-    // 5. Wrap Modals to Push & Clear #route/...
+    // 4. Wrap Modals to Push & Clear #<name>
     const origOpenImageModal = window.openImageModal;
     window.openImageModal = function (id, ...args) {
         if (typeof origOpenImageModal === 'function') origOpenImageModal.apply(this, [id, ...args]);
         const item = (typeof dwgDatabase !== 'undefined' ? dwgDatabase : []).find(b => b.id === id);
         if (item) {
-            const route = `#route/block/${item.id}-${slugify(item.title)}`;
+            const route = `#${item.id}-${slugify(item.title)}`;
             setRoute(route);
             document.title = `${item.title} | FREEDWG`;
             const canonical = document.getElementById('meta-canonical');
@@ -2875,7 +2850,7 @@
         if (typeof origOpenArticleModal === 'function') origOpenArticleModal.apply(this, [slug, ...args]);
         const article = (typeof blogArticlesDatabase !== 'undefined' ? blogArticlesDatabase : []).find(a => a.slug === slug);
         if (article) {
-            setRoute(`#route/blog/${article.slug}`);
+            setRoute(`#${article.slug}`);
             document.title = `${article.title} | FREEDWG`;
         }
     };
@@ -2889,7 +2864,7 @@
     const origOpenPageModal = window.openPageModal;
     window.openPageModal = function (page, ...args) {
         if (typeof origOpenPageModal === 'function') origOpenPageModal.apply(this, [page, ...args]);
-        if (page) setRoute(`#route/${slugify(page)}`);
+        if (page) setRoute(`#${slugify(page)}`);
     };
 
     const origClosePageModal = window.closePageModal;
@@ -2901,7 +2876,7 @@
     const origOpenRequestModal = window.openRequestModal;
     window.openRequestModal = function (...args) {
         if (typeof origOpenRequestModal === 'function') origOpenRequestModal.apply(this, args);
-        setRoute('#route/request-cad');
+        setRoute('#request-cad');
     };
 
     const origCloseRequestModal = window.closeRequestModal;
@@ -2910,45 +2885,54 @@
         clearRoute('#top');
     };
 
-    // 6. Resolve any #route/... URL on initial page load & Back/Forward navigation
+    // 5. Resolve any #<name> URL on initial page load & Back/Forward navigation
     function handleAllRoutes() {
         const hash = window.location.hash || '';
-        if (!hash.startsWith('#route/')) return;
+        if (!hash || hash === '#') return;
 
-        const path = hash.replace('#route/', '');
+        const name = hash.slice(1); // strip leading '#'
 
-        if (path.startsWith('block/')) {
-            const id = parseInt(path.replace('block/', '').split('-')[0], 10);
-            if (!isNaN(id) && typeof window.openImageModal === 'function') window.openImageModal(id);
-        } else if (path.startsWith('blog/')) {
-            const slug = path.replace('blog/', '');
-            if (slug && typeof window.openArticleModal === 'function') window.openArticleModal(slug);
-        } else if (path.startsWith('category/')) {
-            const catSlug = path.replace('category/', '');
-            const filters = document.getElementById('category-filters');
-            if (filters) {
-                const matchBtn = Array.from(filters.querySelectorAll('button')).find(b => {
-                    const labelSlug = slugify(b.textContent.replace(/\(\d+\)/g, '').trim());
-                    return labelSlug === catSlug || (catSlug === 'all' && labelSlug.startsWith('all'));
-                });
-                if (matchBtn) {
-                    matchBtn.click();
-                    const catalogEl = document.getElementById('catalog');
-                    if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
-                }
+        // Check if it matches a CAD block (#<id>-<slug>)
+        const idMatch = name.match(/^(\d+)-/);
+        if (idMatch) {
+            const id = parseInt(idMatch[1], 10);
+            if (typeof window.openImageModal === 'function') {
+                window.openImageModal(id);
+                return;
             }
-        } else if (path === 'request-cad') {
-            if (typeof window.openRequestModal === 'function') window.openRequestModal();
-        } else if (['about', 'contact', 'privacy', 'terms'].includes(path)) {
-            if (typeof window.openPageModal === 'function') window.openPageModal(path);
-        } else if (path === 'library' && typeof scrollToSection === 'function') {
-            scrollToSection('catalog');
-        } else if (path === 'shortcuts' && typeof scrollToSection === 'function') {
-            scrollToSection('shortcuts-section');
-        } else if (path === 'blog' && typeof scrollToSection === 'function') {
-            scrollToSection('blog-section');
-        } else if (path === 'sandbox' && typeof scrollToSection === 'function') {
-            scrollToSection('cad-sandbox-section');
+        }
+
+        // Check if it matches a Blog article (#<slug>)
+        if (typeof blogArticlesDatabase !== 'undefined') {
+            const article = blogArticlesDatabase.find(a => a.slug === name);
+            if (article && typeof window.openArticleModal === 'function') {
+                window.openArticleModal(article.slug);
+                return;
+            }
+        }
+
+        // Check if it matches a Modal page (#about, #contact, #privacy, #terms, #request-cad)
+        if (name === 'request-cad' && typeof window.openRequestModal === 'function') {
+            window.openRequestModal();
+            return;
+        }
+        if (['about', 'contact', 'privacy', 'terms'].includes(name) && typeof window.openPageModal === 'function') {
+            window.openPageModal(name);
+            return;
+        }
+
+        // Check if it matches a Category filter (#architecture, #structural, #all, etc.)
+        const filters = document.getElementById('category-filters');
+        if (filters) {
+            const matchBtn = Array.from(filters.querySelectorAll('button')).find(b => {
+                const labelSlug = slugify(b.textContent.replace(/\(\d+\)/g, '').trim());
+                return labelSlug === name || (name === 'all' && labelSlug.startsWith('all'));
+            });
+            if (matchBtn) {
+                matchBtn.click();
+                const catalogEl = document.getElementById('catalog');
+                if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+            }
         }
     }
 
@@ -2956,7 +2940,6 @@
         syncDwgGridRoutes();
         syncBlogGridRoutes();
         syncCategoryRoutes();
-        syncNavRoutes();
     }
 
     ['dwg-grid', 'blog-grid', 'category-filters'].forEach(id => {
