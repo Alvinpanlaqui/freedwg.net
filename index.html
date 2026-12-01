@@ -2695,12 +2695,12 @@
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '');
-        return `#route/${item.id}-${slug}`;
+        return `#cadblocks/${item.id}-${slug}`;
     }
 
     function getBlockFromHash(hash = window.location.hash) {
-        if (!hash || !hash.startsWith('#route/')) return null;
-        const routeParam = hash.replace('#route/', '');
+        if (!hash || !hash.startsWith('#cadblocks/')) return null;
+        const routeParam = hash.replace('#cadblocks/', '');
         const blockId = parseInt(routeParam.split('-')[0], 10);
         return (typeof dwgDatabase !== 'undefined' ? dwgDatabase : []).find(b => b.id === blockId) || null;
     }
@@ -2724,7 +2724,8 @@
             card.id = `block-card-${item.id}`;
 
             card.querySelectorAll('a').forEach(a => {
-                if (!a.getAttribute('href') || a.getAttribute('href') === '#' || a.getAttribute('href').startsWith('#route')) {
+                const href = a.getAttribute('href');
+                if (!href || href === '#' || href.startsWith('#route') || href.startsWith('#cadblocks')) {
                     a.setAttribute('href', route);
                 }
             });
@@ -2732,7 +2733,7 @@
             if (!card.querySelector(`a[href="${route}"]`)) {
                 const badgeLink = document.createElement('a');
                 badgeLink.href = route;
-                badgeLink.textContent = `#route/${item.id}`;
+                badgeLink.textContent = `#cadblocks/${item.id}`;
                 badgeLink.className = 'inline-block mt-2 text-[11px] font-mono text-accent-blue hover:underline';
                 badgeLink.onclick = function (e) {
                     e.preventDefault();
@@ -2766,7 +2767,7 @@
         if (typeof origCloseImageModal === 'function') {
             origCloseImageModal.apply(this, args);
         }
-        if (window.location.hash.startsWith('#route/')) {
+        if (window.location.hash.startsWith('#cadblocks/')) {
             history.pushState(null, '', '#catalog');
         }
         document.title = 'FREEDWG - Free Professional CAD Drawings, Blocks & Blueprints';
@@ -2799,5 +2800,6 @@
     syncGridRoutes();
 })();
 </script>
+    
 </body>
 </html>
