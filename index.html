@@ -1486,38 +1486,6 @@
         let dwgDatabase = defaultDwgDatabase;
 
         const blogArticlesDatabase = [
-            // Generate a clean, URL-safe #route for every CAD block (e.g., #route/1-residential-landscape-and-site-plan)
-function getBlockRoute(item) {
-    const slug = item.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-    return `#route/${item.id}-${slug}`;
-}
-
-// Find a CAD block matching the current window.location.hash
-function getBlockFromHash(hash = window.location.hash) {
-    if (!hash || !hash.startsWith('#route/')) return null;
-    const routeParam = hash.replace('#route/', '');
-    const blockId = parseInt(routeParam.split('-')[0], 10);
-    return dwgDatabase.find(item => item.id === blockId) || null;
-}
-
-// Handle direct #route visits and browser Back/Forward navigation
-function handleBlockRouteChange() {
-    const matchedBlock = getBlockFromHash();
-    if (matchedBlock) {
-        openImageModal(matchedBlock.id, false); // false = avoid pushing duplicate history entry
-    } else {
-        const previewModal = document.getElementById('image-preview-modal');
-        if (previewModal && !previewModal.classList.contains('hidden')) {
-            closeImageModal(false);
-        }
-    }
-}
-
-window.addEventListener('hashchange', handleBlockRouteChange);
-window.addEventListener('DOMContentLoaded', handleBlockRouteChange);
             {
                 slug: "purge-heavy-autocad-dwg",
                 title: "How to Clean and Purge Heavy AutoCAD DWG Files",
