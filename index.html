@@ -2688,5 +2688,116 @@
             }
         });
     </script>
+    <script>
+(function () {
+    function getBlockRoute(item) {
+        const slug = item.title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        return `#route/${item.id}-${slug}`;
+    }
+
+    function getBlockFromHash(hash = window.location.hash) {
+        if (!hash || !hash.startsWith('#route/')) return null;
+        const routeParam = hash.replace('#route/', '');
+        const blockId = parseInt(routeParam.split('-')[0], 10);
+        return (typeof dwgDatabase !== 'undefined' ? dwgDatabase : []).find(b => b.id === blockId) || null;
+    }
+
+    function syncGridRoutes() {
+        const grid = document.getElementById('dwg-grid');
+        if (!grid || typeof dwgDatabase === 'undefined') return;
+
+        Array.from(grid.children).forEach(card => {
+            if (card.dataset.routeReady) return;
+            const titleEl = card.querySelector('h3');
+            if (!titleEl) return;
+
+            const titleText = titleEl.textContent.trim();
+            const item = dwgDatabase.find(b => b.title.trim() === titleText);
+            if (!item) return;
+
+            const route = getBlockRoute(item);
+            card.dataset.routeReady = 'true';
+            card.dataset.route = route;
+            card.id = `block-card-${item.id}`;
+
+            card.querySelectorAll('a').forEach(a => {
+                if (!a.getAttribute('href') || a.getAttribute('href') === '#' || a.getAttribute('href').startsWith('#route')) {
+                    a.setAttribute('href', route);
+                }
+            });
+
+            if (!card.querySelector(`a[href="${route}"]`)) {
+                const badgeLink = document.createElement('a');
+                badgeLink.href = route;
+                badgeLink.textContent = `#route/${item.id}`;
+                badgeLink.className = 'inline-block mt-2 text-[11px] font-mono text-accent-blue hover:underline';
+                badgeLink.onclick = function (e) {
+                    e.preventDefault();
+                    if (typeof openImageModal === 'function') openImageModal(item.id);
+                    else history.pushState(null, '', route);
+                };
+                (card.querySelector('.p-4, .p-5') || card).appendChild(badgeLink);
+            }
+        });
+    }
+
+    const origOpenImageModal = window.openImageModal;
+    window.openImageModal = function (id, ...args) {
+        if (typeof origOpenImageModal === 'function') {
+            origOpenImageModal.apply(this, [id, ...args]);
+        }
+        const item = (typeof dwgDatabase !== 'undefined' ? dwgDatabase : []).find(b => b.id === id);
+        if (item) {
+            const route = getBlockRoute(item);
+            if (window.location.hash !== route) {
+                history.pushState(null, '', route);
+            }
+            document.title = `${item.title} | FREEDWG`;
+            const canonical = document.getElementById('meta-canonical');
+            if (canonical) canonical.href = `https://freedwg.net/${route}`;
+        }
+    };
+
+    const origCloseImageModal = window.closeImageModal;
+    window.closeImageModal = function (...args) {
+        if (typeof origCloseImageModal === 'function') {
+            origCloseImageModal.apply(this, args);
+        }
+        if (window.location.hash.startsWith('#route/')) {
+            history.pushState(null, '', '#catalog');
+        }
+        document.title = 'FREEDWG - Free Professional CAD Drawings, Blocks & Blueprints';
+        const canonical = document.getElementById('meta-canonical');
+        if (canonical) canonical.href = 'https://freedwg.net/';
+    };
+
+    function handleHashRoute() {
+        const item = getBlockFromHash();
+        if (item && typeof window.openImageModal === 'function') {
+            window.openImageModal(item.id);
+        } else if (!item && typeof origCloseImageModal === 'function') {
+            const modal = document.getElementById('image-preview-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                origCloseImageModal();
+            }
+        }
+    }
+
+    const gridEl = document.getElementById('dwg-grid');
+    if (gridEl) {
+        new MutationObserver(syncGridRoutes).observe(gridEl, { childList: true });
+    }
+
+    window.addEventListener('hashchange', handleHashRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+        syncGridRoutes();
+        handleHashRoute();
+    });
+    syncGridRoutes();
+})();
+</script>
 </body>
 </html>
