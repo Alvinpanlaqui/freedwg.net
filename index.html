@@ -2105,1140 +2105,584 @@
                 date: "July 13, 2026",
                 summary: "Detail unitized curtain wall glass panels, structural silicone glazing joints, and aluminum extrusion tolerances for fabrication.",
                 content: `
-            <h2>From Architectural Concept to Shop Fabrication Drawings</h2>
-            <p>Modern unitized curtain walls are fabricated and glazed off-site in climate-controlled factories as complete floor-to-floor panels, then hoisted onto building slab edges via tower crane. Shop fabrication drawings must bridge architectural geometry with millimeter-accurate CNC extrusion machining schedules and glazing tolerances.</p>
-
-            <h2>Critical Detailing Parameters for Unitized Facade Panels</h2>
-            <ul>
-                <li><strong>Male-Female Stack & Mullion Interlocks:</strong> Detail dual EPDM wiper gaskets inside vertical split-mullion interlocks and horizontal stack joints to create a continuous pressure-equalized air and water barrier.</li>
-                <li><strong>Structural Silicone Glazing (SSG) Bite & Thickness:</strong> Specify exact structural silicone joint dimensions calculated from wind suction pressures and glass panel dimensions, paired with compatible setting blocks and backer rods.</li>
-                <li><strong>Three-Way Adjustable Slab Anchors:</strong> Detail serrated steel embed channels cast into slab edges with slotted hook-on brackets allowing ±25 mm vertical, lateral, and in-out field adjustment.</li>
-                <li><strong>Panel Tagging & BOM Integration:</strong> Assign unique panel IDs to geometric variations in parametric facades so fabrication tables link directly to CNC cutting lists.</li>
-            </ul>
-
-            <blockquote>Fabrication Tip: Always verify structural silicone compatibility with all adjacent EPDM gaskets and IGU edge seals via ASTM C1087 laboratory testing before issuing shop drawings.</blockquote>
-        
-                `
-            },
-            {
-                slug: "hydrologic-stormwater-runoff-modeling-and-retention-basins",
-                title: "Hydrologic Stormwater Runoff Modeling and Retention Basins",
-                category: "Civil Engineering",
-                readTime: "8 min read",
-                date: "July 14, 2026",
-                summary: "Calculate peak discharge rates using the Rational Method and design detention/retention basin outlet structures for site drainage.",
-                content: `
-            <h2>Calculating Peak Runoff Rates with the Rational Method</h2>
-            <p>Urban development replaces permeable soil and vegetation with impervious roofs, driveways, and parking lots, dramatically increasing both peak stormwater runoff rates and total runoff volume. For drainage catchments under 80 hectares (200 acres), civil engineers commonly determine peak design flow using the Rational Formula: <strong><em>Q = C &middot; i &middot; A</em></strong> (with appropriate unit conversion factor), where <em>C</em> is the weighted runoff coefficient, <em>i</em> is rainfall intensity for the catchment's Time of Concentration (<em>Tc</em>), and <em>A</em> is drainage area.</p>
-
-            <h2>Detention Basin & Outlet Control Structure Detailing</h2>
-            <p>Municipal drainage codes typically require post-development peak discharge rates for 10-year, 25-year, and 100-year storm events not to exceed pre-development conditions:</p>
-            <ul>
-                <li><strong>Multi-Stage Orifice & Weir Outlet Riser:</strong> Detail a concrete outlet control structure fitted with a low-flow stainless steel orifice plate for frequent storm attenuation and an upper rectangular weir slot for major storm control.</li>
-                <li><strong>Debris Trash Racks:</strong> Protect small-diameter orifice openings with inclined galvanized steel bar screens (such as Maximesh) to prevent leaf and litter blockages.</li>
-                <li><strong>Emergency Spillway & Freeboard:</strong> Provide a riprap-armored emergency overflow spillway capable of safely passing the 100-year storm event with at least 300 mm of embankment freeboard.</li>
-                <li><strong>Water Quality Forebay:</strong> Include a depressed sediment forebay at the basin inlet to trap coarse grit and oils before runoff enters the main detention chamber.</li>
-            </ul>
-
-            <blockquote>Civil Drainage Tip: For tight urban sites without surface land area, underground reinforced concrete On-Site Stormwater Detention (OSD) tanks beneath driveways or planter boxes achieve identical peak-flow attenuation.</blockquote>
-        
-                `
-            },
-            {
-                slug: "custom-tool-palette-creation-and-enterprise-cad-standardization",
-                title: "Custom Tool Palette Creation and Enterprise CAD Standardization",
-                category: "CAD Optimization",
-                readTime: "5 min read",
-                date: "July 15, 2026",
-                summary: "Standardize office-wide CAD production by deploying centralized AutoCAD Tool Palettes, block libraries, and enterprise CUI workspaces.",
-                content: `
-            <h2>Why Shared Tool Palettes Eliminate Drafting Inconsistency</h2>
-            <p>When drafters copy blocks from old project drawings instead of a curated library, outdated layer names, wrong insertion scales, and corrupted block definitions spread across new projects. AutoCAD Tool Palettes (<code>CTRL + 3</code>) solve this by letting users drag and drop pre-configured blocks, hatch patterns, and command tools onto a drawing with layer, color, rotation prompt, and scale properties automatically enforced.</p>
-
-            <h2>Building an Enterprise Tool Palette Library</h2>
-            <ol>
-                <li><strong>Create a Master Source Drawing:</strong> Assemble all approved architectural, structural, and MEP blocks inside a dedicated read-only library file stored on your team's shared server or cloud sync drive (e.g., <code>\Server\CAD-Standards\Master-Blocks.dwg</code>).</li>
-                <li><strong>Populate Custom Palette Tabs:</strong> Open DesignCenter (<code>CTRL + 2</code>), browse to your master block drawing, right-click the Blocks folder, and select <strong>Create Tool Palette</strong>.</li>
-                <li><strong>Pre-Assign Tool Properties:</strong> Right-click each block icon on the palette, choose <strong>Properties</strong>, and hard-code the target <strong>Layer</strong>, <strong>Auxiliary Scale</strong>, and <strong>Prompt for Rotation</strong> settings.</li>
-                <li><strong>Deploy via Options Path:</strong> Point every workstation's <strong>Tool Palettes File Locations</strong> in <code>OPTIONS &gt; Files</code> to the shared network folder so updates propagate across the entire team automatically.</li>
-            </ol>
-
-            <blockquote>CAD Standards Tip: Export your curated palette groups as <code>.xtp</code> and <code>.xpg</code> backup files whenever new blocks are added to the office repository.</blockquote>
-        
-                `
-            },
-            {
-                slug: "parametric-family-creation-and-shared-parameters-in-bim-suites",
-                title: "Parametric Family Creation and Shared Parameters in BIM Suites",
-                category: "BIM & Revit",
-                readTime: "7 min read",
-                date: "July 16, 2026",
-                summary: "Build flexible, lightweight Revit parametric families utilizing reference planes, dimensional constraints, and shared parameters.",
-                content: `
-            <h2>The Golden Rule of Parametric Family Modeling</h2>
-            <p>Well-built BIM families drive accurate schedules, clash detection, and 2D/3D documentation, whereas over-modeled vendor families with thousands of curved polygons slow down entire project models. Always build family geometry around a clean skeleton of named <strong>Reference Planes</strong> before modeling any solid extrusions.</p>
-
-            <h2>Step-by-Step Parametric Family Architecture</h2>
-            <ol>
-                <li><strong>Establish Reference Planes & Origin:</strong> Define Left, Right, Front, Back, and Top reference planes, set the <em>Defines Origin</em> flags accurately, and assign <em>Is Reference</em> priorities (Strong, Weak, or Not a Reference) for clean dimension snapping.</li>
-                <li><strong>Dimension & Label Parameters:</strong> Place aligned dimensions between reference planes and assign Type or Instance parameters (such as Width, Depth, and Height), then flex the parameters in the Family Types dialog before adding geometry.</li>
-                <li><strong>Lock Solid Geometry to Reference Planes:</strong> Sketch extrusions and lock sketch lines directly to the reference planes—never dimension directly to solid edges.</li>
-                <li><strong>Control Level of Detail (LOD):</strong> Set intricate 3D hardware or grilles to display only in <em>Fine</em> detail views, using clean 2D symbolic lines in <em>Coarse</em> and <em>Medium</em> plan views.</li>
-            </ol>
-
-            <h2>Using Shared Parameters for Multi-Schedule Tagging</h2>
-            <p>Whenever a parameter value (such as Fire Rating, Flow Rate, or Voltage) must appear in both a tag and a project schedule, bind it from your office's centralized <strong>Shared Parameters (.txt)</strong> file so GUIDs remain consistent across all families.</p>
-
-            <blockquote>BIM Performance Tip: Keep individual loadable family file sizes under 1 MB by avoiding imported CAD 3D meshes inside family editors.</blockquote>
-        
-                `
-            },
-            {
-                slug: "pedestrian-circulation-networks-and-smart-city-streetscapes",
-                title: "Pedestrian Circulation Networks and Smart City Streetscapes",
-                category: "Urban Planning",
-                readTime: "7 min read",
-                date: "July 17, 2026",
-                summary: "Design ADA-compliant pedestrian walkways, protected bicycle lanes, curb ramps, and smart streetscape infrastructure.",
-                content: `
-            <h2>Designing Safe, Accessible Multi-Modal Street Corridors</h2>
-            <p>Modern urban streetscape design balances vehicular throughput with safe pedestrian walkways, protected micro-mobility lanes, tree-lined amenity zones, and subterranean smart-city utility corridors. Clear cross-sectional zoning in CAD prevents street furniture, signage poles, and utility boxes from obstructing wheelchair accessibility.</p>
-
-            <h2>Streetscape Zoning & Accessibility Standards</h2>
-            <ul>
-                <li><strong>Frontage Zone (0.5m – 1.5m):</strong> Buffer adjacent to building facades accommodating storefront doors, cafe seating, and window shoppers.</li>
-                <li><strong>Pedestrian Through-Zone (Minimum 1.8m – 2.4m Clear):</strong> Completely unobstructed walking corridor with cross-slope not exceeding 2.0% (1:50) for wheelchair stability.</li>
-                <li><strong>Furnishing & Green Infrastructure Zone (1.2m – 2.0m):</strong> Houses street trees in structural soil cells, bioswales, LED pedestrian lighting poles, benches, bike racks, and EV charging pedestals.</li>
-                <li><strong>ADA Curb Ramps & Tactile Warning Surfaces:</strong> Detail flush curb transitions with maximum 8.33% (1:12) running slope, flared sides, and 600 mm deep truncated-dome detectable warning pavers at every crosswalk.</li>
-            </ul>
-
-            <h2>Subterranean Smart-City Utility Duct Banks</h2>
-            <p>Coordinate shallow fiber-optic telecom conduits, smart traffic signal loops, and street lighting power ducts beneath the furnishing zone so future upgrades do not require cutting vehicular asphalt lanes.</p>
-
-            <blockquote>Streetscape Detailing Tip: Maintain at least 1.5 meters clearance between street tree trunks and underground water or sewer mains to prevent root intrusion.</blockquote>
-        
-                `
-            },
-            {
-                slug: "solar-photovoltaic-canopy-integration-on-commercial-roofs",
-                title: "Solar Photovoltaic Canopy Integration on Commercial Roofs",
-                category: "Sustainable Design",
-                readTime: "6 min read",
-                date: "July 18, 2026",
-                summary: "Detail rooftop solar PV racking layouts, wind uplift ballast loads, waterproof membrane protection, and NEC DC/AC disconnect wiring.",
-                content: `
-            <h2>Structural & Waterproofing Considerations for Rooftop PV</h2>
-            <p>Commercial flat and low-slope roofs offer prime real estate for high-capacity solar photovoltaic (PV) arrays, yet improper racking attachment can void roof membrane warranties or overload long-span steel roof joists. Structural and electrical CAD sheets must coordinate racking dead/wind loads, row shading spacing, and fire-department perimeter walkways.</p>
-
-            <h2>Key Detailing Elements on Rooftop Solar Plans</h2>
-            <ul>
-                <li><strong>Ballasted vs. Mechanically Attached Racking:</strong> On low-slope membrane roofs, non-penetrating ballasted racking systems use concrete pavers over sacrificial EPDM/TPO slip sheets to resist wind uplift without roof penetrations, provided the roof structure can carry the added dead load (typically 15–25 kg/m²).</li>
-                <li><strong>Inter-Row Shading & Tilt Geometry:</strong> Calculate winter solstice shadow lengths to space tilted panel rows (10° to 15° tilt) so adjacent rows do not shade lower solar cells during peak sun hours.</li>
-                <li><strong>Fire Access Pathways:</strong> Maintain 1.2 m to 1.8 m clear perimeter walkways around roof edges, skylights, and smoke hatches per International Fire Code (IFC) requirements.</li>
-                <li><strong>NEC Rapid Shutdown & Conduit Routing:</strong> Detail module-level rapid shutdown devices, UV-resistant EMT conduit supported on rubber roof blocks (never resting directly on the roof membrane), and clearly labeled AC/DC disconnect switches.</li>
-            </ul>
-
-            <blockquote>Solar Engineering Note: Keep PV arrays at least 1.5 meters clear of tall rooftop HVAC units and parapet walls to minimize edge wind vortex uplift forces.</blockquote>
-        
-                `
-            },
-            {
-                slug: "precast-concrete-wall-panel-connection-and-lifting-anchors",
-                title: "Precast Concrete Wall Panel Connection and Lifting Anchors",
-                category: "Structural",
-                readTime: "7 min read",
-                date: "July 19, 2026",
-                summary: "Detail precast architectural and structural wall panels, welded steel embed plates, grouted dowel sleeves, and crane lifting inserts.",
-                content: `
-            <h2>Precision Detailing for Off-Site Precast Concrete Panels</h2>
-            <p>Precast concrete wall panels accelerate commercial warehouse, industrial plant, and multi-story facade construction by shifting concrete casting into controlled factory beds. Because precast panels are lifted, rotated, transported, and bolted into place on site, CAD shop drawings must account for both temporary handling stresses and permanent building structural loads.</p>
-
-            <h2>Essential Precast Connection & Handling Details</h2>
-            <ul>
-                <li><strong>Bearing Shims & Foundation Grout Pads:</strong> Panels rest on high-density structural plastic or steel shims set over a 25 mm to 40 mm non-shrink cementitious grout bed to achieve exact elevation leveling.</li>
-                <li><strong>Grouted Rebar Coupler Sleeves:</strong> Vertical panel-to-foundation and panel-to-panel tension continuity is achieved via cast-in ductile iron splice sleeves grouted after erection.</li>
-                <li><strong>Lateral Tie-Back Embed Plates:</strong> Detail stainless or hot-dip galvanized steel weld plates cast flush into panel backs and floor slabs, joined by slotted angle brackets that restrain wind loads while permitting vertical slab deflection.</li>
-                <li><strong>Edge & Face Lifting Anchors:</strong> Specify high-capacity recessed ring-clutch or coil-loop lifting inserts positioned at calculated quarter-points so panel stripping and crane tilting do not crack green concrete.</li>
-            </ul>
-
-            <blockquote>Precast Detailing Tip: Always detail a minimum 15 mm to 20 mm architectural caulk joint with closed-cell backer rod between adjacent panels to accommodate fabrication and thermal tolerances.</blockquote>
-        
-                `
-            },
-            {
-                slug: "hospital-cleanroom-air-filtration-and-positive-pressure-ducting",
-                title: "Hospital Cleanroom Air Filtration and Positive Pressure Ducting",
-                category: "Mechanical",
-                readTime: "8 min read",
-                date: "July 20, 2026",
-                summary: "Design ISO-compliant surgical suite and cleanroom HVAC systems with terminal HEPA filtration, laminar airflow, and pressure cascades.",
-                content: `
-            <h2>Infection Control Through Pressure Cascades & HEPA Filtration</h2>
-            <p>Hospital operating theaters, compounding pharmacies, bone-marrow transplant suites, and airborne infection isolation rooms rely on tightly controlled HVAC air change rates, terminal High-Efficiency Particulate Air (HEPA) filtration, and directional room-to-room pressure differentials to prevent healthcare-associated infections.</p>
-
-            <h2>Critical HVAC Detailing Standards per ASHRAE 170</h2>
-            <ul>
-                <li><strong>Terminal HEPA Ceiling Diffusers:</strong> Detail ceiling-mounted laminar-flow HEPA filter modules (99.97% efficiency at 0.3 microns) positioned directly over the surgical table, keeping return air grilles low on perimeter walls (150–200 mm above finished floor) to sweep contaminants downward.</li>
-                <li><strong>Air Change Rates (ACH):</strong> Operating rooms require a minimum of <strong>20 total air changes per hour</strong> (including at least 4 outdoor air changes per hour) with constant-volume airflow tracking.</li>
-                <li><strong>Positive vs. Negative Room Pressurization:</strong> Maintain positive pressure (+2.5 Pa to +12.5 Pa) in protective surgical and cleanroom zones relative to corridors, while maintaining negative pressure (-2.5 Pa minimum) with 100% dedicated exhaust in infectious isolation rooms.</li>
-                <li><strong>Airtight Stainless Steel Ductwork & Bubble-Tight Dampers:</strong> Specify welded or sealed low-leakage ductwork downstream of HEPA filters along with bubble-tight isolation dampers for room decontamination cycles.</li>
-            </ul>
-
-            <blockquote>Healthcare MEP Tip: Provide dedicated differential pressure sensors and visual room-pressure monitors outside every cleanroom entry door for continuous clinical verification.</blockquote>
-        
+                    <h2>From Architectural Concept to Shop Fabrication Drawings</h2>
+                    <p>Modern unitized curtain walls are fabricated and glazed off-site in climate-controlled factories as complete floor-to-floor modular panels. Shop fabrication drawings must define exact extrusion die profiles, mitered corner crimps, structural silicone bite dimensions, and thermal expansion stack joints.</p>
+                    <ul>
+                        <li><strong>Extrusion & Glass Tolerances:</strong> Specify ±1.5 mm fabrication tolerances on aluminum frame diagonals and verify IGU edge clearance blocks to prevent glass-to-metal contact.</li>
+                        <li><strong>Structural Silicone Glazing (SSG):</strong> Calculate structural silicone bite width and glue-line thickness based on design wind suction pressures and glass panel dimensions.</li>
+                        <li><strong>Anchor Embedment Coordination:</strong> Coordinate cast-in-place halfen channels along concrete slab edges with slotted hook-on mullion brackets for three-way field adjustment.</li>
+                    </ul>
                 `
             }
         ];
 
-
-        // ================= SINGLE-PAGE ENGINE & GOOGLE INDEXING =================
-        let categories = ["All", "Architecture", "Structural", "Electrical", "Mechanical", "Plumbing", "Landscape", "Furniture", "Vehicles", "Details", "Roofing", "Industrial"];
-        let currentCategory = "All";
-        let searchQuery = "";
-        let activeDownloadLink = "";
-        let activeItemTitle = "";
+        // ================= STATE & PAGINATION =================
+        const ITEMS_PER_PAGE = 96;
+        const BLOGS_PER_PAGE = 6;
+        let activeCategory = 'All';
+        let searchQuery = '';
         let currentPage = 1;
-        const itemsPerPage = 96;
-
         let currentBlogPage = 1;
-        const blogPerPage = 18;
+        let selectedDownloadItem = null;
 
-        const gridEl = document.getElementById("dwg-grid");
-        const paginationEl = document.getElementById("pagination-container");
-        const filtersEl = document.getElementById("category-filters");
-        const searchInput = document.getElementById("search-input");
-        const clearSearchBtn = document.getElementById("clear-search");
-        const itemCountEl = document.getElementById("item-count");
-        const totalCountBadge = document.getElementById("total-count-badge");
-        const emptyStateEl = document.getElementById("empty-state");
-        const downloadModal = document.getElementById("download-modal");
-        const modalContainer = document.getElementById("modal-container");
-
-        const pageModal = document.getElementById("page-modal");
-        const pageModalContainer = document.getElementById("page-modal-container");
-        const pageModalTitle = document.getElementById("page-modal-title");
-        const pageModalBody = document.getElementById("page-modal-body");
-        const pageModalIcon = document.getElementById("page-modal-icon");
-
-        const articleModal = document.getElementById("article-modal");
-        const articleModalContainer = document.getElementById("article-modal-container");
-
-        window.toggleMobileMenu = function() {
-            const menu = document.getElementById("mobile-menu");
-            if (menu) menu.classList.toggle("hidden");
-        };
-
-        window.scrollToSection = function(sectionId) {
-            const el = document.getElementById(sectionId);
-            if (el) {
-                el.scrollIntoView({ behavior: "smooth" });
-            } else {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-        };
-
-        // Inject full Schema.org ItemList JSON-LD so Google indexes all 102 CAD blocks on the single page
-        function injectCatalogStructuredData(items) {
-            const existing = document.getElementById("dwg-catalog-schema");
-            if (existing) existing.remove();
-
-            const schema = {
-                "@context": "https://schema.org",
-                "@type": "ItemList",
-                "name": "FREEDWG Free AutoCAD DWG Blocks & Drawings Library",
-                "description": "Complete repository of verified 2D and 3D AutoCAD (.dwg) blocks for architecture, structural, plumbing, electrical, mechanical HVAC, and civil engineering.",
-                "url": "https://freedwg.net/",
-                "numberOfItems": items.length,
-                "itemListElement": items.map((item, index) => ({
-                    "@type": "ListItem",
-                    "position": index + 1,
-                    "item": {
-                        "@type": "DigitalDocument",
-                        "@id": `https://freedwg.net/#dwg-${item.id}`,
-                        "name": item.title,
-                        "description": item.description || item.description || `Free ${item.category} AutoCAD DWG block: ${item.title}.`,
-                        "image": item.image,
-                        "encodingFormat": "application/acad",
-                        "fileFormat": "DWG",
-                        "contentSize": item.fileSize,
-                        "keywords": (item.tags || []).join(", "),
-                        "genre": item.category,
-                        "isAccessibleForFree": true,
-                        "url": `https://freedwg.net/#dwg-${item.id}`
-                    }
-                }))
-            };
-
-            const script = document.createElement("script");
-            script.id = "dwg-catalog-schema";
-            script.type = "application/ld+json";
-            script.textContent = JSON.stringify(schema);
-            document.head.appendChild(script);
+        // ================= NAVIGATION & MOBILE MENU =================
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
-        function renderCategories() {
-            if (!filtersEl) return;
-            filtersEl.innerHTML = categories.map(cat => {
-                const isActive = currentCategory === cat;
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        // ================= CATEGORY FILTERS & GRID =================
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            if (!container) return;
+            const categories = ['All', ...new Set(dwgDatabase.map(item => item.category))];
+            container.innerHTML = categories.map(cat => {
+                const count = cat === 'All'
+                    ? dwgDatabase.length
+                    : dwgDatabase.filter(i => i.category === cat).length;
+                const isActive = activeCategory === cat;
                 return `
-                    <button type="button" onclick="filterByCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-                        isActive ? 'bg-accent-blue text-white shadow-lg shadow-accent-blue/25' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800'
-                    }">
-                        ${cat}
-                    </button>`;
+                    <button type="button" onclick="filterByCategory('${cat}')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+                            isActive
+                                ? 'bg-accent-blue text-white border-accent-blue shadow-lg shadow-accent-blue/25'
+                                : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                        }">
+                        ${cat} <span class="opacity-75 ml-1">(${count})</span>
+                    </button>
+                `;
             }).join('');
         }
 
-        window.filterByCategory = function(cat, shouldScroll = true) {
-            currentCategory = categories.includes(cat) ? cat : "All";
+        function filterByCategory(category) {
+            activeCategory = category;
             currentPage = 1;
-            renderCategories();
-            renderCatalog();
-            if (shouldScroll) {
-                scrollToSection("catalog");
-            }
-        };
+            renderCategoryFilters();
+            renderGrid();
+        }
 
-        // Renders ALL matching CAD cards in the DOM so Googlebot indexes all 102 blocks on the single page,
-        // while using CSS 'hidden' to paginate 32 items per page visually for visitors.
-        function renderCatalog() {
+        function resetFilters() {
+            activeCategory = 'All';
+            searchQuery = '';
+            currentPage = 1;
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (searchInput) searchInput.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderCategoryFilters();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('dwg-grid');
+            const emptyState = document.getElementById('empty-state');
+            const itemCount = document.getElementById('item-count');
+            if (!grid) return;
+
             const filtered = dwgDatabase.filter(item => {
-                const matchesCategory = currentCategory === "All" || item.category === currentCategory;
-                const matchesSearch = searchQuery === "" ||
-                    item.title.toLowerCase().includes(searchQuery) ||
-                    item.category.toLowerCase().includes(searchQuery) ||
-                    (item.description && item.description.toLowerCase().includes(searchQuery)) ||
-                    item.tags.some(tag => tag.toLowerCase().includes(searchQuery));
-                return matchesCategory && matchesSearch;
+                const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    (item.shortDescription && item.shortDescription.toLowerCase().includes(q)) ||
+                    (item.description && item.description.toLowerCase().includes(q)) ||
+                    item.tags.some(t => t.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
             });
 
-            if (itemCountEl) itemCountEl.textContent = filtered.length;
+            if (itemCount) itemCount.textContent = filtered.length;
 
             if (filtered.length === 0) {
-                if (gridEl) gridEl.innerHTML = "";
-                if (paginationEl) paginationEl.innerHTML = "";
-                if (emptyStateEl) emptyStateEl.classList.remove("hidden");
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                renderPagination(0);
                 return;
             }
 
-            if (emptyStateEl) emptyStateEl.classList.add("hidden");
-            const totalPages = Math.ceil(filtered.length / itemsPerPage);
-            if (currentPage > totalPages) currentPage = totalPages;
-            if (currentPage < 1) currentPage = 1;
-            const startIndex = (currentPage - 1) * itemsPerPage;
-            const endIndex = startIndex + itemsPerPage;
+            if (emptyState) emptyState.classList.add('hidden');
 
-            let gridHTML = "";
+            const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+            if (currentPage > totalPages) currentPage = 1;
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
 
-            filtered.forEach((item, idx) => {
-                const sanitizedTitle = item.title.replace(/"/g, '&quot;');
-                const isPageVisible = idx >= startIndex && idx < endIndex;
-                const visibilityClass = isPageVisible ? "flex" : "hidden";
+            grid.innerHTML = pageItems.map(item => `
+                <article class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full transition-all duration-200 group">
+                    <div onclick="openImageModal(${item.id})" class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer border-b border-slate-800">
+                        <img src="${item.image}" alt="${item.Alt || item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider text-white bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800">
+                            ${item.category}
+                        </span>
+                        <span class="absolute bottom-3 right-3 text-[11px] font-medium text-slate-200 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800">
+                            ${item.fileSize}
+                        </span>
+                    </div>
 
-                gridHTML += `
-                    <article id="dwg-${item.id}" class="bg-slate-900 border border-slate-800/80 rounded-2xl overflow-hidden group hover:border-slate-700 transition-all duration-300 ${visibilityClass} flex-col h-full shadow-xl">
-                        <div class="relative h-48 overflow-hidden bg-slate-950 flex-shrink-0 cursor-pointer" onclick="openImageModal(${item.id})">
-                            <img src="${item.image}" alt="${sanitizedTitle}" title="${sanitizedTitle}" loading="lazy" onerror="this.src='https://placehold.co/600x400/0f172a/ef4444?text=DWG+Preview'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80"></div>
-                            <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <span class="px-3 py-1.5 rounded-xl bg-slate-900/90 text-white text-xs font-medium border border-slate-700 flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-eye text-accent-blue"></i> Preview Details</span>
-                            </div>
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-md border border-slate-800 text-[10px] uppercase font-bold tracking-wider text-accent-blue">${item.category}</span>
-                            <div class="absolute bottom-3 left-3 text-[11px] font-medium text-slate-300 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-800 flex items-center gap-1">
-                                <i class="fa-solid fa-file-lines text-accent-amber"></i> ${item.fileSize}
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 onclick="openImageModal(${item.id})" class="text-sm sm:text-base font-bold text-white hover:text-accent-blue cursor-pointer transition-colors">
+                            ${item.title}
+                        </h3>
+
+                        <p class="item-desc text-xs text-slate-400 leading-relaxed mb-4" title="${(item.shortDescription || item.description).replace(/"/g, '&quot;')}">
+                            ${item.shortDescription || item.description}
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 mb-4 mt-auto">
+                            ${item.tags.slice(0, 3).map(tag => `
+                                <span class="text-[10px] font-medium text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700/60">
+                                    #${tag}
+                                </span>
+                            `).join('')}
                         </div>
-                        <div class="p-5 flex-grow flex flex-col justify-between">
-                            <div class="mb-4">
-                                <h3 class="text-base font-bold text-white mb-2 group-hover:text-accent-blue transition-colors cursor-pointer" onclick="openImageModal(${item.id})">${item.title}</h3>
-                                <div class="flex flex-wrap gap-1.5">
-                                    ${item.tags.map(tag => `<span class="text-[10px] px-2 py-1 bg-slate-950 border border-slate-800 text-slate-400 rounded-md inline-block">#${tag}</span>`).join('')}
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 pt-4 border-t border-slate-800/60 mt-auto">
-                                <a href="#dwg-${item.id}" onclick="openImageModal(${item.id}); return false;" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5 border border-slate-700"><i class="fa-solid fa-circle-info text-slate-400"></i> Details</a>
-                                <button type="button" onclick="openDownloadModal(${item.id})" class="px-3 py-2 bg-accent-blue/10 hover:bg-accent-blue border border-accent-blue/30 hover:border-accent-blue text-accent-blue hover:text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5"><i class="fa-solid fa-arrow-down-long"></i> Download</button>
-                            </div>
-                        </div>
-                    </article>`;
-            });
 
-            if (gridEl) gridEl.innerHTML = gridHTML;
-            renderPaginationTabs(totalPages);
-        }
-
-        function renderPaginationTabs(totalPages) {
-            if (!paginationEl) return;
-            if (totalPages <= 1) {
-                paginationEl.innerHTML = "";
-                return;
-            }
-            let paginationHTML = `
-                <button type="button" onclick="changePage(${currentPage - 1})" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-all ${currentPage === 1 ? 'opacity-40 pointer-events-none' : ''}">
-                    <i class="fa-solid fa-chevron-left"></i> Prev
-                </button>`;
-
-            for (let i = 1; i <= totalPages; i++) {
-                const isActive = i === currentPage;
-                paginationHTML += `
-                    <button type="button" onclick="changePage(${i})" class="w-10 h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center ${
-                        isActive ? 'bg-accent-blue text-white shadow-lg shadow-accent-blue/25' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800'
-                    }">${i}</button>`;
-            }
-
-            paginationHTML += `
-                <button type="button" onclick="changePage(${currentPage + 1})" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-all ${currentPage === totalPages ? 'opacity-40 pointer-events-none' : ''}">
-                    Next <i class="fa-solid fa-chevron-right"></i>
-                </button>`;
-
-            paginationEl.innerHTML = paginationHTML;
-        }
-
-        window.changePage = function(pageNumber) {
-            currentPage = pageNumber;
-            renderCatalog();
-            scrollToSection("catalog");
-        };
-
-        function renderBlogGrid() {
-            const blogGrid = document.getElementById("blog-grid");
-            const blogPagination = document.getElementById("blog-pagination");
-            if (!blogGrid) return;
-
-            const totalPages = Math.ceil(blogArticlesDatabase.length / blogPerPage);
-            if (currentBlogPage > totalPages) currentBlogPage = totalPages;
-            if (currentBlogPage < 1) currentBlogPage = 1;
-
-            const startIndex = (currentBlogPage - 1) * blogPerPage;
-            const currentArticles = blogArticlesDatabase.slice(startIndex, startIndex + blogPerPage);
-
-            blogGrid.innerHTML = currentArticles.map(article => `
-                <article class="bg-slate-900 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full group hover:border-slate-700 transition-all">
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
-                                <span class="text-accent-blue font-semibold uppercase tracking-wider text-[10px]">${article.category}</span>
-                                <span><i class="fa-regular fa-clock"></i> ${article.readTime}</span>
-                            </div>
-                            <h3 class="text-base font-bold text-white mb-2 group-hover:text-accent-blue transition-colors cursor-pointer" onclick="openArticleModal('${article.slug}')">${article.title}</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-3">${article.summary}</p>
-                        </div>
-                        <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between mt-auto">
-                            <span class="text-[11px] text-slate-500">${article.date}</span>
-                            <button type="button" onclick="openArticleModal('${article.slug}')" class="text-xs font-semibold text-accent-blue hover:underline flex items-center gap-1">Read Article <i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <button type="button" onclick="openImageModal(${item.id})" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5">
+                                <i class="fa-regular fa-eye"></i> Preview
+                            </button>
+                            <button type="button" onclick="openDownloadModal(${item.id})" class="flex-grow py-2 px-3 bg-accent-blue hover:bg-red-700 text-white text-xs font-semibold rounded-xl shadow-lg shadow-accent-blue/20 transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Download DWG
+                            </button>
                         </div>
                     </div>
                 </article>
             `).join('');
 
-            if (blogPagination) {
-                let paginationHTML = `
-                    <button type="button" onclick="changeBlogPage(${currentBlogPage - 1})" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-all ${currentBlogPage === 1 ? 'opacity-40 pointer-events-none' : ''}">
-                        <i class="fa-solid fa-chevron-left"></i> Prev
-                    </button>`;
-
-                for (let i = 1; i <= totalPages; i++) {
-                    const isActive = i === currentBlogPage;
-                    paginationHTML += `
-                        <button type="button" onclick="changeBlogPage(${i})" class="w-10 h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center ${
-                            isActive ? 'bg-accent-blue text-white shadow-lg shadow-accent-blue/25' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800'
-                        }">${i}</button>`;
-                }
-
-                paginationHTML += `
-                    <button type="button" onclick="changeBlogPage(${currentBlogPage + 1})" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-all ${currentBlogPage === totalPages ? 'opacity-40 pointer-events-none' : ''}">
-                        Next <i class="fa-solid fa-chevron-right"></i>
-                    </button>`;
-
-                blogPagination.innerHTML = paginationHTML;
-            }
+            renderPagination(totalPages);
         }
 
-        window.changeBlogPage = function(pageNumber) {
-            currentBlogPage = pageNumber;
-            renderBlogGrid();
-            scrollToSection("blog-section");
-        };
-
-        window.openArticleModal = function(slug) {
-            const article = blogArticlesDatabase.find(a => a.slug === slug);
-            if (!article || !articleModal) return;
-
-            document.getElementById("article-modal-category").textContent = article.category;
-            document.getElementById("article-modal-readtime").innerHTML = `<i class="fa-regular fa-clock text-accent-amber"></i> ${article.readTime}`;
-            document.getElementById("article-modal-date").textContent = article.date;
-            document.getElementById("article-modal-title").textContent = article.title;
-            document.getElementById("article-modal-summary").textContent = article.summary;
-            document.getElementById("article-modal-body").innerHTML = article.content;
-
-            articleModal.classList.remove("hidden");
-            setTimeout(() => {
-                articleModalContainer.classList.remove("scale-95", "opacity-0");
-                articleModalContainer.classList.add("scale-100", "opacity-100");
-            }, 10);
-        };
-
-        window.closeArticleModal = function() {
-            if (!articleModal) return;
-            articleModalContainer.classList.remove("scale-100", "opacity-100");
-            articleModalContainer.classList.add("scale-95", "opacity-0");
-            setTimeout(() => { articleModal.classList.add("hidden"); }, 200);
-        };
-
-        function getPolicyPageData(pageType) {
-            if (pageType === 'about') {
-                return {
-                    title: "About Us & Editorial Standards - FREEDWG",
-                    icon: "fa-solid fa-building-user",
-                    html: `
-                        <h2>Who We Are</h2>
-                        <p><strong>FREEDWG (freedwg.net)</strong> is an open-access architectural, structural, civil, and MEP AutoCAD (.dwg) library and technical drafting resource created and maintained by <strong>Alvin Panlaqui</strong>, founder of <strong>A2construction Engineering Design Services</strong> in San Fernando, Pampanga, Philippines.</p>
-                        <p>Our mission is to help practicing architects, structural engineers, MEP consultants, interior designers, and engineering students save hours of repetitive drafting work by providing clean, well-organized, metric-scaled CAD blocks alongside practical drafting guides.</p>
-
-                        <h2>Our Quality Control &amp; Curation Process</h2>
-                        <p>Every drawing published in the FREEDWG repository undergoes a strict four-step technical review before publication:</p>
-                        <ul>
-                            <li><strong>Database Sanitization:</strong> Each DWG file is inspected using AutoCAD <code>AUDIT</code>, <code>-PURGE</code> (including RegApps and zero-length geometry), and <code>OVERKILL</code> to prevent file bloat and viewport lag.</li>
-                            <li><strong>Scale &amp; Unit Verification:</strong> Drawings are checked for consistent 1:1 / 1:100 metric scaling (millimeters and meters) so blocks insert predictably into master plans.</li>
-                            <li><strong>Layer &amp; Lineweight Hygiene:</strong> Entities are structured onto logical discipline layers (Architecture, Structural, Plumbing, Mechanical, Electrical, Landscape) for clean monochrome and color CTB plotting.</li>
-                            <li><strong>Original Technical Documentation:</strong> Every drawing includes original engineering descriptions, tag indexing, and drafting notes explaining real-world construction context.</li>
-                        </ul>
-
-                        <h2>Editorial Independence &amp; Advertising Disclosure</h2>
-                        <p>FREEDWG provides all DWG drawings and technical articles free of charge without mandatory registration paywalls. To fund ongoing server hosting, CAD curation, and new drawing production, our website displays third-party advertisements served through Google AdSense.</p>
-                    `
-                };
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination-container');
+            if (!container) return;
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
             }
-            if (pageType === 'contact') {
-                return {
-                    title: "Contact Us & CAD Support - FREEDWG",
-                    icon: "fa-solid fa-headset",
-                    html: `
-                        <h2>Get in Touch with FREEDWG</h2>
-                        <p>We welcome feedback, CAD block requests, technical corrections, and copyright inquiries from architects, engineers, and site visitors worldwide.</p>
-                        <ul>
-                            <li><strong>Publisher &amp; Editorial Lead:</strong> Alvin Panlaqui (A2construction Engineering Design Services)</li>
-                            <li><strong>Location:</strong> City of San Fernando, Pampanga, Philippines</li>
-                            <li><strong>General &amp; Technical Support Email:</strong> <a href="mailto:support@freedwg.net" class="text-accent-blue underline">support@freedwg.net</a></li>
-                            <li><strong>Direct Administrative Contact:</strong> <a href="mailto:alvindpanlaqui@gmail.com" class="text-accent-blue underline">alvindpanlaqui@gmail.com</a></li>
-                            <li><strong>Typical Response Time:</strong> Within 24–48 business hours (Monday to Friday, GMT+8).</li>
-                        </ul>
-
-                        <h2>Request a Specific CAD Block or Detail</h2>
-                        <p>Need a specific structural connection, MEP schematic, or architectural detail added to our open repository? Use our <button type="button" onclick="closePageModal(); openRequestModal();" class="text-accent-blue font-semibold underline">CAD File Request Form</button> to submit your specifications directly to our drafting desk.</p>
-
-                        <h2>Copyright &amp; DMCA Takedown Notices</h2>
-                        <p>FREEDWG respects the intellectual property rights of engineers, architects, and manufacturers. If you believe any drawing hosted on <code>freedwg.net</code> infringes upon your copyrighted work, please email us with proof of ownership and we will review and remove the material promptly.</p>
-                    `
-                };
+            let html = '';
+            for (let p = 1; p <= totalPages; p++) {
+                html += `
+                    <button type="button" onclick="changePage(${p})"
+                        class="w-9 h-9 rounded-xl text-xs font-bold transition-all border ${
+                            p === currentPage
+                                ? 'bg-accent-blue text-white border-accent-blue'
+                                : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
+                        }">
+                        ${p}
+                    </button>
+                `;
             }
-            if (pageType === 'privacy') {
-                return {
-                    title: "Privacy Policy & Cookie Disclosure - FREEDWG",
-                    icon: "fa-solid fa-shield-halved",
-                    html: `
-                        <p><strong>Effective Date:</strong> November 2026 &nbsp;|&nbsp; <strong>Website:</strong> https://freedwg.net</p>
-                        <p>At <strong>FREEDWG</strong>, accessible from <code>https://freedwg.net</code>, the privacy of our visitors is a core priority. This Privacy Policy document outlines the types of information collected and recorded by FREEDWG and how we use it.</p>
-
-                        <h2>1. Information We Collect</h2>
-                        <ul>
-                            <li><strong>Log Files:</strong> Like standard web servers, FREEDWG uses log files including IP addresses, browser type, ISP, date/time stamp, and click counts to analyze trends and administer the site.</li>
-                            <li><strong>Voluntary Submissions:</strong> When you voluntarily submit a CAD File Request form, we collect the name and project details you provide solely to process your request.</li>
-                            <li><strong>Local Browser Storage:</strong> Interactive features such as the AutoCAD Practice Sandbox operate locally inside your browser without transmitting your drawings to external servers.</li>
-                        </ul>
-
-                        <h2>2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
-                        <p>FREEDWG uses <strong>Google AdSense</strong> to display advertisements to visitors. Google uses cookies (including the DoubleClick DART cookie) to serve ads based on a user's prior visits to this website and other websites across the Internet.</p>
-                        <ul>
-                            <li>Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-accent-blue underline">Google Ads Settings</a>.</li>
-                            <li>Alternatively, users can opt out of third-party vendor cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-accent-blue underline">www.aboutads.info</a>.</li>
-                        </ul>
-
-                        <h2>3. GDPR &amp; CCPA Data Protection Rights</h2>
-                        <p>Under GDPR and CCPA, you have the right to request access to, correction of, or deletion of personal data we may hold, as well as the right to opt out of personalized ad cookies. Contact us at <a href="mailto:support@freedwg.net" class="text-accent-blue underline">support@freedwg.net</a>.</p>
-                    `
-                };
-            }
-            return {
-                title: "Terms & Conditions of Use - FREEDWG",
-                icon: "fa-solid fa-file-contract",
-                html: `
-                    <p><strong>Last Updated:</strong> November 2026</p>
-                    <p>By accessing and using <strong>FREEDWG (https://freedwg.net)</strong>, you accept and agree to be bound by the terms and provisions of this agreement.</p>
-
-                    <h2>1. License to Use CAD Files &amp; Guides</h2>
-                    <p>All AutoCAD DWG files, blocks, and technical drafting guides provided on FREEDWG are free to download for personal, educational, academic, and professional architectural or engineering project drafting.</p>
-                    <ul>
-                        <li><strong>Permitted Use:</strong> You may modify, insert, and incorporate downloaded CAD blocks into your client architectural, structural, MEP, or civil construction drawings.</li>
-                        <li><strong>Prohibited Use:</strong> You may not scrape, bulk-download, repackage, resell, or redistribute our curated DWG catalog or editorial guides as a competing stock library or commercial bundle without explicit written permission.</li>
-                    </ul>
-
-                    <h2>2. Engineering &amp; Construction Disclaimer</h2>
-                    <p>All CAD blocks, structural details, reinforcement schedules, and plumbing/MEP schematics on FREEDWG are provided strictly as <strong>general drafting references and educational templates</strong>. Every drawing must be reviewed, adapted, and stamped by a licensed professional engineer or architect of record before being used for actual construction or permit issuance.</p>
-
-                    <h2>3. Limitation of Liability</h2>
-                    <p>FREEDWG and its contributors make no warranties, expressed or implied, regarding the fitness of any file for a particular construction purpose and shall not be held liable for any direct, indirect, or consequential damages arising from the use of materials downloaded from this website.</p>
-                `
-            };
+            container.innerHTML = html;
         }
 
-        // Normalize legacy query parameters (?block=, ?article=, ?page=, ?category=) and handle hash deep links (#dwg-5) on the single page
-        function handleSinglePageState() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const blockId = parseInt(urlParams.get("block"));
-            const catName = urlParams.get("category");
-            const pageName = urlParams.get("page");
-            const articleSlug = urlParams.get("article");
-            const hash = window.location.hash || "";
-
-            // Strip any legacy subpage query string so the canonical single-page URL stays clean
-            if (window.location.search) {
-                try {
-                    history.replaceState(null, "", window.location.pathname + hash);
-                } catch (e) {}
-            }
-
-            if (catName && categories.includes(catName)) {
-                currentCategory = catName;
-            }
-
-            renderCategories();
-            renderCatalog();
-
-            if (blockId && !isNaN(blockId)) {
-                openImageModal(blockId, false);
-                return;
-            }
-
-            if (hash.startsWith("#dwg-")) {
-                const hashId = parseInt(hash.replace("#dwg-", ""));
-                if (!isNaN(hashId)) {
-                    openImageModal(hashId, false);
-                    return;
-                }
-            }
-
-            if (articleSlug) {
-                openArticleModal(articleSlug);
-                return;
-            }
-
-            if (pageName && ["about", "contact", "privacy", "terms"].includes(pageName)) {
-                openPageModal(pageName);
-                return;
-            }
-
-            if (["#about", "#contact", "#privacy", "#terms"].includes(hash)) {
-                openPageModal(hash.replace("#", ""));
-            }
+        function changePage(page) {
+            currentPage = page;
+            renderGrid();
+            scrollToSection('catalog');
         }
 
-        window.resetFilters = function() {
-            searchQuery = "";
-            currentCategory = "All";
-            currentPage = 1;
-            if (searchInput) searchInput.value = "";
-            if (clearSearchBtn) clearSearchBtn.classList.add("hidden");
-            renderCategories();
-            renderCatalog();
-        };
-
-        window.openImageModal = function(id, updateHash = true) {
-            const item = dwgDatabase.find(i => i.id === id);
+        // ================= PREVIEW & DOWNLOAD MODALS =================
+        function openImageModal(id) {
+            const item = dwgDatabase.find(d => d.id === id);
             if (!item) return;
 
-            document.getElementById("preview-modal-title").textContent = item.title;
-            document.getElementById("preview-modal-category").textContent = item.category;
-            document.getElementById("preview-modal-desc").textContent = item.description || item.shortDescription || "High-quality professional AutoCAD DWG CAD block file provided for architectural, structural, and engineering design drafts.";
+            document.getElementById('preview-modal-category').textContent = item.category;
+            document.getElementById('preview-modal-title').textContent = item.title;
+            document.getElementById('preview-modal-img').src = item.image;
+            document.getElementById('preview-modal-desc').textContent = item.description;
+            document.getElementById('preview-modal-size').textContent = `File Size: ${item.fileSize} • ${item.downloads.toLocaleString()} Downloads`;
 
-            const modalImg = document.getElementById("preview-modal-img");
-            modalImg.src = item.image;
-            modalImg.alt = `${item.title} - High-Resolution Architectural CAD Drawing Full Preview`;
-            document.getElementById("preview-modal-size").textContent = `File Size: ${item.fileSize} (${item.downloads.toLocaleString()} Downloads)`;
+            document.getElementById('preview-modal-tags').innerHTML = item.tags.map(tag => `
+                <span class="text-[11px] text-slate-300 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">#${tag}</span>
+            `).join('');
 
-            const tagsEl = document.getElementById("preview-modal-tags");
-            if (tagsEl) {
-                tagsEl.innerHTML = (item.tags || []).map(tag => `<span class="text-[11px] px-2.5 py-1 bg-slate-950 border border-slate-800 text-slate-300 rounded-lg inline-block">#${tag}</span>`).join("");
-            }
-
-            const downloadBtn = document.getElementById("preview-modal-download-btn");
-            downloadBtn.onclick = function() {
+            const dlBtn = document.getElementById('preview-modal-download-btn');
+            dlBtn.onclick = () => {
                 closeImageModal();
-                openDownloadModal(id);
+                openDownloadModal(item.id);
             };
 
-            if (updateHash) {
-                try {
-                    history.replaceState(null, "", `#dwg-${item.id}`);
-                } catch (e) {}
-            }
+            const modal = document.getElementById('image-preview-modal');
+            const box = document.getElementById('image-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+            });
+        }
 
-            const imagePreviewModal = document.getElementById("image-preview-modal");
-            const imageModalContainer = document.getElementById("image-modal-container");
+        function closeImageModal() {
+            const modal = document.getElementById('image-preview-modal');
+            const box = document.getElementById('image-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
 
-            imagePreviewModal.classList.remove("hidden");
-            setTimeout(() => {
-                imageModalContainer.classList.remove("scale-95", "opacity-0");
-                imageModalContainer.classList.add("scale-100", "opacity-100");
-            }, 10);
-        };
-
-        window.closeImageModal = function() {
-            const imagePreviewModal = document.getElementById("image-preview-modal");
-            const imageModalContainer = document.getElementById("image-modal-container");
-            imageModalContainer.classList.remove("scale-100", "opacity-100");
-            imageModalContainer.classList.add("scale-95", "opacity-0");
-            if (window.location.hash.startsWith("#dwg-")) {
-                try {
-                    history.replaceState(null, "", window.location.pathname);
-                } catch (e) {}
-            }
-            setTimeout(() => { imagePreviewModal.classList.add("hidden"); }, 200);
-        };
-
-        window.openDownloadModal = function(id) {
-            const item = dwgDatabase.find(i => i.id === id);
+        function openDownloadModal(id) {
+            const item = dwgDatabase.find(d => d.id === id);
             if (!item) return;
-            document.getElementById("modal-title").textContent = item.title;
-            document.getElementById("modal-category").textContent = item.category;
-            document.getElementById("modal-size").textContent = item.fileSize;
-            activeDownloadLink = item.downloadLink;
-            activeItemTitle = item.title;
+            selectedDownloadItem = item;
 
-            downloadModal.classList.remove("hidden");
-            setTimeout(() => {
-                modalContainer.classList.remove("scale-95", "opacity-0");
-                modalContainer.classList.add("scale-100", "opacity-100");
-            }, 10);
-        };
+            document.getElementById('modal-category').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-size').textContent = item.fileSize;
 
-        window.executeDownload = function() {
-            showToast("Download Started", `Your file for "${activeItemTitle}" is downloading.`);
-            setTimeout(() => {
-                if (activeDownloadLink) { window.open(activeDownloadLink, "_blank"); }
-                closeModal();
-            }, 600);
-        };
+            const modal = document.getElementById('download-modal');
+            const box = document.getElementById('modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+            });
+        }
 
-        window.closeModal = function() {
-            modalContainer.classList.remove("scale-100", "opacity-100");
-            modalContainer.classList.add("scale-95", "opacity-0");
-            setTimeout(() => { downloadModal.classList.add("hidden"); }, 200);
-        };
+        function closeModal() {
+            const modal = document.getElementById('download-modal');
+            const box = document.getElementById('modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
 
-        window.openRequestModal = function() {
-            const modal = document.getElementById("request-modal");
-            const container = document.getElementById("request-modal-container");
-            modal.classList.remove("hidden");
-            setTimeout(() => {
-                container.classList.remove("scale-95", "opacity-0");
-                container.classList.add("scale-100", "opacity-100");
-            }, 10);
-        };
-
-        window.closeRequestModal = function() {
-            const modal = document.getElementById("request-modal");
-            const container = document.getElementById("request-modal-container");
-            container.classList.remove("scale-100", "opacity-100");
-            container.classList.add("scale-95", "opacity-0");
-            setTimeout(() => { modal.classList.add("hidden"); }, 200);
-        };
-
-        window.openPageModal = function(pageType) {
-            const data = getPolicyPageData(pageType);
-            pageModalTitle.textContent = data.title;
-            pageModalBody.innerHTML = data.html;
-            pageModalIcon.innerHTML = `<i class="${data.icon}"></i>`;
-
-            pageModal.classList.remove("hidden");
-            setTimeout(() => {
-                pageModalContainer.classList.remove("scale-95", "opacity-0");
-                pageModalContainer.classList.add("scale-100", "opacity-100");
-            }, 10);
-        };
-
-        window.closePageModal = function() {
-            pageModalContainer.classList.remove("scale-100", "opacity-100");
-            pageModalContainer.classList.add("scale-95", "opacity-0");
-            setTimeout(() => { pageModal.classList.add("hidden"); }, 200);
-        };
+        function executeDownload() {
+            if (!selectedDownloadItem) return;
+            window.open(selectedDownloadItem.downloadLink, '_blank', 'noopener,noreferrer');
+            showToast('Download Started', `${selectedDownloadItem.title} opened in Google Drive.`);
+            closeModal();
+        }
 
         function showToast(title, desc) {
-            const toast = document.getElementById("toast");
-            document.getElementById("toast-title").textContent = title;
-            document.getElementById("toast-desc").textContent = desc;
-
-            toast.classList.remove("translate-y-20", "opacity-0");
-            toast.classList.add("translate-y-0", "opacity-100");
-
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            toast.classList.remove('translate-y-20', 'opacity-0');
             setTimeout(() => {
-                toast.classList.remove("translate-y-0", "opacity-100");
-                toast.classList.add("translate-y-20", "opacity-0");
-            }, 4000);
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
         }
 
-        let currentCadTool = 'line';
-        let cadEntities = [];
-        let drawingState = { active: false, startX: 0, startY: 0, currentX: 0, currentY: 0 };
-        let selectedEntityIndex = -1;
+        // ================= REQUEST & POLICY MODALS =================
+        function openRequestModal() {
+            const modal = document.getElementById('request-modal');
+            const box = document.getElementById('request-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+        }
 
-        const questionsData = [
-            { prompt: "Line", options: ["L", "PL", "C", "TR"], answer: "L" },
-            { prompt: "Polyline", options: ["PL", "POL", "REC", "LINE"], answer: "PL" },
-            { prompt: "Circle", options: ["CI", "C", "CR", "CIR"], answer: "C" },
-            { prompt: "Rectangle", options: ["REC", "RET", "BOX", "SQ"], answer: "REC" },
-            { prompt: "Copy", options: ["CP", "CO", "COPY", "Both CO & CP"], answer: "Both CO & CP" },
-            { prompt: "Trim", options: ["TR", "EXT", "CUT", "BR"], answer: "TR" },
-            { prompt: "Move", options: ["M", "MV", "MOV", "DISP"], answer: "M" },
-            { prompt: "Rotate", options: ["RO", "ROT", "TURN", "ANG"], answer: "RO" },
-            { prompt: "Offset", options: ["O", "OF", "PAR", "DIST"], answer: "O" },
-            { prompt: "Extend", options: ["EX", "EXT", "LEN", "STRETCH"], answer: "EX" },
-            { prompt: "Hatch", options: ["H", "HAT", "PATTERN", "FILL"], answer: "H" },
-            { prompt: "Layer Properties", options: ["LA", "LAYER", "LY", "LP"], answer: "LA" },
-            { prompt: "Properties Palette", options: ["PR", "PROP", "Ctrl + 1", "Both PR & Ctrl + 1"], answer: "Both PR & Ctrl + 1" },
-            { prompt: "Undo", options: ["U", "UNDO", "Ctrl + Z", "All of these"], answer: "All of these" },
-            { prompt: "Save Drawing", options: ["S", "SAVE", "Ctrl + S", "Both SAVE & Ctrl + S"], answer: "Both SAVE & Ctrl + S" }
-        ];
-        let currentQIndex = 0;
-        let trainerScore = 0;
-        let trainerStreak = 0;
+        function closeRequestModal() {
+            const modal = document.getElementById('request-modal');
+            const box = document.getElementById('request-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        const pageContents = {
+            about: {
+                title: 'About FREEDWG & Editorial Standards',
+                icon: 'fa-building',
+                html: `<p><strong>FREEDWG</strong> is an open architectural, structural, civil, and MEP AutoCAD (.dwg) repository curated by <strong>Alvin Panlaqui (A2construction Engineering Design Services)</strong>.</p><p>Every drawing in our repository is audited for clean vector geometry, metric scaling (1:100), and standardized AIA/engineering layer organization for compatibility with AutoCAD 2004+, BricsCAD, and ZWCAD.</p>`
+            },
+            contact: {
+                title: 'Contact & CAD File Requests',
+                icon: 'fa-envelope',
+                html: `<p>Need a specific architectural detail, structural connection, or MEP schematic? Use the <strong>Request CAD File</strong> button in the navigation bar to submit your request directly to our drafting team.</p>`
+            },
+            privacy: {
+                title: 'Privacy Policy & Cookie Disclosure',
+                icon: 'fa-shield-halved',
+                html: `<p>FREEDWG respects visitor privacy. Third-party vendors, including Google AdSense, use cookies to serve ads based on prior visits to this website or other websites. You may opt out of personalized advertising by visiting Google Ads Settings.</p>`
+            },
+            terms: {
+                title: 'Terms of Use & CAD Licensing',
+                icon: 'fa-file-contract',
+                html: `<p>All DWG files on FREEDWG are provided free of charge for educational, personal, and commercial architectural/engineering drafting projects. Redistribution or resale of raw DWG files on competing repositories is prohibited. Always verify dimensions and structural/code requirements with a licensed engineer of record prior to construction.</p>`
+            }
+        };
+
+        function openPageModal(key) {
+            const data = pageContents[key];
+            if (!data) return;
+            document.getElementById('page-modal-title').textContent = data.title;
+            document.getElementById('page-modal-icon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+            document.getElementById('page-modal-body').innerHTML = data.html;
+            const modal = document.getElementById('page-modal');
+            const box = document.getElementById('page-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+        }
+
+        function closePageModal() {
+            const modal = document.getElementById('page-modal');
+            const box = document.getElementById('page-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        // ================= BLOG ENGINE =================
+        function renderBlogGrid() {
+            const grid = document.getElementById('blog-grid');
+            const pag = document.getElementById('blog-pagination');
+            if (!grid) return;
+
+            const totalPages = Math.ceil(blogArticlesDatabase.length / BLOGS_PER_PAGE);
+            const start = (currentBlogPage - 1) * BLOGS_PER_PAGE;
+            const slice = blogArticlesDatabase.slice(start, start + BLOGS_PER_PAGE);
+
+            grid.innerHTML = slice.map((art, idx) => `
+                <article class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-6 flex flex-col justify-between shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] mb-3">
+                            <span class="text-accent-blue font-bold uppercase tracking-wider bg-accent-blue/10 px-2.5 py-0.5 rounded-full border border-accent-blue/20">${art.category}</span>
+                            <span class="text-slate-400">${art.readTime}</span>
+                        </div>
+                        <h3 onclick="openArticleModal('${art.slug}')" class="text-base font-bold text-white hover:text-accent-blue cursor-pointer mb-2 leading-snug">${art.title}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">${art.summary}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-500">${art.date}</span>
+                        <button type="button" onclick="openArticleModal('${art.slug}')" class="text-xs font-semibold text-accent-blue hover:text-red-400 flex items-center gap-1">
+                            Read Guide <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            if (pag) {
+                let pHtml = '';
+                for (let p = 1; p <= totalPages; p++) {
+                    pHtml += `<button type="button" onclick="currentBlogPage=${p}; renderBlogGrid();" class="w-9 h-9 rounded-xl text-xs font-bold border ${p === currentBlogPage ? 'bg-accent-blue text-white border-accent-blue' : 'bg-slate-900 text-slate-300 border-slate-800'}">${p}</button>`;
+                }
+                pag.innerHTML = pHtml;
+            }
+        }
+
+        function openArticleModal(slug) {
+            const art = blogArticlesDatabase.find(a => a.slug === slug);
+            if (!art) return;
+            document.getElementById('article-modal-category').textContent = art.category;
+            document.getElementById('article-modal-readtime').innerHTML = `<i class="fa-regular fa-clock text-accent-amber"></i> ${art.readTime}`;
+            document.getElementById('article-modal-date').textContent = art.date;
+            document.getElementById('article-modal-title').textContent = art.title;
+            document.getElementById('article-modal-summary').textContent = art.summary;
+            document.getElementById('article-modal-body').innerHTML = art.content;
+            const modal = document.getElementById('article-modal');
+            const box = document.getElementById('article-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            const box = document.getElementById('article-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        // ================= SANDBOX & TRAINER =================
+        let activeCadTool = 'line';
+        let cadEntities = [];
+        let draftStart = null;
+        let mousePos = { x: 0, y: 0 };
 
         function switchCadMode(mode) {
-            const canvasBtn = document.getElementById("tab-canvas-btn");
-            const trainerBtn = document.getElementById("tab-trainer-btn");
-            const canvasMode = document.getElementById("cad-canvas-mode");
-            const trainerMode = document.getElementById("cad-trainer-mode");
-
+            const canvasMode = document.getElementById('cad-canvas-mode');
+            const trainerMode = document.getElementById('cad-trainer-mode');
+            const tabCanvas = document.getElementById('tab-canvas-btn');
+            const tabTrainer = document.getElementById('tab-trainer-btn');
             if (mode === 'canvas') {
-                canvasBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2";
-                trainerBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2";
-                canvasMode.classList.remove("hidden");
-                trainerMode.classList.add("hidden");
-                setTimeout(resizeCadCanvas, 50);
+                canvasMode.classList.remove('hidden');
+                trainerMode.classList.add('hidden');
+                tabCanvas.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2';
+                tabTrainer.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2';
+                resizeCanvas();
             } else {
-                trainerBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2";
-                canvasBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2";
-                trainerMode.classList.remove("hidden");
-                canvasMode.classList.add("hidden");
-                initTrainerQuestion();
+                canvasMode.classList.add('hidden');
+                trainerMode.classList.remove('hidden');
+                tabTrainer.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2';
+                tabCanvas.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2';
+                renderTrainerQuestion();
             }
         }
 
-        window.switchCadMode = switchCadMode;
-
-        window.setCadTool = function(tool) {
-            currentCadTool = tool;
-            selectedEntityIndex = -1;
-            ['line', 'polyline', 'circle', 'rectangle', 'move', 'offset', 'trim'].forEach(t => {
-                const btn = document.getElementById(`tool-${t}`);
-                if (btn) {
-                    if (t === tool) {
-                        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent-blue text-white transition-all shadow";
-                    } else {
-                        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all";
-                    }
-                }
+        function setCadTool(tool) {
+            activeCadTool = tool;
+            draftStart = null;
+            document.querySelectorAll('[id^="tool-"]').forEach(btn => {
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
             });
-            const toolNames = { line: 'Line (L)', polyline: 'Polyline (PL)', circle: 'Circle (C)', rectangle: 'Rectangle (REC)', move: 'Move (M)', offset: 'Offset (O)', trim: 'Trim (TR)' };
-            document.getElementById("hud-tool").textContent = toolNames[tool] || tool;
-        };
-
-        window.clearCadCanvas = function() {
-            cadEntities = [];
-            selectedEntityIndex = -1;
-            redrawCadCanvas();
-        };
-
-        window.undoCadCanvas = function() {
-            cadEntities.pop();
-            selectedEntityIndex = -1;
-            redrawCadCanvas();
-        };
-
-        const canvas = document.getElementById('practice-canvas');
-        let ctx = null;
-
-        function resizeCadCanvas() {
-            if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            canvas.width = rect.width * window.devicePixelRatio;
-            canvas.height = rect.height * window.devicePixelRatio;
-            if (ctx) ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-            redrawCadCanvas();
+            const activeBtn = document.getElementById(`tool-${tool}`);
+            if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent-blue text-white transition-all shadow';
+            const hudTool = document.getElementById('hud-tool');
+            if (hudTool) hudTool.textContent = tool.toUpperCase();
         }
 
-        function redrawCadCanvas() {
+        function resizeCanvas() {
+            const canvas = document.getElementById('practice-canvas');
             if (!canvas) return;
-            if (!ctx) ctx = canvas.getContext('2d');
-            const w = canvas.width / window.devicePixelRatio;
-            const h = canvas.height / window.devicePixelRatio;
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawCadCanvas();
+        }
 
-            ctx.clearRect(0, 0, w, h);
+        function drawCadCanvas() {
+            const canvas = document.getElementById('practice-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Draw AutoCAD grid
+            // Grid
             ctx.strokeStyle = '#1e293b';
             ctx.lineWidth = 1;
-            const gridSize = 30;
-            for (let x = 0; x < w; x += gridSize) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            for (let x = 0; x < canvas.width; x += 25) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
             }
-            for (let y = 0; y < h; y += gridSize) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            for (let y = 0; y < canvas.height; y += 25) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
             }
 
-            // Draw entities
-            cadEntities.forEach((ent, idx) => {
-                ctx.strokeStyle = idx === selectedEntityIndex ? '#f59e0b' : '#ef4444';
-                ctx.fillStyle = 'rgba(239, 68, 68, 0.1)';
-                ctx.lineWidth = idx === selectedEntityIndex ? 3 : 2;
-
-                if (ent.type === 'line') {
-                    ctx.beginPath(); ctx.moveTo(ent.x1, ent.y1); ctx.lineTo(ent.x2, ent.y2); ctx.stroke();
+            // Entities
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            cadEntities.forEach(ent => {
+                ctx.beginPath();
+                if (ent.type === 'line' || ent.type === 'polyline') {
+                    ctx.moveTo(ent.x1, ent.y1); ctx.lineTo(ent.x2, ent.y2);
                 } else if (ent.type === 'circle') {
-                    const radius = Math.hypot(ent.x2 - ent.x1, ent.y2 - ent.y1);
-                    ctx.beginPath(); ctx.arc(ent.x1, ent.y1, radius, 0, Math.PI * 2); ctx.stroke(); ctx.fill();
+                    const r = Math.hypot(ent.x2 - ent.x1, ent.y2 - ent.y1);
+                    ctx.arc(ent.x1, ent.y1, r, 0, Math.PI * 2);
                 } else if (ent.type === 'rectangle') {
-                    ctx.beginPath(); ctx.rect(ent.x1, ent.y1, ent.x2 - ent.x1, ent.y2 - ent.y1); ctx.stroke(); ctx.fill();
-                } else if (ent.type === 'polyline') {
-                    if (ent.pts && ent.pts.length > 0) {
-                        ctx.beginPath();
-                        ctx.moveTo(ent.pts[0].x, ent.pts[0].y);
-                        for (let i = 1; i < ent.pts.length; i++) {
-                            ctx.lineTo(ent.pts[i].x, ent.pts[i].y);
-                        }
-                        ctx.stroke();
-                    }
+                    ctx.rect(ent.x1, ent.y1, ent.x2 - ent.x1, ent.y2 - ent.y1);
                 }
+                ctx.stroke();
             });
 
-            // Active drawing preview
-            if (drawingState.active) {
+            // Rubberband preview
+            if (draftStart) {
                 ctx.strokeStyle = '#f59e0b';
-                ctx.lineWidth = 2;
-                if (currentCadTool === 'line') {
-                    ctx.beginPath(); ctx.moveTo(drawingState.startX, drawingState.startY); ctx.lineTo(drawingState.currentX, drawingState.currentY); ctx.stroke();
-                } else if (currentCadTool === 'circle') {
-                    const r = Math.hypot(drawingState.currentX - drawingState.startX, drawingState.currentY - drawingState.startY);
-                    ctx.beginPath(); ctx.arc(drawingState.startX, drawingState.startY, r, 0, Math.PI * 2); ctx.stroke();
-                } else if (currentCadTool === 'rectangle') {
-                    ctx.beginPath(); ctx.rect(drawingState.startX, drawingState.startY, drawingState.currentX - drawingState.startX, drawingState.currentY - drawingState.startY); ctx.stroke();
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                if (activeCadTool === 'line' || activeCadTool === 'polyline') {
+                    ctx.moveTo(draftStart.x, draftStart.y); ctx.lineTo(mousePos.x, mousePos.y);
+                } else if (activeCadTool === 'circle') {
+                    const r = Math.hypot(mousePos.x - draftStart.x, mousePos.y - draftStart.y);
+                    ctx.arc(draftStart.x, draftStart.y, r, 0, Math.PI * 2);
+                } else if (activeCadTool === 'rectangle') {
+                    ctx.rect(draftStart.x, draftStart.y, mousePos.x - draftStart.x, mousePos.y - draftStart.y);
                 }
+                ctx.stroke();
+                ctx.setLineDash([]);
             }
 
-            document.getElementById("hud-count").textContent = cadEntities.length;
+            const countEl = document.getElementById('hud-count');
+            if (countEl) countEl.textContent = cadEntities.length;
         }
 
-        if (canvas) {
-            canvas.addEventListener('mousedown', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+        function clearCadCanvas() { cadEntities = []; draftStart = null; drawCadCanvas(); }
+        function undoCadCanvas() { cadEntities.pop(); draftStart = null; drawCadCanvas(); }
 
-                if (currentCadTool === 'move') {
-                    if (selectedEntityIndex === -1) {
-                        // Select closest entity
-                        selectedEntityIndex = cadEntities.length - 1; // pick latest or check distance
-                        redrawCadCanvas();
-                    } else {
-                        // Move selected entity
-                        const ent = cadEntities[selectedEntityIndex];
-                        const dx = x - ent.x1;
-                        const dy = y - ent.y1;
-                        ent.x1 += dx; ent.y1 += dy;
-                        if (ent.x2 !== undefined) { ent.x2 += dx; ent.y2 += dy; }
-                        selectedEntityIndex = -1;
-                        redrawCadCanvas();
-                    }
-                    return;
-                }
+        const trainerQuestions = [
+            { target: 'Line', answer: 'L', options: ['L', 'LI', 'LN', 'PL'] },
+            { target: 'Polyline', answer: 'PL', options: ['P', 'PL', 'PO', 'PY'] },
+            { target: 'Circle', answer: 'C', options: ['CI', 'CR', 'C', 'CC'] },
+            { target: 'Rectangle', answer: 'REC', options: ['R', 'RC', 'REC', 'RT'] },
+            { target: 'Copy', answer: 'CO', options: ['C', 'CO', 'CY', 'CC'] },
+            { target: 'Move', answer: 'M', options: ['MV', 'MO', 'M', 'ME'] },
+            { target: 'Rotate', answer: 'RO', options: ['R', 'RT', 'RO', 'ROT'] },
+            { target: 'Trim', answer: 'TR', options: ['T', 'TM', 'TR', 'TRM'] },
+            { target: 'Extend', answer: 'EX', options: ['E', 'ET', 'EX', 'EXT'] },
+            { target: 'Offset', answer: 'O', options: ['OF', 'OS', 'O', 'OFS'] },
+            { target: 'Hatch', answer: 'H', options: ['HT', 'HA', 'H', 'HC'] },
+            { target: 'Ortho Mode', answer: 'F8', options: ['F3', 'F7', 'F8', 'F10'] },
+            { target: 'Object Snap (OSNAP)', answer: 'F3', options: ['F1', 'F3', 'F8', 'F9'] },
+            { target: 'Properties Palette', answer: 'Ctrl + 1', options: ['Ctrl + 1', 'Ctrl + P', 'Ctrl + 2', 'F2'] },
+            { target: 'Arc', answer: 'A', options: ['AR', 'AC', 'A', 'ARC'] }
+        ];
+        let trainerIdx = 0, trainerScore = 0, trainerStreak = 0;
 
-                if (currentCadTool === 'offset') {
-                    if (cadEntities.length > 0) {
-                        const last = cadEntities[cadEntities.length - 1];
-                        let copy = JSON.parse(JSON.stringify(last));
-                        if (copy.x1 !== undefined) { copy.x1 += 20; copy.y1 += 20; }
-                        if (copy.x2 !== undefined) { copy.x2 += 20; copy.y2 += 20; }
-                        cadEntities.push(copy);
-                        redrawCadCanvas();
-                    }
-                    return;
-                }
-
-                if (currentCadTool === 'trim') {
-                    if (cadEntities.length > 0) {
-                        cadEntities.pop(); // Trim latest entity
-                        redrawCadCanvas();
-                    }
-                    return;
-                }
-
-                // Drawing tools
-                if (!drawingState.active) {
-                    drawingState.active = true;
-                    drawingState.startX = x;
-                    drawingState.startY = y;
-                    drawingState.currentX = x;
-                    drawingState.currentY = y;
-                } else {
-                    if (currentCadTool === 'line') {
-                        cadEntities.push({ type: 'line', x1: drawingState.startX, y1: drawingState.startY, x2: x, y2: y });
-                    } else if (currentCadTool === 'circle') {
-                        cadEntities.push({ type: 'circle', x1: drawingState.startX, y1: drawingState.startY, x2: x, y2: y });
-                    } else if (currentCadTool === 'rectangle') {
-                        cadEntities.push({ type: 'rectangle', x1: drawingState.startX, y1: drawingState.startY, x2: x, y2: y });
-                    }
-                    drawingState.active = false;
-                    redrawCadCanvas();
-                }
-            });
-
-            canvas.addEventListener('mousemove', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                document.getElementById("hud-coords").textContent = `X: ${Math.round(x)}, Y: ${Math.round(y)}`;
-
-                if (drawingState.active) {
-                    drawingState.currentX = x;
-                    drawingState.currentY = y;
-                    redrawCadCanvas();
-                }
-            });
-
-            canvas.addEventListener('mouseleave', () => {
-                if (drawingState.active) {
-                    drawingState.active = false;
-                    redrawCadCanvas();
-                }
-            });
-        }
-
-        // Trainer Quiz Logic
-        function initTrainerQuestion() {
-            if (currentQIndex >= questionsData.length) {
-                currentQIndex = 0;
-            }
-            const q = questionsData[currentQIndex];
-            document.getElementById("trainer-target").textContent = q.prompt;
-            document.getElementById("trainer-progress").textContent = `${currentQIndex + 1} / ${questionsData.length}`;
-            document.getElementById("trainer-score").textContent = trainerScore;
-            document.getElementById("trainer-streak").textContent = trainerStreak;
-            document.getElementById("trainer-feedback").textContent = "";
-
-            const optContainer = document.getElementById("trainer-options");
-            optContainer.innerHTML = q.options.map(opt => `
-                <button onclick="checkTrainerAnswer('${opt.replace(/'/g, "\\'")}')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-accent-blue text-white font-mono font-bold text-base transition-all hover:bg-slate-800">
-                    ${opt}
-                </button>
+        function renderTrainerQuestion() {
+            const q = trainerQuestions[trainerIdx % trainerQuestions.length];
+            document.getElementById('trainer-target').textContent = q.target;
+            document.getElementById('trainer-progress').textContent = `${(trainerIdx % trainerQuestions.length) + 1} / ${trainerQuestions.length}`;
+            document.getElementById('trainer-score').textContent = trainerScore;
+            document.getElementById('trainer-streak').textContent = trainerStreak;
+            document.getElementById('trainer-feedback').textContent = '';
+            document.getElementById('trainer-options').innerHTML = q.options.map(opt => `
+                <button type="button" onclick="checkTrainerAnswer('${opt}')" class="py-3 px-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-sm font-mono font-bold text-white transition-all">${opt}</button>
             `).join('');
         }
 
-        window.checkTrainerAnswer = function(selected) {
-            const q = questionsData[currentQIndex];
-            const feedbackEl = document.getElementById("trainer-feedback");
-            if (selected === q.answer) {
+        function checkTrainerAnswer(choice) {
+            const q = trainerQuestions[trainerIdx % trainerQuestions.length];
+            const fb = document.getElementById('trainer-feedback');
+            if (choice === q.answer) {
                 trainerScore += 10;
                 trainerStreak += 1;
-                feedbackEl.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> Correct! Command shortcut for ${q.prompt} is ${q.answer}.</span>`;
+                fb.innerHTML = `<span class="text-emerald-400">Correct! ${q.target} = ${q.answer}</span>`;
             } else {
                 trainerStreak = 0;
-                feedbackEl.innerHTML = `<span class="text-red-400"><i class="fa-solid fa-circle-xmark"></i> Incorrect. The correct answer was ${q.answer}.</span>`;
+                fb.innerHTML = `<span class="text-red-400">Incorrect — ${q.target} uses shortcut "${q.answer}"</span>`;
             }
-            
-            document.getElementById("trainer-score").textContent = trainerScore;
-            document.getElementById("trainer-streak").textContent = trainerStreak;
-
-            currentQIndex++;
-            setTimeout(() => {
-                initTrainerQuestion();
-            }, 1200);
-        };
-
-        window.restartTrainer = function() {
-            currentQIndex = 0;
-            trainerScore = 0;
-            trainerStreak = 0;
-            initTrainerQuestion();
-        };
-
-
-        document.addEventListener("DOMContentLoaded", () => {
-            init();
-            setTimeout(resizeCadCanvas, 100);
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                closeImageModal();
-                closeModal();
-                closeRequestModal();
-                closePageModal();
-                closeArticleModal();
-            }
-        });
-
-        function init() {
-            if (totalCountBadge) totalCountBadge.textContent = `${dwgDatabase.length} Verified CAD Blocks`;
-            injectCatalogStructuredData(dwgDatabase);
-            renderBlogGrid();
-            handleSinglePageState();
-
-            window.addEventListener("hashchange", handleSinglePageState);
-            window.addEventListener("resize", resizeCadCanvas);
-
-            if (searchInput) {
-                searchInput.addEventListener("input", (e) => {
-                    searchQuery = e.target.value.trim().toLowerCase();
-                    currentPage = 1;
-                    if (searchQuery.length > 0) { clearSearchBtn.classList.remove("hidden"); }
-                    else { clearSearchBtn.classList.add("hidden"); }
-                    renderCatalog();
-                });
-            }
-
-            if (clearSearchBtn) {
-                clearSearchBtn.addEventListener("click", () => {
-                    searchInput.value = "";
-                    searchQuery = "";
-                    currentPage = 1;
-                    clearSearchBtn.classList.add("hidden");
-                    renderCatalog();
-                });
-            }
+            trainerIdx++;
+            setTimeout(renderTrainerQuestion, 900);
         }
-    </script>
 
-    <!-- GDPR / CCPA Cookie Consent Banner for AdSense Compliance -->
-    <div id="cookie-consent-banner" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-2xl p-5 shadow-2xl">
-        <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-accent-blue/10 border border-accent-blue/30 flex items-center justify-center text-accent-blue shrink-0 mt-0.5">
-                <i class="fa-solid fa-cookie-bite"></i>
-            </div>
-            <div class="text-xs text-slate-300 leading-relaxed">
-                <p class="font-bold text-white mb-1">Cookie &amp; Privacy Notice</p>
-                <p>We use cookies and third-party services (including Google AdSense) to analyze traffic and serve relevant ads. Review our <a href="#privacy" onclick="openPageModal('privacy'); return false;" class="text-accent-blue underline">Privacy Policy</a>.</p>
-                <div class="mt-3 flex items-center gap-2">
-                    <button type="button" onclick="acceptCookies('all')" class="px-4 py-1.5 bg-accent-blue hover:bg-red-700 text-white font-semibold rounded-lg transition-colors">Accept All</button>
-                    <button type="button" onclick="acceptCookies('essential')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-lg border border-slate-700 transition-colors">Essential Only</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script>
-        (function() {
-            try {
-                if (!localStorage.getItem('freedwg_cookie_consent')) {
-                    const banner = document.getElementById('cookie-consent-banner');
-                    if (banner) banner.classList.remove('hidden');
-                }
-            } catch (e) {}
-        })();
-        window.acceptCookies = function(choice) {
-            try { localStorage.setItem('freedwg_cookie_consent', choice); } catch (e) {}
-            const banner = document.getElementById('cookie-consent-banner');
-            if (banner) banner.classList.add('hidden');
-        };
+        function restartTrainer() {
+            trainerIdx = 0; trainerScore = 0; trainerStreak = 0;
+            renderTrainerQuestion();
+        }
+
+        // ================= INITIALIZATION =================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryFilters();
+            renderGrid();
+            renderBlogGrid();
+            renderTrainerQuestion();
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    currentPage = 1;
+                    if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+                    renderGrid();
+                });
+            }
+            if (clearBtn) clearBtn.addEventListener('click', resetFilters);
+
+            const canvas = document.getElementById('practice-canvas');
+            if (canvas) {
+                canvas.addEventListener('mousemove', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    mousePos = {
+                        x: Math.round((e.clientX - rect.left) / 25) * 25,
+                        y: Math.round((e.clientY - rect.top) / 25) * 25
+                    };
+                    const coords = document.getElementById('hud-coords');
+                    if (coords) coords.textContent = `X: ${mousePos.x}, Y: ${mousePos.y}`;
+                    if (draftStart) drawCadCanvas();
+                });
+
+                canvas.addEventListener('click', () => {
+                    if (!draftStart) {
+                        draftStart = { ...mousePos };
+                    } else {
+                        cadEntities.push({
+                            type: activeCadTool,
+                            x1: draftStart.x,
+                            y1: draftStart.y,
+                            x2: mousePos.x,
+                            y2: mousePos.y
+                        });
+                        draftStart = activeCadTool === 'polyline' ? { ...mousePos } : null;
+                        drawCadCanvas();
+                    }
+                });
+            }
+        });
     </script>
 </body>
 </html>
