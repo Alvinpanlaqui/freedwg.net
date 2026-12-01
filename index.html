@@ -2702,9 +2702,10 @@
         }
     }
 
-    function clearRoute(fallback = '#catalog') {
-        if (window.location.hash && window.location.hash !== fallback) {
-            history.pushState(null, '', fallback);
+    // Restores the clean original URL (e.g., https://freedwg.net/) without any #hash
+    function resetToOriginalUrl() {
+        if (window.location.hash) {
+            history.pushState(null, '', window.location.pathname + window.location.search);
         }
         document.title = 'FREEDWG - Free Professional CAD Drawings, Blocks & Blueprints';
         const canonical = document.getElementById('meta-canonical');
@@ -2790,7 +2791,7 @@
         });
     }
 
-    // 3. Sync Category Filter buttons & Footer Category links -> #<category-slug>
+    // 3. Sync Category Filter buttons & Footer Category links -> #<category-slug> (or original URL for "All")
     function syncCategoryRoutes() {
         const filters = document.getElementById('category-filters');
         if (filters) {
@@ -2799,19 +2800,34 @@
                 const label = btn.textContent.replace(/\(\d+\)/g, '').trim();
                 if (!label) return;
                 const catSlug = slugify(label);
-                const route = catSlug === 'all' || catSlug === 'all-blocks' ? '#all' : `#${catSlug}`;
+                const isAll = catSlug === 'all' || catSlug === 'all-blocks';
 
                 btn.dataset.routeReady = 'true';
-                btn.dataset.route = route;
-                btn.addEventListener('click', () => setRoute(route));
+                btn.dataset.route = isAll ? '' : `#${catSlug}`;
+                btn.addEventListener('click', () => {
+                    if (isAll) resetToOriginalUrl();
+                    else setRoute(`#${catSlug}`);
+                });
             });
         }
 
         document.querySelectorAll('footer a[onclick*="filterByCategory"]').forEach(a => {
             const label = a.textContent.trim();
+            const catSlug = slugify(label);
             if (label) {
-                a.setAttribute('href', `#${slugify(label)}`);
+                a.setAttribute('href', catSlug === 'all' || catSlug === 'all-blocks' ? window.location.pathname : `#${catSlug}`);
             }
+        });
+    }
+
+    // 4. Sync Logo / Home links so clicking them returns to the original clean URL
+    function syncHomeResetLinks() {
+        document.querySelectorAll('a[href="#"], a[href="#top"], header a:first-child, nav a:first-child').forEach(el => {
+            if (el.dataset.homeResetReady) return;
+            el.dataset.homeResetReady = 'true';
+            el.addEventListener('click', () => {
+                resetToOriginalUrl();
+            });
         });
     }
 
@@ -2819,13 +2835,16 @@
     if (typeof origFilterByCategory === 'function') {
         window.filterByCategory = function (category, ...args) {
             origFilterByCategory.apply(this, [category, ...args]);
-            if (category) {
-                setRoute(`#${slugify(category)}`);
+            const catSlug = slugify(category);
+            if (!catSlug || catSlug === 'all' || catSlug === 'all-blocks') {
+                resetToOriginalUrl();
+            } else {
+                setRoute(`#${catSlug}`);
             }
         };
     }
 
-    // 4. Wrap Modals to Push & Clear #<name>
+    // 5. Wrap Modals to Push #<name> on open and return to original URL on close
     const origOpenImageModal = window.openImageModal;
     window.openImageModal = function (id, ...args) {
         if (typeof origOpenImageModal === 'function') origOpenImageModal.apply(this, [id, ...args]);
@@ -2842,7 +2861,7 @@
     const origCloseImageModal = window.closeImageModal;
     window.closeImageModal = function (...args) {
         if (typeof origCloseImageModal === 'function') origCloseImageModal.apply(this, args);
-        clearRoute('#catalog');
+        resetToOriginalUrl();
     };
 
     const origOpenArticleModal = window.openArticleModal;
@@ -2858,7 +2877,7 @@
     const origCloseArticleModal = window.closeArticleModal;
     window.closeArticleModal = function (...args) {
         if (typeof origCloseArticleModal === 'function') origCloseArticleModal.apply(this, args);
-        clearRoute('#blog-section');
+        resetToOriginalUrl();
     };
 
     const origOpenPageModal = window.openPageModal;
@@ -2870,7 +2889,7 @@
     const origClosePageModal = window.closePageModal;
     window.closePageModal = function (...args) {
         if (typeof origClosePageModal === 'function') origClosePageModal.apply(this, args);
-        clearRoute('#top');
+        resetToOriginalUrl();
     };
 
     const origOpenRequestModal = window.openRequestModal;
@@ -2882,17 +2901,25 @@
     const origCloseRequestModal = window.closeRequestModal;
     window.closeRequestModal = function (...args) {
         if (typeof origCloseRequestModal === 'function') origCloseRequestModal.apply(this, args);
-        clearRoute('#top');
+        resetToOriginalUrl();
     };
 
-    // 5. Resolve any #<name> URL on initial page load & Back/Forward navigation
+    // 6. Resolve any #<name> URL on initial page load & Back/Forward navigation
     function handleAllRoutes() {
         const hash = window.location.hash || '';
-        if (!hash || hash === '#') return;
 
-        const name = hash.slice(1); // strip leading '#'
+        // If hash is cleared (e.g., browser Back button to original URL), close open modals & reset filter
+        if (!hash || hash === '#') {
+            if (typeof origCloseImageModal === 'function') origCloseImageModal();
+            if (typeof origCloseArticleModal === 'function') origCloseArticleModal();
+            if (typeof origClosePageModal === 'function') origClosePageModal();
+            if (typeof origCloseRequestModal === 'function') origCloseRequestModal();
+            return;
+        }
 
-        // Check if it matches a CAD block (#<id>-<slug>)
+        const name = hash.slice(1);
+
+        // CAD block (#<id>-<slug>)
         const idMatch = name.match(/^(\d+)-/);
         if (idMatch) {
             const id = parseInt(idMatch[1], 10);
@@ -2902,7 +2929,7 @@
             }
         }
 
-        // Check if it matches a Blog article (#<slug>)
+        // Blog article (#<slug>)
         if (typeof blogArticlesDatabase !== 'undefined') {
             const article = blogArticlesDatabase.find(a => a.slug === name);
             if (article && typeof window.openArticleModal === 'function') {
@@ -2911,7 +2938,7 @@
             }
         }
 
-        // Check if it matches a Modal page (#about, #contact, #privacy, #terms, #request-cad)
+        // Modal pages (#about, #contact, #privacy, #terms, #request-cad)
         if (name === 'request-cad' && typeof window.openRequestModal === 'function') {
             window.openRequestModal();
             return;
@@ -2921,7 +2948,7 @@
             return;
         }
 
-        // Check if it matches a Category filter (#architecture, #structural, #all, etc.)
+        // Category filter (#architecture, #structural, #all, etc.)
         const filters = document.getElementById('category-filters');
         if (filters) {
             const matchBtn = Array.from(filters.querySelectorAll('button')).find(b => {
@@ -2940,6 +2967,7 @@
         syncDwgGridRoutes();
         syncBlogGridRoutes();
         syncCategoryRoutes();
+        syncHomeResetLinks();
     }
 
     ['dwg-grid', 'blog-grid', 'category-filters'].forEach(id => {
@@ -2948,6 +2976,7 @@
     });
 
     window.addEventListener('hashchange', handleAllRoutes);
+    window.addEventListener('popstate', handleAllRoutes);
     window.addEventListener('DOMContentLoaded', () => {
         syncAll();
         handleAllRoutes();
