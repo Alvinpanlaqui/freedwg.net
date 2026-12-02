@@ -117,10 +117,10 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span id="total-count-badge">10 Verified CAD Blocks</span>
                 </div>
-                <a href="?page=library" onclick="navigateToSection('library', 'catalog'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Library</a>
-                <a href="?page=cad-shortcuts" onclick="navigateToSection('cad-shortcuts', 'shortcuts-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Shortcuts</a>
-                <a href="?page=cad-tips" onclick="navigateToSection('cad-tips', 'blog-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Tips</a>
-                <a href="?page=cad-practice" onclick="navigateToSection('cad-practice', 'cad-sandbox-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Practice</a>
+                <a href="#library" onclick="navigateToSection('library', 'catalog'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Library</a>
+                <a href="#cad-shortcuts" onclick="navigateToSection('cad-shortcuts', 'shortcuts-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Shortcuts</a>
+                <a href="#cad-tips" onclick="navigateToSection('cad-tips', 'blog-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Tips</a>
+                <a href="#cad-practice" onclick="navigateToSection('cad-practice', 'cad-sandbox-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Practice</a>
                 <a href="?page=about" onclick="openPageModal('about'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">About</a>
                 <a href="?page=contact" onclick="openPageModal('contact'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Contact</a>
                 <a href="?page=privacy" onclick="openPageModal('privacy'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Privacy</a>
@@ -139,10 +139,10 @@
 
         <!-- Mobile Navigation Drawer -->
         <nav id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2">
-            <a href="?page=library" onclick="navigateToSection('library', 'catalog'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Library (<span id="mobile-count-badge">10</span> Blocks)</a>
-            <a href="?page=cad-shortcuts" onclick="navigateToSection('cad-shortcuts', 'shortcuts-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Shortcuts</a>
-            <a href="?page=cad-tips" onclick="navigateToSection('cad-tips', 'blog-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Tips</a>
-            <a href="?page=cad-practice" onclick="navigateToSection('cad-practice', 'cad-sandbox-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Practice</a>
+            <a href="#library" onclick="navigateToSection('library', 'catalog'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Library (<span id="mobile-count-badge">10</span> Blocks)</a>
+            <a href="#cad-shortcuts" onclick="navigateToSection('cad-shortcuts', 'shortcuts-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Shortcuts</a>
+            <a href="#cad-tips" onclick="navigateToSection('cad-tips', 'blog-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Tips</a>
+            <a href="#cad-practice" onclick="navigateToSection('cad-practice', 'cad-sandbox-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Practice</a>
             <a href="?page=about" onclick="openPageModal('about'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">About Us & Editorial Policy</a>
             <a href="?page=contact" onclick="openPageModal('contact'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">Contact Us</a>
             <a href="?page=privacy" onclick="openPageModal('privacy'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">Privacy Policy & Cookie Disclosure</a>
@@ -458,12 +458,12 @@
             <div>
                 <h3 class="text-sm font-bold text-white mb-2">CAD Categories</h3>
                 <div class="flex flex-wrap gap-2 text-slate-400">
-                    <a href="?category=architecture" onclick="filterByCategory('Architecture'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Architecture</a> •
-                    <a href="?category=structural" onclick="filterByCategory('Structural'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Structural</a> •
-                    <a href="?category=plumbing" onclick="filterByCategory('Plumbing'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Plumbing</a> •
-                    <a href="?category=mechanical" onclick="filterByCategory('Mechanical'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Mechanical</a> •
-                    <a href="?category=electrical" onclick="filterByCategory('Electrical'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Electrical</a> •
-                    <a href="?category=landscape" onclick="filterByCategory('Landscape'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Landscape</a>
+                    <a href="#category-architecture" onclick="filterByCategory('Architecture'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Architecture</a> •
+                    <a href="#category-structural" onclick="filterByCategory('Structural'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Structural</a> •
+                    <a href="#category-plumbing" onclick="filterByCategory('Plumbing'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Plumbing</a> •
+                    <a href="#category-mechanical" onclick="filterByCategory('Mechanical'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Mechanical</a> •
+                    <a href="#category-electrical" onclick="filterByCategory('Electrical'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Electrical</a> •
+                    <a href="#category-landscape" onclick="filterByCategory('Landscape'); scrollToSection('catalog'); return false;" class="hover:text-accent-blue">Landscape</a>
                 </div>
             </div>
             <div>
@@ -1478,9 +1478,9 @@
             if (!skipPushState) {
                 const catSlug = slugifyText(category);
                 if (!catSlug || catSlug === 'all') {
-                    setSubpageUrl('', DEFAULT_SEO.title, DEFAULT_SEO.url);
+                    setHashRoute('', DEFAULT_SEO.title, DEFAULT_SEO.url);
                 } else {
-                    setSubpageUrl(`category=${catSlug}`, `${category} CAD Blocks & Drawings | FREEDWG`, `https://freedwg.net/?category=${catSlug}`);
+                    setHashRoute(`category-${catSlug}`, `${category} CAD Blocks & Drawings | FREEDWG`, `https://freedwg.net/#category-${catSlug}`);
                 }
             }
         }
@@ -1658,6 +1658,25 @@
             if (metaOgTitle && title) metaOgTitle.setAttribute('content', title);
         }
 
+        function setHashRoute(hashSlug, title, canonicalUrl) {
+            const targetUrl = hashSlug
+                ? `${window.location.pathname}#${hashSlug}`
+                : window.location.pathname;
+            const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+            if (currentFull !== targetUrl) {
+                window.history.pushState({ hash: hashSlug || '' }, title || DEFAULT_SEO.title, targetUrl);
+            }
+            if (title) document.title = title;
+            const metaTitle = document.getElementById('meta-title');
+            const metaCanonical = document.getElementById('meta-canonical');
+            const metaOgUrl = document.getElementById('meta-og-url');
+            const metaOgTitle = document.getElementById('meta-og-title');
+            if (metaTitle && title) metaTitle.textContent = title;
+            if (metaCanonical) metaCanonical.setAttribute('href', canonicalUrl || DEFAULT_SEO.url);
+            if (metaOgUrl) metaOgUrl.setAttribute('content', canonicalUrl || DEFAULT_SEO.url);
+            if (metaOgTitle && title) metaOgTitle.setAttribute('content', title);
+        }
+
         function resetHomeSubpage() {
             setSubpageUrl('', DEFAULT_SEO.title, DEFAULT_SEO.url);
             updateBlockSEO(null);
@@ -1672,7 +1691,7 @@
                 'cad-practice': 'CAD Practice | FREEDWG'
             };
             const pageTitle = labelMap[pageSlug] || DEFAULT_SEO.title;
-            setSubpageUrl(`page=${pageSlug}`, pageTitle, `https://freedwg.net/?page=${pageSlug}`);
+            setHashRoute(pageSlug, pageTitle, `https://freedwg.net/#${pageSlug}`);
             scrollToSection(sectionId);
         }
 
@@ -1773,10 +1792,41 @@
             const categoryParam = params.get('category');
             const pageParam = params.get('page');
             const articleParam = params.get('article');
+            const rawHash = window.location.hash ? window.location.hash.slice(1) : '';
 
-            // Support legacy #hash links by normalizing them cleanly to ?query URLs
-            if (!blockParam && !categoryParam && !pageParam && !articleParam && window.location.hash) {
-                const rawHash = window.location.hash.slice(1);
+            // 1. Hash Routes (#library, #cad-shortcuts, #cad-tips, #cad-practice, #category-*)
+            if (rawHash) {
+                const hashSlug = slugifyText(rawHash);
+
+                if (hashSlug.startsWith('category-')) {
+                    const catTarget = hashSlug.replace(/^category-/, '');
+                    const cats = ['All', ...new Set(dwgDatabase.map(i => i.category))];
+                    const matched = cats.find(c => slugifyText(c) === catTarget);
+                    if (matched) {
+                        activeCategory = matched;
+                        currentPage = 1;
+                        renderCategoryFilters();
+                        renderGrid();
+                        scrollToSection('catalog');
+                    }
+                    return;
+                }
+
+                if (hashSlug === 'library') {
+                    scrollToSection('catalog');
+                    return;
+                } else if (hashSlug === 'cad-shortcuts' || hashSlug === 'shortcuts') {
+                    scrollToSection('shortcuts-section');
+                    return;
+                } else if (hashSlug === 'cad-tips' || hashSlug === 'blog') {
+                    scrollToSection('blog-section');
+                    return;
+                } else if (hashSlug === 'cad-practice' || hashSlug === 'sandbox') {
+                    scrollToSection('cad-sandbox-section');
+                    return;
+                }
+
+                // Legacy numeric block hash (#1-title -> ?block=1-title)
                 const idMatch = rawHash.match(/^(\d+)(?:-|$)/);
                 if (idMatch) {
                     const blockId = parseInt(idMatch[1], 10);
@@ -1790,6 +1840,20 @@
                 }
             }
 
+            // 2. Legacy ?category= normalization to #category-
+            if (categoryParam) {
+                const cats = ['All', ...new Set(dwgDatabase.map(i => i.category))];
+                const matched = cats.find(c => slugifyText(c) === slugifyText(categoryParam));
+                if (matched) {
+                    const catSlug = slugifyText(matched);
+                    window.history.replaceState({ hash: `category-${catSlug}` }, `${matched} CAD Blocks & Drawings | FREEDWG`, `${window.location.pathname}#category-${catSlug}`);
+                    filterByCategory(matched, true);
+                    scrollToSection('catalog');
+                }
+                return;
+            }
+
+            // 3. Query Parameter Routes (?block=, ?article=, ?page=)
             if (blockParam) {
                 const idMatch = blockParam.match(/^(\d+)(?:-|$)/);
                 const blockId = idMatch ? parseInt(idMatch[1], 10) : NaN;
@@ -1797,7 +1861,7 @@
                     const item = dwgDatabase.find(d => d.id === blockId);
                     if (item) {
                         const fullSlug = getBlockSlug(item);
-                        if (blockParam !== fullSlug || window.location.hash) {
+                        if (blockParam !== fullSlug) {
                             window.history.replaceState({ query: `block=${fullSlug}` }, `${item.title} | FREEDWG`, `${window.location.pathname}?block=${fullSlug}`);
                         }
                         openImageModal(blockId, true);
@@ -1809,19 +1873,6 @@
                 if (modal && !modal.classList.contains('hidden')) {
                     closeImageModal(true);
                 }
-            }
-
-            if (categoryParam) {
-                const cats = ['All', ...new Set(dwgDatabase.map(i => i.category))];
-                const matched = cats.find(c => slugifyText(c) === slugifyText(categoryParam));
-                if (matched) {
-                    activeCategory = matched;
-                    currentPage = 1;
-                    renderCategoryFilters();
-                    renderGrid();
-                    scrollToSection('catalog');
-                }
-                return;
             }
 
             if (articleParam) {
@@ -1836,18 +1887,16 @@
 
             if (pageParam) {
                 const p = slugifyText(pageParam);
+                // Normalize legacy section ?page= links into #hash routes
+                if (['library', 'cad-shortcuts', 'cad-tips', 'cad-practice'].includes(p)) {
+                    window.history.replaceState({ hash: p }, DEFAULT_SEO.title, `${window.location.pathname}#${p}`);
+                    handleQueryRoute();
+                    return;
+                }
                 if (['about', 'contact', 'privacy', 'terms'].includes(p)) {
                     openPageModal(p, true);
                 } else if (p === 'request-cad') {
                     openRequestModal(true);
-                } else if (p === 'library') {
-                    scrollToSection('catalog');
-                } else if (p === 'cad-shortcuts' || p === 'shortcuts') {
-                    scrollToSection('shortcuts-section');
-                } else if (p === 'cad-tips' || p === 'blog') {
-                    scrollToSection('blog-section');
-                } else if (p === 'cad-practice' || p === 'sandbox') {
-                    scrollToSection('cad-sandbox-section');
                 }
             } else {
                 const pageModal = document.getElementById('page-modal');
@@ -2267,6 +2316,7 @@
             }
         });
         window.addEventListener('popstate', handleQueryRoute);
+        window.addEventListener('hashchange', handleQueryRoute);
     </script>
 </body>
 </html>
