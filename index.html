@@ -118,9 +118,9 @@
                     <span id="total-count-badge">10 Verified CAD Blocks</span>
                 </div>
                 <a href="?page=library" onclick="navigateToSection('library', 'catalog'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Library</a>
-                <a href="?page=shortcuts" onclick="navigateToSection('shortcuts', 'shortcuts-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Shortcuts</a>
-                <a href="?page=blog" onclick="navigateToSection('blog', 'blog-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Tips</a>
-                <a href="?page=sandbox" onclick="navigateToSection('sandbox', 'cad-sandbox-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Practice</a>
+                <a href="?page=cad-shortcuts" onclick="navigateToSection('cad-shortcuts', 'shortcuts-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Shortcuts</a>
+                <a href="?page=cad-tips" onclick="navigateToSection('cad-tips', 'blog-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Tips</a>
+                <a href="?page=cad-practice" onclick="navigateToSection('cad-practice', 'cad-sandbox-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Practice</a>
                 <a href="?page=about" onclick="openPageModal('about'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">About</a>
                 <a href="?page=contact" onclick="openPageModal('contact'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Contact</a>
                 <a href="?page=privacy" onclick="openPageModal('privacy'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Privacy</a>
@@ -140,9 +140,9 @@
         <!-- Mobile Navigation Drawer -->
         <nav id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2">
             <a href="?page=library" onclick="navigateToSection('library', 'catalog'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Library (<span id="mobile-count-badge">10</span> Blocks)</a>
-            <a href="?page=shortcuts" onclick="navigateToSection('shortcuts', 'shortcuts-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Shortcuts</a>
-            <a href="?page=blog" onclick="navigateToSection('blog', 'blog-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Tips</a>
-            <a href="?page=sandbox" onclick="navigateToSection('sandbox', 'cad-sandbox-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Practice</a>
+            <a href="?page=cad-shortcuts" onclick="navigateToSection('cad-shortcuts', 'shortcuts-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Shortcuts</a>
+            <a href="?page=cad-tips" onclick="navigateToSection('cad-tips', 'blog-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Tips</a>
+            <a href="?page=cad-practice" onclick="navigateToSection('cad-practice', 'cad-sandbox-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Practice</a>
             <a href="?page=about" onclick="openPageModal('about'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">About Us & Editorial Policy</a>
             <a href="?page=contact" onclick="openPageModal('contact'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">Contact Us</a>
             <a href="?page=privacy" onclick="openPageModal('privacy'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">Privacy Policy & Cookie Disclosure</a>
@@ -1667,9 +1667,9 @@
         function navigateToSection(pageSlug, sectionId) {
             const labelMap = {
                 library: 'CAD Library | FREEDWG',
-                shortcuts: 'CAD Shortcuts | FREEDWG',
-                blog: 'CAD Tips | FREEDWG',
-                sandbox: 'CAD Practice | FREEDWG'
+                'cad-shortcuts': 'CAD Shortcuts | FREEDWG',
+                'cad-tips': 'CAD Tips | FREEDWG',
+                'cad-practice': 'CAD Practice | FREEDWG'
             };
             const pageTitle = labelMap[pageSlug] || DEFAULT_SEO.title;
             setSubpageUrl(`page=${pageSlug}`, pageTitle, `https://freedwg.net/?page=${pageSlug}`);
@@ -1842,11 +1842,11 @@
                     openRequestModal(true);
                 } else if (p === 'library') {
                     scrollToSection('catalog');
-                } else if (p === 'shortcuts') {
+                } else if (p === 'cad-shortcuts' || p === 'shortcuts') {
                     scrollToSection('shortcuts-section');
-                } else if (p === 'blog') {
+                } else if (p === 'cad-tips' || p === 'blog') {
                     scrollToSection('blog-section');
-                } else if (p === 'sandbox') {
+                } else if (p === 'cad-practice' || p === 'sandbox') {
                     scrollToSection('cad-sandbox-section');
                 }
             } else {
