@@ -2355,8 +2355,8 @@
             }
 
             if (!skipPushState) {
-                const newUrl = `${window.location.pathname}?block=${item.id}`;
-                window.history.pushState({ blockId: item.id }, item.title, newUrl);
+                const cleanUrl = `${window.location.origin}${window.location.pathname}?block=${item.id}`;
+                window.history.replaceState({ blockId: item.id }, item.title, cleanUrl);
             }
 
             updateBlockSEO(item);
@@ -2381,8 +2381,9 @@
                 modal.classList.add('hidden');
             }, 200);
 
-            if (!skipPushState && window.location.search.includes('block=')) {
-                window.history.pushState({}, DEFAULT_SEO.title, window.location.pathname);
+            if (!skipPushState && (window.location.search.includes('block=') || window.location.hash)) {
+                const rootUrl = `${window.location.origin}${window.location.pathname}`;
+                window.history.replaceState({}, DEFAULT_SEO.title, rootUrl);
             }
 
             updateBlockSEO(null);
@@ -2391,6 +2392,23 @@
         function handleQueryRoute() {
             const params = new URLSearchParams(window.location.search);
             const blockParam = params.get('block');
+
+            if (blockParam) {
+                const blockId = parseInt(blockParam, 10);
+                if (!isNaN(blockId)) {
+                    if (window.location.hash) {
+                        const cleanUrl = `${window.location.origin}${window.location.pathname}?block=${blockId}`;
+                        window.history.replaceState({ blockId }, '', cleanUrl);
+                    }
+                    openImageModal(blockId, true);
+                }
+            } else {
+                const modal = document.getElementById('image-preview-modal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeImageModal(true);
+                }
+            }
+        }
 
             if (blockParam) {
                 const blockId = parseInt(blockParam, 10);
