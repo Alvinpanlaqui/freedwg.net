@@ -115,12 +115,12 @@
             <div class="hidden md:flex items-center gap-6">
                 <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/50 text-xs text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span id="total-count-badge">102 Verified CAD Blocks</span>
+                    <span id="total-count-badge">10 Verified CAD Blocks</span>
                 </div>
                 <a href="?page=library" onclick="navigateToSection('library', 'catalog'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Library</a>
-                <a href="?page=shortcuts" onclick="navigateToSection('shortcuts', 'shortcuts-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Shortcuts</a>
-                <a href="?page=blog" onclick="navigateToSection('blog', 'blog-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Blog</a>
-                <a href="?page=sandbox" onclick="navigateToSection('sandbox', 'cad-sandbox-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Sandbox</a>
+                <a href="?page=shortcuts" onclick="navigateToSection('shortcuts', 'shortcuts-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Shortcuts</a>
+                <a href="?page=blog" onclick="navigateToSection('blog', 'blog-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Tips</a>
+                <a href="?page=sandbox" onclick="navigateToSection('sandbox', 'cad-sandbox-section'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">CAD Practice</a>
                 <a href="?page=about" onclick="openPageModal('about'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">About</a>
                 <a href="?page=contact" onclick="openPageModal('contact'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Contact</a>
                 <a href="?page=privacy" onclick="openPageModal('privacy'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Privacy</a>
@@ -139,10 +139,10 @@
 
         <!-- Mobile Navigation Drawer -->
         <nav id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2">
-            <a href="?page=library" onclick="navigateToSection('library', 'catalog'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Library (102 Blocks)</a>
-            <a href="?page=shortcuts" onclick="navigateToSection('shortcuts', 'shortcuts-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">AutoCAD Keyboard Shortcuts</a>
-            <a href="?page=blog" onclick="navigateToSection('blog', 'blog-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Engineering Blog</a>
-            <a href="?page=sandbox" onclick="navigateToSection('sandbox', 'cad-sandbox-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">AutoCAD Practice Sandbox</a>
+            <a href="?page=library" onclick="navigateToSection('library', 'catalog'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Library (<span id="mobile-count-badge">10</span> Blocks)</a>
+            <a href="?page=shortcuts" onclick="navigateToSection('shortcuts', 'shortcuts-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Shortcuts</a>
+            <a href="?page=blog" onclick="navigateToSection('blog', 'blog-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Tips</a>
+            <a href="?page=sandbox" onclick="navigateToSection('sandbox', 'cad-sandbox-section'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">CAD Practice</a>
             <a href="?page=about" onclick="openPageModal('about'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">About Us & Editorial Policy</a>
             <a href="?page=contact" onclick="openPageModal('contact'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">Contact Us</a>
             <a href="?page=privacy" onclick="openPageModal('privacy'); toggleMobileMenu(); return false;" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">Privacy Policy & Cookie Disclosure</a>
@@ -212,7 +212,7 @@
                     <div class="flex items-center gap-3 bg-slate-900 border border-slate-800 px-4 py-2.5 rounded-xl shadow-lg shrink-0">
                         <div class="w-2.5 h-2.5 rounded-full bg-accent-blue animate-pulse"></div>
                         <span class="text-xs text-slate-300 font-medium">
-                            Showing <span id="item-count" class="font-bold text-white">102</span> CAD items (<span class="text-slate-400">96 per page</span>)
+                            Showing <span id="item-count" class="font-bold text-white">10</span> CAD items (<span class="text-slate-400">96 per page</span>)
                         </span>
                     </div>
                 </div>
@@ -1516,6 +1516,13 @@
             });
 
             if (itemCount) itemCount.textContent = filtered.length;
+            const totalBadge = document.getElementById('total-count-badge');
+            if (totalBadge) {
+                const countToShow = (activeCategory === 'All' && !searchQuery.trim()) ? dwgDatabase.length : filtered.length;
+                totalBadge.textContent = `${countToShow} Verified CAD Block${countToShow === 1 ? '' : 's'}`;
+            }
+            const mobileBadge = document.getElementById('mobile-count-badge');
+            if (mobileBadge) mobileBadge.textContent = dwgDatabase.length;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -1660,9 +1667,9 @@
         function navigateToSection(pageSlug, sectionId) {
             const labelMap = {
                 library: 'CAD Library | FREEDWG',
-                shortcuts: 'AutoCAD Keyboard Shortcuts | FREEDWG',
-                blog: 'CAD Engineering Blog | FREEDWG',
-                sandbox: 'AutoCAD Practice Sandbox | FREEDWG'
+                shortcuts: 'CAD Shortcuts | FREEDWG',
+                blog: 'CAD Tips | FREEDWG',
+                sandbox: 'CAD Practice | FREEDWG'
             };
             const pageTitle = labelMap[pageSlug] || DEFAULT_SEO.title;
             setSubpageUrl(`page=${pageSlug}`, pageTitle, `https://freedwg.net/?page=${pageSlug}`);
