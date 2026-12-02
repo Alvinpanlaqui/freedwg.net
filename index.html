@@ -458,34 +458,34 @@
             <div>
                 <h3 class="text-sm font-bold text-white mb-2">CAD Categories</h3>
                 <div class="flex flex-wrap gap-2 text-slate-400">
-                    <a href="#catalog" onclick="filterByCategory(\'Architecture\'); return false;" class="hover:text-accent-blue">Architecture</a> •
-                    <a href="#catalog" onclick="filterByCategory(\'Structural\'); return false;" class="hover:text-accent-blue">Structural</a> •
-                    <a href="#catalog" onclick="filterByCategory(\'Plumbing\'); return false;" class="hover:text-accent-blue">Plumbing</a> •
-                    <a href="#catalog" onclick="filterByCategory(\'Mechanical\'); return false;" class="hover:text-accent-blue">Mechanical</a> •
-                    <a href="#catalog" onclick="filterByCategory(\'Electrical\'); return false;" class="hover:text-accent-blue">Electrical</a> •
-                    <a href="#catalog" onclick="filterByCategory(\'Landscape\'); return false;" class="hover:text-accent-blue">Landscape</a>
+                    <a href="#catalog" onclick="filterByCategory('Architecture'); return false;" class="hover:text-accent-blue">Architecture</a> •
+                    <a href="#catalog" onclick="filterByCategory('Structural'); return false;" class="hover:text-accent-blue">Structural</a> •
+                    <a href="#catalog" onclick="filterByCategory('Plumbing'); return false;" class="hover:text-accent-blue">Plumbing</a> •
+                    <a href="#catalog" onclick="filterByCategory('Mechanical'); return false;" class="hover:text-accent-blue">Mechanical</a> •
+                    <a href="#catalog" onclick="filterByCategory('Electrical'); return false;" class="hover:text-accent-blue">Electrical</a> •
+                    <a href="#catalog" onclick="filterByCategory('Landscape'); return false;" class="hover:text-accent-blue">Landscape</a>
                 </div>
             </div>
             <div>
                 <h3 class="text-sm font-bold text-white mb-2">Transparency & Policies</h3>
                 <ul class="space-y-1.5 text-slate-400">
-                    <li><a href="#about" onclick="openPageModal(\'about\'); return false;" class="hover:text-accent-blue transition-colors">About Us & Editorial Standards</a></li>
-                    <li><a href="#contact" onclick="openPageModal(\'contact\'); return false;" class="hover:text-accent-blue transition-colors">Contact & CAD File Requests</a></li>
-                    <li><a href="#privacy" onclick="openPageModal(\'privacy\'); return false;" class="hover:text-accent-blue transition-colors">Privacy Policy & AdSense Cookie Notice</a></li>
-                    <li><a href="#terms" onclick="openPageModal(\'terms\'); return false;" class="hover:text-accent-blue transition-colors">Terms of Use & Licensing</a></li>
+                    <li><a href="#about" onclick="openPageModal('about'); return false;" class="hover:text-accent-blue transition-colors">About Us & Editorial Standards</a></li>
+                    <li><a href="#contact" onclick="openPageModal('contact'); return false;" class="hover:text-accent-blue transition-colors">Contact & CAD File Requests</a></li>
+                    <li><a href="#privacy" onclick="openPageModal('privacy'); return false;" class="hover:text-accent-blue transition-colors">Privacy Policy & AdSense Cookie Notice</a></li>
+                    <li><a href="#terms" onclick="openPageModal('terms'); return false;" class="hover:text-accent-blue transition-colors">Terms of Use & Licensing</a></li>
                 </ul>
             </div>
         </div>
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 w-full">
             <p>&copy; 2026 FREEDWG. Professional Open CAD Repository. Built for Architects & Engineers.</p>
             <div class="flex flex-wrap justify-center gap-4 text-slate-400">
-                <a href="#about" onclick="openPageModal(\'about\'); return false;" class="hover:text-accent-blue transition-colors">About Us</a>
+                <a href="#about" onclick="openPageModal('about'); return false;" class="hover:text-accent-blue transition-colors">About Us</a>
                 <span>•</span>
-                <a href="#contact" onclick="openPageModal(\'contact\'); return false;" class="hover:text-accent-blue transition-colors">Contact Us</a>
+                <a href="#contact" onclick="openPageModal('contact'); return false;" class="hover:text-accent-blue transition-colors">Contact Us</a>
                 <span>•</span>
-                <a href="#privacy" onclick="openPageModal(\'privacy\'); return false;" class="hover:text-accent-blue transition-colors">Privacy Policy</a>
+                <a href="#privacy" onclick="openPageModal('privacy'); return false;" class="hover:text-accent-blue transition-colors">Privacy Policy</a>
                 <span>•</span>
-                <a href="#terms" onclick="openPageModal(\'terms\'); return false;" class="hover:text-accent-blue transition-colors">Terms & Conditions</a>
+                <a href="#terms" onclick="openPageModal('terms'); return false;" class="hover:text-accent-blue transition-colors">Terms & Conditions</a>
             </div>
         </div>
     </footer>
@@ -2389,7 +2389,7 @@
             updateBlockSEO(null);
         }
 
-        function handleQueryRoute() {
+       function handleQueryRoute() {
             const params = new URLSearchParams(window.location.search);
             const blockParam = params.get('block');
 
@@ -2405,19 +2405,317 @@
             } else {
                 const modal = document.getElementById('image-preview-modal');
                 if (modal && !modal.classList.contains('hidden')) {
-                    closeImageModal(true); }
-
-            if (blockParam) {
-                const blockId = parseInt(blockParam, 10);
-                if (!isNaN(blockId)) {
-                    openImageModal(blockId, true);
-                }
-            } else {
-                const modal = document.getElementById('image-preview-modal');
-                if (modal && !modal.classList.contains('hidden')) {
                     closeImageModal(true);
                 }
             }
+        }
+
+        function openDownloadModal(id) {
+            const item = dwgDatabase.find(d => d.id === id);
+            if (!item) return;
+            selectedDownloadItem = item;
+
+            document.getElementById('modal-category').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-size').textContent = item.fileSize;
+
+            const modal = document.getElementById('download-modal');
+            const box = document.getElementById('modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('download-modal');
+            const box = document.getElementById('modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        function executeDownload() {
+            if (!selectedDownloadItem) return;
+            window.open(selectedDownloadItem.downloadLink, '_blank', 'noopener,noreferrer');
+            showToast('Download Started', `${selectedDownloadItem.title} opened in Google Drive.`);
+            closeModal();
+        }
+
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // ================= REQUEST & POLICY MODALS =================
+        function openRequestModal() {
+            const modal = document.getElementById('request-modal');
+            const box = document.getElementById('request-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+        }
+
+        function closeRequestModal() {
+            const modal = document.getElementById('request-modal');
+            const box = document.getElementById('request-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        const pageContents = {
+            about: {
+                title: 'About FREEDWG & Editorial Standards',
+                icon: 'fa-building',
+                html: `<p><strong>FREEDWG</strong> is an open architectural, structural, civil, and MEP AutoCAD (.dwg) repository curated by <strong>Alvin Panlaqui (A2construction Engineering Design Services)</strong>.</p><p>Every drawing in our repository is audited for clean vector geometry, metric scaling (1:100), and standardized AIA/engineering layer organization for compatibility with AutoCAD 2004+, BricsCAD, and ZWCAD.</p>`
+            },
+            contact: {
+                title: 'Contact & CAD File Requests',
+                icon: 'fa-envelope',
+                html: `<p>Need a specific architectural detail, structural connection, or MEP schematic? Use the <strong>Request CAD File</strong> button in the navigation bar to submit your request directly to our drafting team.</p>`
+            },
+            privacy: {
+                title: 'Privacy Policy & Cookie Disclosure',
+                icon: 'fa-shield-halved',
+                html: `<p>FREEDWG respects visitor privacy. Third-party vendors, including Google AdSense, use cookies to serve ads based on prior visits to this website or other websites. You may opt out of personalized advertising by visiting Google Ads Settings.</p>`
+            },
+            terms: {
+                title: 'Terms of Use & CAD Licensing',
+                icon: 'fa-file-contract',
+                html: `<p>All DWG files on FREEDWG are provided free of charge for educational, personal, and commercial architectural/engineering drafting projects. Redistribution or resale of raw DWG files on competing repositories is prohibited. Always verify dimensions and structural/code requirements with a licensed engineer of record prior to construction.</p>`
+            }
+        };
+
+        function openPageModal(key) {
+            const data = pageContents[key];
+            if (!data) return;
+            document.getElementById('page-modal-title').textContent = data.title;
+            document.getElementById('page-modal-icon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+            document.getElementById('page-modal-body').innerHTML = data.html;
+            const modal = document.getElementById('page-modal');
+            const box = document.getElementById('page-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+        }
+
+        function closePageModal() {
+            const modal = document.getElementById('page-modal');
+            const box = document.getElementById('page-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        // ================= BLOG ENGINE =================
+        function renderBlogGrid() {
+            const grid = document.getElementById('blog-grid');
+            const pag = document.getElementById('blog-pagination');
+            if (!grid) return;
+
+            const totalPages = Math.ceil(blogArticlesDatabase.length / BLOGS_PER_PAGE);
+            const start = (currentBlogPage - 1) * BLOGS_PER_PAGE;
+            const slice = blogArticlesDatabase.slice(start, start + BLOGS_PER_PAGE);
+
+            grid.innerHTML = slice.map(art => `
+                <article class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-6 flex flex-col justify-between shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] mb-3">
+                            <span class="text-accent-blue font-bold uppercase tracking-wider bg-accent-blue/10 px-2.5 py-0.5 rounded-full border border-accent-blue/20">${art.category}</span>
+                            <span class="text-slate-400">${art.readTime}</span>
+                        </div>
+                        <h3 onclick="openArticleModal('${art.slug}')" class="text-base font-bold text-white hover:text-accent-blue cursor-pointer mb-2 leading-snug">${art.title}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">${art.summary}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-500">${art.date}</span>
+                        <button type="button" onclick="openArticleModal('${art.slug}')" class="text-xs font-semibold text-accent-blue hover:text-red-400 flex items-center gap-1">
+                            Read Guide <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            if (pag) {
+                let pHtml = '';
+                for (let p = 1; p <= totalPages; p++) {
+                    pHtml += `<button type="button" onclick="currentBlogPage=${p}; renderBlogGrid();" class="w-9 h-9 rounded-xl text-xs font-bold border ${p === currentBlogPage ? 'bg-accent-blue text-white border-accent-blue' : 'bg-slate-900 text-slate-300 border-slate-800'}">${p}</button>`;
+                }
+                pag.innerHTML = pHtml;
+            }
+        }
+
+        function openArticleModal(slug) {
+            const art = blogArticlesDatabase.find(a => a.slug === slug);
+            if (!art) return;
+            document.getElementById('article-modal-category').textContent = art.category;
+            document.getElementById('article-modal-readtime').innerHTML = `<i class="fa-regular fa-clock text-accent-amber"></i> ${art.readTime}`;
+            document.getElementById('article-modal-date').textContent = art.date;
+            document.getElementById('article-modal-title').textContent = art.title;
+            document.getElementById('article-modal-summary').textContent = art.summary;
+            document.getElementById('article-modal-body').innerHTML = art.content;
+            const modal = document.getElementById('article-modal');
+            const box = document.getElementById('article-modal-container');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            const box = document.getElementById('article-modal-container');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        // ================= SANDBOX & TRAINER =================
+        let activeCadTool = 'line';
+        let cadEntities = [];
+        let draftStart = null;
+        let mousePos = { x: 0, y: 0 };
+
+        function switchCadMode(mode) {
+            const canvasMode = document.getElementById('cad-canvas-mode');
+            const trainerMode = document.getElementById('cad-trainer-mode');
+            const tabCanvas = document.getElementById('tab-canvas-btn');
+            const tabTrainer = document.getElementById('tab-trainer-btn');
+            if (mode === 'canvas') {
+                canvasMode.classList.remove('hidden');
+                trainerMode.classList.add('hidden');
+                tabCanvas.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2';
+                tabTrainer.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2';
+                resizeCanvas();
+            } else {
+                canvasMode.classList.add('hidden');
+                trainerMode.classList.remove('hidden');
+                tabTrainer.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2';
+                tabCanvas.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2';
+                renderTrainerQuestion();
+            }
+        }
+
+        function setCadTool(tool) {
+            activeCadTool = tool;
+            draftStart = null;
+            document.querySelectorAll('[id^="tool-"]').forEach(btn => {
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+            });
+            const activeBtn = document.getElementById(`tool-${tool}`);
+            if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent-blue text-white transition-all shadow';
+            const hudTool = document.getElementById('hud-tool');
+            if (hudTool) hudTool.textContent = tool.toUpperCase();
+        }
+
+        function resizeCanvas() {
+            const canvas = document.getElementById('practice-canvas');
+            if (!canvas) return;
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawCadCanvas();
+        }
+
+        function drawCadCanvas() {
+            const canvas = document.getElementById('practice-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 25) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += 25) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            cadEntities.forEach(ent => {
+                ctx.beginPath();
+                if (ent.type === 'line' || ent.type === 'polyline') {
+                    ctx.moveTo(ent.x1, ent.y1); ctx.lineTo(ent.x2, ent.y2);
+                } else if (ent.type === 'circle') {
+                    const r = Math.hypot(ent.x2 - ent.x1, ent.y2 - ent.y1);
+                    ctx.arc(ent.x1, ent.y1, r, 0, Math.PI * 2);
+                } else if (ent.type === 'rectangle') {
+                    ctx.rect(ent.x1, ent.y1, ent.x2 - ent.x1, ent.y2 - ent.y1);
+                }
+                ctx.stroke();
+            });
+
+            if (draftStart) {
+                ctx.strokeStyle = '#f59e0b';
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                if (activeCadTool === 'line' || activeCadTool === 'polyline') {
+                    ctx.moveTo(draftStart.x, draftStart.y); ctx.lineTo(mousePos.x, mousePos.y);
+                } else if (activeCadTool === 'circle') {
+                    const r = Math.hypot(mousePos.x - draftStart.x, mousePos.y - draftStart.y);
+                    ctx.arc(draftStart.x, draftStart.y, r, 0, Math.PI * 2);
+                } else if (activeCadTool === 'rectangle') {
+                    ctx.rect(draftStart.x, draftStart.y, mousePos.x - draftStart.x, mousePos.y - draftStart.y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            const countEl = document.getElementById('hud-count');
+            if (countEl) countEl.textContent = cadEntities.length;
+        }
+
+        function clearCadCanvas() { cadEntities = []; draftStart = null; drawCadCanvas(); }
+        function undoCadCanvas() { cadEntities.pop(); draftStart = null; drawCadCanvas(); }
+
+        const trainerQuestions = [
+            { target: 'Line', answer: 'L', options: ['L', 'LI', 'LN', 'PL'] },
+            { target: 'Polyline', answer: 'PL', options: ['P', 'PL', 'PO', 'PY'] },
+            { target: 'Circle', answer: 'C', options: ['CI', 'CR', 'C', 'CC'] },
+            { target: 'Rectangle', answer: 'REC', options: ['R', 'RC', 'REC', 'RT'] },
+            { target: 'Copy', answer: 'CO', options: ['C', 'CO', 'CY', 'CC'] },
+            { target: 'Move', answer: 'M', options: ['MV', 'MO', 'M', 'ME'] },
+            { target: 'Rotate', answer: 'RO', options: ['R', 'RT', 'RO', 'ROT'] },
+            { target: 'Trim', answer: 'TR', options: ['T', 'TM', 'TR', 'TRM'] },
+            { target: 'Extend', answer: 'EX', options: ['E', 'ET', 'EX', 'EXT'] },
+            { target: 'Offset', answer: 'O', options: ['OF', 'OS', 'O', 'OFS'] },
+            { target: 'Hatch', answer: 'H', options: ['HT', 'HA', 'H', 'HC'] },
+            { target: 'Ortho Mode', answer: 'F8', options: ['F3', 'F7', 'F8', 'F10'] },
+            { target: 'Object Snap (OSNAP)', answer: 'F3', options: ['F1', 'F3', 'F8', 'F9'] },
+            { target: 'Properties Palette', answer: 'Ctrl + 1', options: ['Ctrl + 1', 'Ctrl + P', 'Ctrl + 2', 'F2'] },
+            { target: 'Arc', answer: 'A', options: ['AR', 'AC', 'A', 'ARC'] }
+        ];
+        let trainerIdx = 0, trainerScore = 0, trainerStreak = 0;
+
+        function renderTrainerQuestion() {
+            const q = trainerQuestions[trainerIdx % trainerQuestions.length];
+            document.getElementById('trainer-target').textContent = q.target;
+            document.getElementById('trainer-progress').textContent = `${(trainerIdx % trainerQuestions.length) + 1} / ${trainerQuestions.length}`;
+            document.getElementById('trainer-score').textContent = trainerScore;
+            document.getElementById('trainer-streak').textContent = trainerStreak;
+            document.getElementById('trainer-feedback').textContent = '';
+            document.getElementById('trainer-options').innerHTML = q.options.map(opt => `
+                <button type="button" onclick="checkTrainerAnswer('${opt}')" class="py-3 px-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-sm font-mono font-bold text-white transition-all">${opt}</button>
+            `).join('');
+        }
+
+        function checkTrainerAnswer(choice) {
+            const q = trainerQuestions[trainerIdx % trainerQuestions.length];
+            const fb = document.getElementById('trainer-feedback');
+            if (choice === q.answer) {
+                trainerScore += 10;
+                trainerStreak += 1;
+                fb.innerHTML = `<span class="text-emerald-400">Correct! ${q.target} = ${q.answer}</span>`;
+            } else {
+                trainerStreak = 0;
+                fb.innerHTML = `<span class="text-red-400">Incorrect — ${q.target} uses shortcut "${q.answer}"</span>`;
+            }
+            trainerIdx++;
+            setTimeout(renderTrainerQuestion, 900);
+        }
+
+        function restartTrainer() {
+            trainerIdx = 0; trainerScore = 0; trainerStreak = 0;
+            renderTrainerQuestion();
         }
 
         // Inject JSON-LD ItemList Schema for Google Indexing
@@ -2455,7 +2753,53 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderCategoryFilters();
             renderGrid();
+            renderBlogGrid();
+            renderTrainerQuestion();
+            resizeCanvas();
             handleQueryRoute();
+            window.addEventListener('resize', resizeCanvas);
+
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    currentPage = 1;
+                    if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+                    renderGrid();
+                });
+            }
+            if (clearBtn) clearBtn.addEventListener('click', resetFilters);
+
+            const canvas = document.getElementById('practice-canvas');
+            if (canvas) {
+                canvas.addEventListener('mousemove', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    mousePos = {
+                        x: Math.round((e.clientX - rect.left) / 25) * 25,
+                        y: Math.round((e.clientY - rect.top) / 25) * 25
+                    };
+                    const coords = document.getElementById('hud-coords');
+                    if (coords) coords.textContent = `X: ${mousePos.x}, Y: ${mousePos.y}`;
+                    if (draftStart) drawCadCanvas();
+                });
+
+                canvas.addEventListener('click', () => {
+                    if (!draftStart) {
+                        draftStart = { ...mousePos };
+                    } else {
+                        cadEntities.push({
+                            type: activeCadTool,
+                            x1: draftStart.x,
+                            y1: draftStart.y,
+                            x2: mousePos.x,
+                            y2: mousePos.y
+                        });
+                        draftStart = activeCadTool === 'polyline' ? { ...mousePos } : null;
+                        drawCadCanvas();
+                    }
+                });
+            }
         });
         window.addEventListener('popstate', handleQueryRoute);
     </script>
