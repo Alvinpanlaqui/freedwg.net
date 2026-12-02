@@ -2397,7 +2397,7 @@
                 const blockId = parseInt(blockParam, 10);
                 if (!isNaN(blockId)) {
                     if (window.location.hash) {
-                        const cleanUrl = `${window.location.origin}${window.location.pathname}?block=${blockId}`;
+                        const cleanUrl = `${window.location.origin}${window.location.pathname}?block=${item.id}`;
                         window.history.replaceState({ blockId }, '', cleanUrl);
                     }
                     openImageModal(blockId, true);
