@@ -2179,86 +2179,88 @@
         }
 
         function renderGrid() {
-    const grid = document.getElementById('dwg-grid');
-    const emptyState = document.getElementById('empty-state');
-    const itemCount = document.getElementById('item-count');
+            const grid = document.getElementById('dwg-grid');
+            const emptyState = document.getElementById('empty-state');
+            const itemCount = document.getElementById('item-count');
 
-    const filtered = dwgDatabase.filter(item => {
-        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
-        const q = searchQuery.toLowerCase().trim();
-        const matchesSearch = !q ||
-            item.title.toLowerCase().includes(q) ||
-            item.category.toLowerCase().includes(q) ||
-            (item.shortDescription && item.shortDescription.toLowerCase().includes(q)) ||
-            (item.description && item.description.toLowerCase().includes(q)) ||
-            item.tags.some(t => t.toLowerCase().includes(q));
-        return matchesCat && matchesSearch;
-    });
+            const filtered = dwgDatabase.filter(item => {
+                const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    (item.shortDescription && item.shortDescription.toLowerCase().includes(q)) ||
+                    (item.description && item.description.toLowerCase().includes(q)) ||
+                    item.tags.some(t => t.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
+            });
 
-    if (itemCount) itemCount.textContent = filtered.length;
+            if (itemCount) itemCount.textContent = filtered.length;
 
-    if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        renderPagination(0);
-        return;
-    }
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                renderPagination(0);
+                return;
+            }
 
-    emptyState.classList.add('hidden');
+            emptyState.classList.add('hidden');
 
-    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
-    if (currentPage > totalPages) currentPage = 1;
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+            const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+            if (currentPage > totalPages) currentPage = 1;
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
 
-    grid.innerHTML = pageItems.map(item => `
-        <article class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full transition-all duration-200 group">
-            <!-- Thumbnail Preview -->
-            <div onclick="openImageModal(${item.id})" class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer border-b border-slate-800">
-                <img src="${item.image}" alt="${item.Alt || item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                <span class="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider text-white bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800">
-                    ${item.category}
-                </span>
-                <span class="absolute bottom-3 right-3 text-[11px] font-medium text-slate-200 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800">
-                    ${item.fileSize}
-                </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 flex flex-col flex-grow">
-                <h3 onclick="openImageModal(${item.id})" class="text-sm sm:text-base font-bold text-white hover:text-accent-blue cursor-pointer transition-colors">
-                    ${item.title}
-                </h3>
-
-                <!-- Grid Block Description -->
-                <p class="item-desc text-xs text-slate-400 leading-relaxed mb-4" title="${(item.shortDescription || item.description).replace(/"/g, '&quot;')}">
-                    ${item.shortDescription || item.description}
-                </p>
-
-                <!-- Tags -->
-                <div class="flex flex-wrap gap-1.5 mb-4 mt-auto">
-                    ${item.tags.slice(0, 3).map(tag => `
-                        <span class="text-[10px] font-medium text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700/60">
-                            #${tag}
+            grid.innerHTML = pageItems.map(item => `
+                <article id="dwg-${item.id}" class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full transition-all duration-200 group">
+                    <!-- Thumbnail Preview -->
+                    <a href="?block=${item.id}" onclick="openImageModal(${item.id}); return false;" class="relative aspect-[4/3] bg-slate-950 overflow-hidden block border-b border-slate-800">
+                        <img src="${item.image}" alt="${item.Alt || item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider text-white bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800">
+                            ${item.category}
                         </span>
-                    `).join('')}
-                </div>
+                        <span class="absolute bottom-3 right-3 text-[11px] font-medium text-slate-200 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-800">
+                            ${item.fileSize}
+                        </span>
+                    </a>
 
-                <!-- Actions -->
-                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                    <button type="button" onclick="openImageModal(${item.id})" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5">
-                        <i class="fa-regular fa-eye"></i> Preview
-                    </button>
-                    <button type="button" onclick="openDownloadModal(${item.id})" class="flex-grow py-2 px-3 bg-accent-blue hover:bg-red-700 text-white text-xs font-semibold rounded-xl shadow-lg shadow-accent-blue/20 transition-all flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-download"></i> Download DWG
-                    </button>
-                </div>
-            </div>
-        </article>
-    `).join('');
+                    <!-- Card Content -->
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-sm sm:text-base font-bold text-white hover:text-accent-blue transition-colors">
+                            <a href="?block=${item.id}" onclick="openImageModal(${item.id}); return false;">
+                                ${item.title}
+                            </a>
+                        </h3>
 
-    renderPagination(totalPages);
-}
+                        <!-- Grid Block Description -->
+                        <p class="item-desc text-xs text-slate-400 leading-relaxed mb-4" title="${(item.shortDescription || item.description).replace(/"/g, '&quot;')}">
+                            ${item.shortDescription || item.description}
+                        </p>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-1.5 mb-4 mt-auto">
+                            ${item.tags.slice(0, 3).map(tag => `
+                                <span class="text-[10px] font-medium text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700/60">
+                                    #${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <a href="?block=${item.id}" onclick="openImageModal(${item.id}); return false;" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5">
+                                <i class="fa-regular fa-eye"></i> Preview
+                            </a>
+                            <button type="button" onclick="openDownloadModal(${item.id})" class="flex-grow py-2 px-3 bg-accent-blue hover:bg-red-700 text-white text-xs font-semibold rounded-xl shadow-lg shadow-accent-blue/20 transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Download DWG
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            renderPagination(totalPages);
+        }
 
         function renderPagination(totalPages) {
             const container = document.getElementById('pagination-container');
@@ -2289,404 +2291,158 @@
             scrollToSection('catalog');
         }
 
-        // ================= PREVIEW & DOWNLOAD MODALS =================
-        function openImageModal(id) {
+        // ================= SEO & QUERY PARAMETER ROUTING (?block=ID) =================
+        const DEFAULT_SEO = {
+            title: "FREEDWG - Free Professional CAD Drawings, Blocks & Blueprints",
+            desc: "Download high-quality 2D & 3D DWG drawings, architectural CAD blocks, interior details, and engineering schematics for free.",
+            url: "https://freedwg.net/"
+        };
+
+        function updateBlockSEO(item) {
+            const metaTitle = document.getElementById('meta-title');
+            const metaDesc = document.getElementById('meta-desc');
+            const metaCanonical = document.getElementById('meta-canonical');
+            const metaOgUrl = document.getElementById('meta-og-url');
+            const metaOgTitle = document.getElementById('meta-og-title');
+            const metaOgDesc = document.getElementById('meta-og-desc');
+
+            if (item) {
+                const blockUrl = `https://freedwg.net/?block=${item.id}`;
+                const blockDesc = (item.shortDescription || item.description || "").slice(0, 160);
+
+                document.title = `${item.title} | FREEDWG`;
+                if (metaTitle) metaTitle.textContent = `${item.title} | FREEDWG`;
+                if (metaDesc) metaDesc.setAttribute('content', blockDesc);
+                if (metaCanonical) metaCanonical.setAttribute('href', blockUrl);
+                if (metaOgUrl) metaOgUrl.setAttribute('content', blockUrl);
+                if (metaOgTitle) metaOgTitle.setAttribute('content', item.title);
+                if (metaOgDesc) metaOgDesc.setAttribute('content', blockDesc);
+            } else {
+                document.title = DEFAULT_SEO.title;
+                if (metaTitle) metaTitle.textContent = DEFAULT_SEO.title;
+                if (metaDesc) metaDesc.setAttribute('content', DEFAULT_SEO.desc);
+                if (metaCanonical) metaCanonical.setAttribute('href', DEFAULT_SEO.url);
+                if (metaOgUrl) metaOgUrl.setAttribute('content', DEFAULT_SEO.url);
+                if (metaOgTitle) metaOgTitle.setAttribute('content', DEFAULT_SEO.title);
+                if (metaOgDesc) metaOgDesc.setAttribute('content', DEFAULT_SEO.desc);
+            }
+        }
+
+        function openImageModal(id, skipPushState = false) {
             const item = dwgDatabase.find(d => d.id === id);
             if (!item) return;
 
             document.getElementById('preview-modal-category').textContent = item.category;
             document.getElementById('preview-modal-title').textContent = item.title;
             document.getElementById('preview-modal-img').src = item.image;
-            document.getElementById('preview-modal-desc').textContent = item.description;
-            document.getElementById('preview-modal-size').textContent = `File Size: ${item.fileSize} • ${item.downloads.toLocaleString()} Downloads`;
-
-            document.getElementById('preview-modal-tags').innerHTML = item.tags.map(tag => `
-                <span class="text-[11px] text-slate-300 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">#${tag}</span>
-            `).join('');
+            document.getElementById('preview-modal-img').alt = item.Alt || item.title;
+            document.getElementById('preview-modal-desc').textContent = item.description || item.shortDescription;
+            document.getElementById('preview-modal-size').textContent = `File Size: ${item.fileSize}`;
+            
+            const tagsContainer = document.getElementById('preview-modal-tags');
+            if (tagsContainer) {
+                tagsContainer.innerHTML = (item.tags || []).map(tag => 
+                    `<span class="text-[11px] font-medium text-slate-300 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">#${tag}</span>`
+                ).join('');
+            }
 
             const dlBtn = document.getElementById('preview-modal-download-btn');
-            dlBtn.onclick = () => {
-                closeImageModal();
-                openDownloadModal(item.id);
-            };
+            if (dlBtn) {
+                dlBtn.onclick = () => {
+                    closeImageModal();
+                    openDownloadModal(item.id);
+                };
+            }
+
+            if (!skipPushState) {
+                const newUrl = `${window.location.pathname}?block=${item.id}`;
+                window.history.pushState({ blockId: item.id }, item.title, newUrl);
+            }
+
+            updateBlockSEO(item);
 
             const modal = document.getElementById('image-preview-modal');
-            const box = document.getElementById('image-modal-container');
+            const container = document.getElementById('image-modal-container');
             modal.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                box.classList.remove('scale-95', 'opacity-0');
-            });
-        }
-
-        function closeImageModal() {
-            const modal = document.getElementById('image-preview-modal');
-            const box = document.getElementById('image-modal-container');
-            box.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
-
-        function openDownloadModal(id) {
-            const item = dwgDatabase.find(d => d.id === id);
-            if (!item) return;
-            selectedDownloadItem = item;
-
-            document.getElementById('modal-category').textContent = item.category;
-            document.getElementById('modal-title').textContent = item.title;
-            document.getElementById('modal-size').textContent = item.fileSize;
-
-            const modal = document.getElementById('download-modal');
-            const box = document.getElementById('modal-container');
-            modal.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                box.classList.remove('scale-95', 'opacity-0');
-            });
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('download-modal');
-            const box = document.getElementById('modal-container');
-            box.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
-
-        function executeDownload() {
-            if (!selectedDownloadItem) return;
-            window.open(selectedDownloadItem.downloadLink, '_blank', 'noopener,noreferrer');
-            showToast('Download Started', `${selectedDownloadItem.title} opened in Google Drive.`);
-            closeModal();
-        }
-
-        function showToast(title, desc) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-title').textContent = title;
-            document.getElementById('toast-desc').textContent = desc;
-            toast.classList.remove('translate-y-20', 'opacity-0');
             setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3500);
+                container.classList.remove('scale-95', 'opacity-0');
+                container.classList.add('scale-100', 'opacity-100');
+            }, 10);
         }
 
-        // ================= REQUEST & POLICY MODALS =================
-        function openRequestModal() {
-            const modal = document.getElementById('request-modal');
-            const box = document.getElementById('request-modal-container');
-            modal.classList.remove('hidden');
-            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
-        }
+        function closeImageModal(skipPushState = false) {
+            const modal = document.getElementById('image-preview-modal');
+            const container = document.getElementById('image-modal-container');
+            if (!modal) return;
 
-        function closeRequestModal() {
-            const modal = document.getElementById('request-modal');
-            const box = document.getElementById('request-modal-container');
-            box.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
+            container.classList.remove('scale-100', 'opacity-100');
+            container.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
 
-        const pageContents = {
-            about: {
-                title: 'About FREEDWG & Editorial Standards',
-                icon: 'fa-building',
-                html: `<p><strong>FREEDWG</strong> is an open architectural, structural, civil, and MEP AutoCAD (.dwg) repository curated by <strong>Alvin Panlaqui (A2construction Engineering Design Services)</strong>.</p><p>Every drawing in our repository is audited for clean vector geometry, metric scaling (1:100), and standardized AIA/engineering layer organization for compatibility with AutoCAD 2004+, BricsCAD, and ZWCAD.</p>`
-            },
-            contact: {
-                title: 'Contact & CAD File Requests',
-                icon: 'fa-envelope',
-                html: `<p>Need a specific architectural detail, structural connection, or MEP schematic? Use the <strong>Request CAD File</strong> button in the navigation bar to submit your request directly to our drafting team.</p>`
-            },
-            privacy: {
-                title: 'Privacy Policy & Cookie Disclosure',
-                icon: 'fa-shield-halved',
-                html: `<p>FREEDWG respects visitor privacy. Third-party vendors, including Google AdSense, use cookies to serve ads based on prior visits to this website or other websites. You may opt out of personalized advertising by visiting Google Ads Settings.</p>`
-            },
-            terms: {
-                title: 'Terms of Use & CAD Licensing',
-                icon: 'fa-file-contract',
-                html: `<p>All DWG files on FREEDWG are provided free of charge for educational, personal, and commercial architectural/engineering drafting projects. Redistribution or resale of raw DWG files on competing repositories is prohibited. Always verify dimensions and structural/code requirements with a licensed engineer of record prior to construction.</p>`
+            if (!skipPushState && window.location.search.includes('block=')) {
+                window.history.pushState({}, DEFAULT_SEO.title, window.location.pathname);
             }
-        };
 
-        function openPageModal(key) {
-            const data = pageContents[key];
-            if (!data) return;
-            document.getElementById('page-modal-title').textContent = data.title;
-            document.getElementById('page-modal-icon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
-            document.getElementById('page-modal-body').innerHTML = data.html;
-            const modal = document.getElementById('page-modal');
-            const box = document.getElementById('page-modal-container');
-            modal.classList.remove('hidden');
-            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
+            updateBlockSEO(null);
         }
 
-        function closePageModal() {
-            const modal = document.getElementById('page-modal');
-            const box = document.getElementById('page-modal-container');
-            box.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
+        function handleQueryRoute() {
+            const params = new URLSearchParams(window.location.search);
+            const blockParam = params.get('block');
 
-        // ================= BLOG ENGINE =================
-        function renderBlogGrid() {
-            const grid = document.getElementById('blog-grid');
-            const pag = document.getElementById('blog-pagination');
-            if (!grid) return;
-
-            const totalPages = Math.ceil(blogArticlesDatabase.length / BLOGS_PER_PAGE);
-            const start = (currentBlogPage - 1) * BLOGS_PER_PAGE;
-            const slice = blogArticlesDatabase.slice(start, start + BLOGS_PER_PAGE);
-
-            grid.innerHTML = slice.map((art, idx) => `
-                <article class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-6 flex flex-col justify-between shadow-xl transition-all">
-                    <div>
-                        <div class="flex items-center justify-between text-[11px] mb-3">
-                            <span class="text-accent-blue font-bold uppercase tracking-wider bg-accent-blue/10 px-2.5 py-0.5 rounded-full border border-accent-blue/20">${art.category}</span>
-                            <span class="text-slate-400">${art.readTime}</span>
-                        </div>
-                        <h3 onclick="openArticleModal('${art.slug}')" class="text-base font-bold text-white hover:text-accent-blue cursor-pointer mb-2 leading-snug">${art.title}</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-4">${art.summary}</p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-500">${art.date}</span>
-                        <button type="button" onclick="openArticleModal('${art.slug}')" class="text-xs font-semibold text-accent-blue hover:text-red-400 flex items-center gap-1">
-                            Read Guide <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-
-            if (pag) {
-                let pHtml = '';
-                for (let p = 1; p <= totalPages; p++) {
-                    pHtml += `<button type="button" onclick="currentBlogPage=${p}; renderBlogGrid();" class="w-9 h-9 rounded-xl text-xs font-bold border ${p === currentBlogPage ? 'bg-accent-blue text-white border-accent-blue' : 'bg-slate-900 text-slate-300 border-slate-800'}">${p}</button>`;
+            if (blockParam) {
+                const blockId = parseInt(blockParam, 10);
+                if (!isNaN(blockId)) {
+                    openImageModal(blockId, true);
                 }
-                pag.innerHTML = pHtml;
-            }
-        }
-
-        function openArticleModal(slug) {
-            const art = blogArticlesDatabase.find(a => a.slug === slug);
-            if (!art) return;
-            document.getElementById('article-modal-category').textContent = art.category;
-            document.getElementById('article-modal-readtime').innerHTML = `<i class="fa-regular fa-clock text-accent-amber"></i> ${art.readTime}`;
-            document.getElementById('article-modal-date').textContent = art.date;
-            document.getElementById('article-modal-title').textContent = art.title;
-            document.getElementById('article-modal-summary').textContent = art.summary;
-            document.getElementById('article-modal-body').innerHTML = art.content;
-            const modal = document.getElementById('article-modal');
-            const box = document.getElementById('article-modal-container');
-            modal.classList.remove('hidden');
-            requestAnimationFrame(() => box.classList.remove('scale-95', 'opacity-0'));
-        }
-
-        function closeArticleModal() {
-            const modal = document.getElementById('article-modal');
-            const box = document.getElementById('article-modal-container');
-            box.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
-
-        // ================= SANDBOX & TRAINER =================
-        let activeCadTool = 'line';
-        let cadEntities = [];
-        let draftStart = null;
-        let mousePos = { x: 0, y: 0 };
-
-        function switchCadMode(mode) {
-            const canvasMode = document.getElementById('cad-canvas-mode');
-            const trainerMode = document.getElementById('cad-trainer-mode');
-            const tabCanvas = document.getElementById('tab-canvas-btn');
-            const tabTrainer = document.getElementById('tab-trainer-btn');
-            if (mode === 'canvas') {
-                canvasMode.classList.remove('hidden');
-                trainerMode.classList.add('hidden');
-                tabCanvas.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2';
-                tabTrainer.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2';
-                resizeCanvas();
             } else {
-                canvasMode.classList.add('hidden');
-                trainerMode.classList.remove('hidden');
-                tabTrainer.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-accent-blue text-white shadow-lg shadow-accent-blue/25 flex items-center gap-2';
-                tabCanvas.className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2';
-                renderTrainerQuestion();
-            }
-        }
-
-        function setCadTool(tool) {
-            activeCadTool = tool;
-            draftStart = null;
-            document.querySelectorAll('[id^="tool-"]').forEach(btn => {
-                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
-            });
-            const activeBtn = document.getElementById(`tool-${tool}`);
-            if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent-blue text-white transition-all shadow';
-            const hudTool = document.getElementById('hud-tool');
-            if (hudTool) hudTool.textContent = tool.toUpperCase();
-        }
-
-        function resizeCanvas() {
-            const canvas = document.getElementById('practice-canvas');
-            if (!canvas) return;
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-            drawCadCanvas();
-        }
-
-        function drawCadCanvas() {
-            const canvas = document.getElementById('practice-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Grid
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = 1;
-            for (let x = 0; x < canvas.width; x += 25) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-            }
-            for (let y = 0; y < canvas.height; y += 25) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-            }
-
-            // Entities
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 2;
-            cadEntities.forEach(ent => {
-                ctx.beginPath();
-                if (ent.type === 'line' || ent.type === 'polyline') {
-                    ctx.moveTo(ent.x1, ent.y1); ctx.lineTo(ent.x2, ent.y2);
-                } else if (ent.type === 'circle') {
-                    const r = Math.hypot(ent.x2 - ent.x1, ent.y2 - ent.y1);
-                    ctx.arc(ent.x1, ent.y1, r, 0, Math.PI * 2);
-                } else if (ent.type === 'rectangle') {
-                    ctx.rect(ent.x1, ent.y1, ent.x2 - ent.x1, ent.y2 - ent.y1);
+                const modal = document.getElementById('image-preview-modal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeImageModal(true);
                 }
-                ctx.stroke();
-            });
-
-            // Rubberband preview
-            if (draftStart) {
-                ctx.strokeStyle = '#f59e0b';
-                ctx.setLineDash([5, 5]);
-                ctx.beginPath();
-                if (activeCadTool === 'line' || activeCadTool === 'polyline') {
-                    ctx.moveTo(draftStart.x, draftStart.y); ctx.lineTo(mousePos.x, mousePos.y);
-                } else if (activeCadTool === 'circle') {
-                    const r = Math.hypot(mousePos.x - draftStart.x, mousePos.y - draftStart.y);
-                    ctx.arc(draftStart.x, draftStart.y, r, 0, Math.PI * 2);
-                } else if (activeCadTool === 'rectangle') {
-                    ctx.rect(draftStart.x, draftStart.y, mousePos.x - draftStart.x, mousePos.y - draftStart.y);
-                }
-                ctx.stroke();
-                ctx.setLineDash([]);
             }
-
-            const countEl = document.getElementById('hud-count');
-            if (countEl) countEl.textContent = cadEntities.length;
         }
 
-        function clearCadCanvas() { cadEntities = []; draftStart = null; drawCadCanvas(); }
-        function undoCadCanvas() { cadEntities.pop(); draftStart = null; drawCadCanvas(); }
+        // Inject JSON-LD ItemList Schema for Google Indexing
+        (function injectCatalogSchema() {
+            if (typeof dwgDatabase === 'undefined' || !Array.isArray(dwgDatabase)) return;
+            const itemListSchema = {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": "FREEDWG Architectural & Engineering CAD Block Library",
+                "numberOfItems": dwgDatabase.length,
+                "itemListElement": dwgDatabase.map((item, index) => ({
+                    "@type": "ListItem",
+                    "position": index + 1,
+                    "item": {
+                        "@type": "DigitalDocument",
+                        "name": item.title,
+                        "description": item.shortDescription || item.description,
+                        "image": item.image,
+                        "fileFormat": "application/acad",
+                        "genre": item.category,
+                        "keywords": (item.tags || []).join(", "),
+                        "url": `https://freedwg.net/?block=${item.id}`,
+                        "isAccessibleForFree": true,
+                        "provider": { "@type": "Organization", "name": "FREEDWG" }
+                    }
+                }))
+            };
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(itemListSchema);
+            document.head.appendChild(script);
+        })();
 
-        const trainerQuestions = [
-            { target: 'Line', answer: 'L', options: ['L', 'LI', 'LN', 'PL'] },
-            { target: 'Polyline', answer: 'PL', options: ['P', 'PL', 'PO', 'PY'] },
-            { target: 'Circle', answer: 'C', options: ['CI', 'CR', 'C', 'CC'] },
-            { target: 'Rectangle', answer: 'REC', options: ['R', 'RC', 'REC', 'RT'] },
-            { target: 'Copy', answer: 'CO', options: ['C', 'CO', 'CY', 'CC'] },
-            { target: 'Move', answer: 'M', options: ['MV', 'MO', 'M', 'ME'] },
-            { target: 'Rotate', answer: 'RO', options: ['R', 'RT', 'RO', 'ROT'] },
-            { target: 'Trim', answer: 'TR', options: ['T', 'TM', 'TR', 'TRM'] },
-            { target: 'Extend', answer: 'EX', options: ['E', 'ET', 'EX', 'EXT'] },
-            { target: 'Offset', answer: 'O', options: ['OF', 'OS', 'O', 'OFS'] },
-            { target: 'Hatch', answer: 'H', options: ['HT', 'HA', 'H', 'HC'] },
-            { target: 'Ortho Mode', answer: 'F8', options: ['F3', 'F7', 'F8', 'F10'] },
-            { target: 'Object Snap (OSNAP)', answer: 'F3', options: ['F1', 'F3', 'F8', 'F9'] },
-            { target: 'Properties Palette', answer: 'Ctrl + 1', options: ['Ctrl + 1', 'Ctrl + P', 'Ctrl + 2', 'F2'] },
-            { target: 'Arc', answer: 'A', options: ['AR', 'AC', 'A', 'ARC'] }
-        ];
-        let trainerIdx = 0, trainerScore = 0, trainerStreak = 0;
-
-        function renderTrainerQuestion() {
-            const q = trainerQuestions[trainerIdx % trainerQuestions.length];
-            document.getElementById('trainer-target').textContent = q.target;
-            document.getElementById('trainer-progress').textContent = `${(trainerIdx % trainerQuestions.length) + 1} / ${trainerQuestions.length}`;
-            document.getElementById('trainer-score').textContent = trainerScore;
-            document.getElementById('trainer-streak').textContent = trainerStreak;
-            document.getElementById('trainer-feedback').textContent = '';
-            document.getElementById('trainer-options').innerHTML = q.options.map(opt => `
-                <button type="button" onclick="checkTrainerAnswer('${opt}')" class="py-3 px-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-sm font-mono font-bold text-white transition-all">${opt}</button>
-            `).join('');
-        }
-
-        function checkTrainerAnswer(choice) {
-            const q = trainerQuestions[trainerIdx % trainerQuestions.length];
-            const fb = document.getElementById('trainer-feedback');
-            if (choice === q.answer) {
-                trainerScore += 10;
-                trainerStreak += 1;
-                fb.innerHTML = `<span class="text-emerald-400">Correct! ${q.target} = ${q.answer}</span>`;
-            } else {
-                trainerStreak = 0;
-                fb.innerHTML = `<span class="text-red-400">Incorrect — ${q.target} uses shortcut "${q.answer}"</span>`;
-            }
-            trainerIdx++;
-            setTimeout(renderTrainerQuestion, 900);
-        }
-
-        function restartTrainer() {
-            trainerIdx = 0; trainerScore = 0; trainerStreak = 0;
-            renderTrainerQuestion();
-        }
-
-        // ================= INITIALIZATION =================
-        document.addEventListener('DOMContentLoaded', () => {
+        // Initialize on page load & browser Back/Forward navigation
+        window.addEventListener('DOMContentLoaded', () => {
             renderCategoryFilters();
             renderGrid();
-            renderBlogGrid();
-            renderTrainerQuestion();
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
-
-            const searchInput = document.getElementById('search-input');
-            const clearBtn = document.getElementById('clear-search');
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    searchQuery = e.target.value;
-                    currentPage = 1;
-                    if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
-                    renderGrid();
-                });
-            }
-            if (clearBtn) clearBtn.addEventListener('click', resetFilters);
-
-            const canvas = document.getElementById('practice-canvas');
-            if (canvas) {
-                canvas.addEventListener('mousemove', (e) => {
-                    const rect = canvas.getBoundingClientRect();
-                    mousePos = {
-                        x: Math.round((e.clientX - rect.left) / 25) * 25,
-                        y: Math.round((e.clientY - rect.top) / 25) * 25
-                    };
-                    const coords = document.getElementById('hud-coords');
-                    if (coords) coords.textContent = `X: ${mousePos.x}, Y: ${mousePos.y}`;
-                    if (draftStart) drawCadCanvas();
-                });
-
-                canvas.addEventListener('click', () => {
-                    if (!draftStart) {
-                        draftStart = { ...mousePos };
-                    } else {
-                        cadEntities.push({
-                            type: activeCadTool,
-                            x1: draftStart.x,
-                            y1: draftStart.y,
-                            x2: mousePos.x,
-                            y2: mousePos.y
-                        });
-                        draftStart = activeCadTool === 'polyline' ? { ...mousePos } : null;
-                        drawCadCanvas();
-                    }
-                });
-            }
+            handleQueryRoute();
         });
+        window.addEventListener('popstate', handleQueryRoute);
     </script>
   <script>
 (function () {
