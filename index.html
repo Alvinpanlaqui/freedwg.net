@@ -184,13 +184,13 @@
 
                 <div class="max-w-3xl">
                     <span class="text-xs uppercase font-bold tracking-wider text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20 inline-block mb-3">
-                        Online Engineering Utility
+                        Free Online AutoCAD Vector &amp; Raster Utility
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-                        Free PDF to DWG &amp; DXF CAD Converter
+                        Free PDF to DWG &amp; DXF CAD Converter Online
                     </h1>
                     <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-                        Extract vector lines, polylines, arcs, and architectural geometry from PDF blueprints—or vectorize scanned floor plans—into precision AutoCAD-compatible CAD files with customizable scale calibration and layer mapping.
+                        Convert PDF architectural floor plans, blueprints, and engineering schematics into editable AutoCAD DWG &amp; DXF vector files online for free—complete with metric scale calibration, AIA layer mapping, and scanned blueprint edge tracing.
                     </p>
                 </div>
             </div>
@@ -206,7 +206,7 @@
                     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
                         <div class="flex items-center justify-between mb-3">
                             <h2 class="text-sm font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-file-arrow-up text-accent-blue"></i> 1. Select PDF Blueprint
+                                <i class="fa-solid fa-file-arrow-up text-accent-blue"></i> 1. Upload PDF Blueprint or Floor Plan
                             </h2>
                             <button type="button" onclick="loadSampleArchitecturalPdf()" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-2.5 py-1 rounded-lg transition-colors">
                                 <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Load Sample Plan
@@ -226,7 +226,7 @@
                     <!-- Conversion Configuration Card -->
                     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
                         <h2 class="text-sm font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                            <i class="fa-solid fa-sliders text-accent-blue"></i> 2. CAD Conversion Parameters
+                            <i class="fa-solid fa-sliders text-accent-blue"></i> 2. AutoCAD DWG / DXF Conversion Settings
                         </h2>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -308,7 +308,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <h2 class="text-sm font-bold text-white">CAD Vector Wireframe Preview</h2>
+                                <h2 class="text-sm font-bold text-white">Live CAD Vector Wireframe Preview</h2>
                                 <span id="extraction-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Waiting for PDF</span>
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -381,7 +381,7 @@
             <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8">
                 <div class="max-w-3xl mb-6">
                     <span class="text-xs uppercase font-bold tracking-wider text-accent-blue">CAD Workflow Documentation</span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">How PDF to DWG / DXF Conversion Works</h2>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">How to Convert PDF to DWG &amp; DXF Online for AutoCAD</h2>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
                     <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
@@ -1732,6 +1732,48 @@
             const catView = document.getElementById('catalog-view');
             if (pdfView) pdfView.classList.add('hidden');
             if (catView) catView.classList.remove('hidden');
+            removePdfConverterSchema();
+        }
+
+        function injectPdfConverterSchema() {
+            if (document.getElementById('pdf-converter-schema')) return;
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Free PDF to DWG & DXF CAD Converter Online",
+                "alternateName": "FREEDWG PDF to DWG Converter",
+                "operatingSystem": "Web Browser (Windows, macOS, Linux, iOS, Android)",
+                "applicationCategory": "DesignApplication",
+                "softwareVersion": "2026.1",
+                "url": "https://freedwg.net/?page=pdf-to-dwg",
+                "description": "Free online browser-based PDF to DWG and DXF converter for architects and engineers. Extracts true PDF vector paths and traces scanned floor plans into scaled AutoCAD-compatible CAD files.",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "featureList": [
+                    "Client-side PDF vector path extraction to AutoCAD DXF R2000",
+                    "Scanned blueprint raster edge and contour tracing",
+                    "Metric architectural scale calibration (1:1, 1:50, 1:100, 1:200, 1:500)",
+                    "AIA standard CAD layer mapping and AutoCAD .scr script export"
+                ],
+                "provider": {
+                    "@type": "Organization",
+                    "name": "FREEDWG - A2construction Engineering Design Services",
+                    "url": "https://freedwg.net/"
+                }
+            };
+            const script = document.createElement('script');
+            script.id = 'pdf-converter-schema';
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(schema);
+            document.head.appendChild(script);
+        }
+
+        function removePdfConverterSchema() {
+            const existing = document.getElementById('pdf-converter-schema');
+            if (existing) existing.remove();
         }
 
         function openPdfConverterSubpage(skipPushState = false) {
@@ -1740,20 +1782,29 @@
             if (catView) catView.classList.add('hidden');
             if (pdfView) pdfView.classList.remove('hidden');
 
-            const title = 'Free PDF to DWG & DXF Converter Online | FREEDWG';
-            const desc = 'Convert PDF architectural floor plans and engineering blueprints into editable AutoCAD DXF & DWG vector files directly in your browser.';
+            const title = 'Free PDF to DWG & DXF Converter Online – Vector & CAD Extractor | FREEDWG';
+            const desc = 'Convert PDF architectural floor plans, blueprints, and scanned drawings into editable AutoCAD DWG & DXF vector files online for free—100% browser-based.';
             const url = 'https://freedwg.net/?page=pdf-to-dwg';
 
             if (!skipPushState) {
                 setSubpageUrl('page=pdf-to-dwg', title, url);
             } else {
                 document.title = title;
+                const metaTitle = document.getElementById('meta-title');
+                const metaCanonical = document.getElementById('meta-canonical');
+                const metaOgUrl = document.getElementById('meta-og-url');
+                const metaOgTitle = document.getElementById('meta-og-title');
+                if (metaTitle) metaTitle.textContent = title;
+                if (metaCanonical) metaCanonical.setAttribute('href', url);
+                if (metaOgUrl) metaOgUrl.setAttribute('content', url);
+                if (metaOgTitle) metaOgTitle.setAttribute('content', title);
             }
             const metaDesc = document.getElementById('meta-desc');
             const metaOgDesc = document.getElementById('meta-og-desc');
             if (metaDesc) metaDesc.setAttribute('content', desc);
             if (metaOgDesc) metaOgDesc.setAttribute('content', desc);
 
+            injectPdfConverterSchema();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             requestAnimationFrame(resizePdfCadCanvas);
         }
