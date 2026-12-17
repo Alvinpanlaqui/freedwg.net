@@ -3445,6 +3445,268 @@ tags: ["Heavy Trucks CAD Blocks", "Buses and Trailers DWG", "Construction Machin
 
                     <blockquote>Pro Tip: If your crosshair visibly lags behind your physical mouse movements across a simple drawing, press <strong><code>F9</code></strong> to check that <strong>Snap Mode</strong> wasn't turned on accidentally—forcing the cursor to jump rigidly across an invisible grid.</blockquote>
                 `
+            },{
+                slug: "fixing-missing-ribbon-command-line-and-toolbars-in-autocad",
+                title: "How to Fix a Missing Ribbon, Disappearing Command Line, and Blank Toolbars in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "July 30, 2026",
+                summary: "Restore vanished AutoCAD interface elements in seconds—fix a hidden command line, bring back collapsed Ribbon tabs, re-enable the classic menu bar, and reset corrupted workspaces.",
+                content: `
+                    <h2>When Your AutoCAD Workspace Suddenly Looks Empty</h2>
+                    <p>You open AutoCAD to meet a tight deadline and realize the entire top Ribbon has vanished, the bottom command line is gone, or every tab collapsed down to tiny blank labels. Fortunately, your tools haven't been uninstalled—they were simply toggled off by an accidental shortcut or a glitched workspace state.</p>
+
+                    <h2>1. Bring Back the Missing Command Line (<code>CTRL+9</code>)</h2>
+                    <p>If your bottom command line disappears after clicking the small <em>X</em> by mistake:</p>
+                    <ol>
+                        <li>Press <strong><code>CTRL+9</code></strong> on your keyboard (or type <code>COMMANDLINE</code> even though you can't see the box—press Enter).</li>
+                        <li>Once it reappears, drag its left grip handle down toward the bottom edge of the screen until it docks cleanly in place.</li>
+                    </ol>
+
+                    <h2>2. Restore Collapsed or Missing Ribbon Tabs</h2>
+                    <p>If the top Ribbon is completely invisible—or shrunk down to thin tab titles only:</p>
+                    <ul>
+                        <li><strong>If Completely Gone:</strong> Type <strong><code>RIBBON</code></strong> and press Enter to restore the full toolbar immediately.</li>
+                        <li><strong>If Collapsed to Thin Labels:</strong> Click the small arrow icon just to the right of the last Ribbon tab (such as <em>Output</em> or <em>Express Tools</em>) repeatedly until it cycles back to the full expanded panel view.</li>
+                        <li><strong>Verify Clean Screen Isn't On:</strong> Press <strong><code>CTRL+0</code></strong> (zero) to exit <em>Clean Screen</em> mode, which hides all toolbars and palettes to maximize drawing area.</li>
+                    </ul>
+
+                    <h2>3. Restore the Classic Top Menu Bar &amp; Status Bar</h2>
+                    <p>If you prefer seeing the traditional <em>File, Edit, View, Insert, Format</em> dropdown menus along the very top:</p>
+                    <ul>
+                        <li>Type <strong><code>MENUBAR</code></strong> in the command line and enter <strong><code>1</code></strong> to show the classic menu bar (or <code>0</code> to hide it again).</li>
+                        <li>If the bottom-right toggle bar (Ortho, OSNAP, Grid) disappears, type <strong><code>STATUSBAR</code></strong> and enter <strong><code>1</code></strong>.</li>
+                    </ul>
+
+                    <h2>4. Refresh a Corrupted Workspace Profile</h2>
+                    <p>If multiple palettes and toolbars look scrambled after a crash, click the small <strong>gear icon (Workspace Switching)</strong> on the bottom-right status bar, switch to <em>3D Modeling</em>, wait two seconds, and switch back to <strong>Drafting &amp; Annotation</strong> to force AutoCAD to rebuild the clean default layout.</p>
+
+                    <blockquote>Pro Tip: Once your toolbars, Properties palette, and Layer Manager are arranged exactly how you like them, click the bottom-right gear icon and choose <strong>Save Current As...</strong> to store a backup workspace you can restore in one click anytime.</blockquote>
+                `
+            },{
+                slug: "fixing-middle-mouse-button-pan-and-zoom-issues-in-autocad",
+                title: "How to Fix Middle Mouse Button Pan, Zoom Limits, and Wheel Speed in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "July 31, 2026",
+                summary: "Restore middle-click panning, fix reversed scroll-wheel zooming, adjust sluggish zoom speed, and bypass 'already zoomed as far as possible' limits using MBUTTONPAN, ZOOMFACTOR, and REGEN.",
+                content: `
+                    <h2>When Navigating Your Drawing Suddenly Feels Broken</h2>
+                    <p>You press down the middle mouse wheel to pan across a floor plan—and instead of the little hand icon, a weird OSNAP menu pops up. Or you try zooming into a tight wall detail, only for AutoCAD to freeze and refuse to scroll any closer. These everyday navigation glitches are controlled by a handful of lightweight system variables.</p>
+
+                    <h2>1. Fix Middle-Click Opening a Menu Instead of Panning (<code>MBUTTONPAN</code>)</h2>
+                    <p>If holding down your scroll wheel opens the Object Snap shortcut menu instead of dragging your screen:</p>
+                    <ol>
+                        <li>Type <strong><code>MBUTTONPAN</code></strong> in the command line and press Enter.</li>
+                        <li>Enter <strong><code>1</code></strong> and press Enter. Middle-click panning returns immediately.</li>
+                    </ol>
+
+                    <h2>2. Fix Reversed Zoom Direction (<code>ZOOMWHEEL</code>)</h2>
+                    <p>If rolling the mouse wheel forward suddenly zooms <em>out</em> instead of <em>in</em> (or if you want AutoCAD to match another CAD/BIM app you use):</p>
+                    <ul>
+                        <li>Type <strong><code>ZOOMWHEEL</code></strong> in the command line.</li>
+                        <li>Set it to <strong><code>0</code></strong> (forward zooms in) or <strong><code>1</code></strong> (forward zooms out) to match your muscle memory.</li>
+                    </ul>
+
+                    <h2>3. Tune Sluggish or Jumpy Scroll Speed (<code>ZOOMFACTOR</code>)</h2>
+                    <p>If each scroll click jumps way too far past your floor plan—or crawls painstakingly slowly:</p>
+                    <ul>
+                        <li>Type <strong><code>ZOOMFACTOR</code></strong> in the command line (default is <code>60</code>; valid range is <code>3</code> to <code>100</code>).</li>
+                        <li>Lower it to <strong><code>30</code>–<code>40</code></strong> for smoother, finer control around tight architectural details, or raise it to <strong><code>80</code></strong> for faster navigation on large civil site maps.</li>
+                    </ul>
+
+                    <h2>4. Fix "Already Zoomed In/Out as Far as Possible"</h2>
+                    <p>When AutoCAD refuses to zoom any further in either direction even though your drawing is clearly visible, it has hit its temporary display cache boundary. Simply type <strong><code>REGENALL</code> (<code>REA</code>)</strong> and press Enter to recalculate the display limits and unlock full scrolling immediately.</p>
+
+                    <blockquote>Pro Tip: Double-clicking the middle mouse wheel executes <strong><code>ZOOM &rarr; Extents</code></strong> instantly—making it the fastest way to recover your bearings if you ever pan off into empty space.</blockquote>
+                `
+            },{
+                slug: "fixing-jagged-circles-and-faceted-arcs-in-autocad",
+                title: "How to Fix Jagged Circles, Blocky Arcs, and Faceted Curves in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 1, 2026",
+                summary: "Turn octagonal circles and choppy curves back into smooth arcs instantly by adjusting VIEWRES, FACETRES, and WHIPARC—without redrawing your geometry.",
+                content: `
+                    <h2>When Smooth Circles Suddenly Look Like Octagons</h2>
+                    <p>You zoom tightly into a circular column, curved stair, or pipe elbow and notice the arc breaks into flat straight segments—making it look like a low-poly octagon instead of a true curve. Your underlying geometry is still mathematically round; AutoCAD is simply lowering its on-screen display resolution to conserve memory. Here is how to restore razor-sharp curves immediately.</p>
+
+                    <h2>1. Quickest Fix: Regenerate the Display Cache (<code>REGEN</code>)</h2>
+                    <p>After zooming far in or out, AutoCAD pauses full curve recalculation until prompted:</p>
+                    <ol>
+                        <li>Type <strong><code>RE</code></strong> (for <code>REGEN</code>) or <strong><code>REA</code></strong> (for <code>REGENALL</code> across multiple viewports) and press Enter.</li>
+                        <li>AutoCAD immediately redraws all circles, ellipses, and splines at your current zoom level.</li>
+                    </ol>
+
+                    <h2>2. Raise 2D Circle &amp; Arc Smoothness (<code>VIEWRES</code>)</h2>
+                    <p>If circles still look segmented even after regenerating, increase AutoCAD's circle zoom percentage permanently:</p>
+                    <ol>
+                        <li>Type <strong><code>VIEWRES</code></strong> in the command line and press Enter.</li>
+                        <li>When asked <em>"Do you want fast zooms?"</em>, enter <strong><code>Y</code></strong> (Yes).</li>
+                        <li>Enter a higher circle zoom percent—such as <strong><code>5000</code></strong> or <strong><code>10000</code></strong> (the default is often set too low at <code>100</code> or <code>1000</code>; maximum is <code>20000</code>).</li>
+                        <li>Press Enter to refresh all arcs smoothly.</li>
+                    </ol>
+
+                    <h2>3. Enable True Smooth Vectors (<code>WHIPARC</code>)</h2>
+                    <p>To force AutoCAD to display true smooth curves on screen instead of approximating them with short line segments:</p>
+                    <ul>
+                        <li>Type <strong><code>WHIPARC</code></strong> in the command line and press Enter.</li>
+                        <li>Set the value to <strong><code>1</code></strong> (On), then run <code>REGENALL</code>.</li>
+                    </ul>
+
+                    <h2>4. Smooth Out 3D Curved Solids (<code>FACETRES</code>)</h2>
+                    <p>If you are working with 3D cylinders, domes, or curved steel pipes that look faceted in shaded visual styles or <code>FLATSHOT</code> exports, type <strong><code>FACETRES</code></strong> and raise the value from <code>0.5</code> up to <strong><code>5</code></strong> or <strong><code>10</code></strong> (keep it moderate on very large models to avoid slowing down orbiting).</p>
+
+                    <blockquote>Pro Tip: Even when circles appear slightly blocky on screen in Model Space, AutoCAD always exports them as true mathematical curves inside PDF plots—unless they were accidentally converted into fragmented short polylines before printing.</blockquote>
+                `
+            },{
+                slug: "fixing-uneditable-objects-locked-layers-and-unexplodable-blocks",
+                title: "How to Fix Objects You Cannot Select, Erase, or Explode in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 2, 2026",
+                summary: "Solve stubborn AutoCAD geometry that refuses to delete, move, or explode by checking locked layers, Layer 0/Defpoints glitches, and the 'Allow Exploding' block property.",
+                content: `
+                    <h2>When AutoCAD Refuses to Let You Edit Your Own Geometry</h2>
+                    <p>You click a stray wall line, press <code>Delete</code>, and AutoCAD replies with a small padlock icon next to your cursor—or you run <code>EXPLODE</code> on a block and receive the message: <strong>"Could not be exploded."</strong> These roadblocks are built-in protection mechanisms that take just a few seconds to unlock once you know where to look.</p>
+
+                    <h2>1. Unlock Protected Layers Instantly (<code>LAYULK</code>)</h2>
+                    <p>If a line dims slightly when you hover over it and displays a small padlock badge, it lives on a locked layer:</p>
+                    <ol>
+                        <li>Type <strong><code>LAYULK</code></strong> in the command line and press Enter.</li>
+                        <li>Click any object on the locked layer. AutoCAD unlocks the entire layer immediately—no need to scroll through dozens of names inside the Layer Properties Manager (<code>LA</code>).</li>
+                    </ol>
+
+                    <h2>2. Fix Unselectable Objects on the <code>DEFPOINTS</code> Layer</h2>
+                    <p>If you cannot click or erase items placed on the special <code>DEFPOINTS</code> layer, check whether <strong>Layer <code>0</code></strong> is turned off or frozen. AutoCAD links <code>DEFPOINTS</code> internally to Layer <code>0</code>—freezing Layer <code>0</code> locks every object on <code>DEFPOINTS</code> completely. Open the Layer Manager (<code>LA</code>) and thaw/turn on Layer <code>0</code> to regain full control.</p>
+
+                    <h2>3. Fix Blocks That Refuse to Explode</h2>
+                    <p>When a block was created with exploding disabled, the normal <code>EXPLODE</code> command fails silently:</p>
+                    <ol>
+                        <li>Select the stubborn block and open the <strong>Block Editor (<code>BEDIT</code>)</strong>.</li>
+                        <li>Without selecting any lines inside the block, open <strong>Properties (<code>CTRL+1</code>)</strong>.</li>
+                        <li>Under the <em>Block</em> section at the bottom, change <strong>Allow exploding</strong> from <em>No</em> to <strong>Yes</strong>.</li>
+                        <li>Click <strong>Close Block Editor</strong> and save your changes—you can now explode the block normally in Model Space.</li>
+                    </ol>
+
+                    <h2>4. Remove Stubborn Objects Stuck Inside XREFs</h2>
+                    <p>If you still cannot select a line, verify it isn't part of an attached <strong>External Reference (XREF)</strong>. Clicking it selects the entire reference file at once. Either open the source DWG directly via right-click &rarr; <strong>Open Xref</strong>, or use <strong>Edit Xref In-Place (<code>REFEDIT</code>)</strong> to modify the geometry carefully.</p>
+
+                    <blockquote>Pro Tip: If a block contains valuable text attributes (such as room tags or door numbers) and you still need to break it apart, use <strong><code>BURST</code></strong> (Express Tools) instead of <code>EXPLODE</code>—it preserves the visible attribute values as plain text rather than reverting them to raw tag names.</blockquote>
+                `
+            },{
+                slug: "fixing-missing-plotters-and-cut-off-margins-in-autocad",
+                title: "How to Fix Missing Plotters, Cut-Off Margins, and Wrong Paper Sizes in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "August 3, 2026",
+                summary: "Solve 'This plotter configuration cannot be used' warnings, restore missing PDF drivers, and eliminate cut-off title block borders by adjusting printable areas and .pc3 setups.",
+                content: `
+                    <h2>When Your Drawing Refuses to Print or Cuts Off the Border</h2>
+                    <p>You open a consultant's layout ready to export a permit set, press <code>CTRL+P</code>, and see the warning: <strong>"None — This plotter configuration cannot be used."</strong> Or worse, your PDF finishes exporting only to slice off the right edge of your title block and revision notes. These printing issues almost always stem from orphaned plotter drivers or mismatched paper margins.</p>
+
+                    <h2>1. Fix "This Plotter Configuration Cannot Be Used"</h2>
+                    <p>When a drawing was last saved on another computer connected to a specific office plotter you don't have installed, AutoCAD leaves a broken <code>.pc3</code> reference attached to the layout:</p>
+                    <ol>
+                        <li>Run <strong><code>PLOT</code></strong> (<code>CTRL+P</code>) and switch the <strong>Printer/Plotter</strong> dropdown to AutoCAD's universal built-in driver: <strong><code>DWG To PDF.pc3</code></strong>.</li>
+                        <li>Click <strong>Apply to Layout</strong> at the bottom of the dialog box so the new driver sticks permanently without forcing you to print immediately.</li>
+                    </ol>
+
+                    <h2>2. Fix Cut-Off Title Blocks and Uneven Margins</h2>
+                    <p>Even with the right paper size selected (such as <em>ISO A3</em> or <em>ISO A1</em>), standard printer drivers apply wide default margins that slice straight through thin border frames:</p>
+                    <ol>
+                        <li>Inside the <code>PLOT</code> dialog box, pick the <strong>ISO full bleed</strong> version of your paper size (for example, <em>ISO full bleed A3 (420.00 x 297.00 MM)</em>) to eliminate built-in white padding.</li>
+                        <li>Under <strong>Plot area</strong>, switch from <em>Display</em> to <strong>Extents</strong> (or <strong>Layout</strong> at <code>1:1</code> scale), and check <strong>Center the plot</strong>.</li>
+                        <li>Always click <strong>Preview</strong> to verify all four corners of your title block border appear clearly inside the sheet before exporting.</li>
+                    </ol>
+
+                    <h2>3. Restore Missing Built-In PDF Plotters</h2>
+                    <p>If <code>DWG To PDF.pc3</code> has vanished from your printer dropdown entirely, check your AutoCAD support path:</p>
+                    <ul>
+                        <li>Type <strong><code>OPTIONS</code></strong>, open the <strong>Files</strong> tab, and expand <strong>Printer Support File Path &rarr; Printer Configuration Search Path</strong>.</li>
+                        <li>Confirm it points to your local <code>Plotters</code> folder (if blank or pointing to a dead network drive, click <em>Reset</em> or browse back to your local Autodesk user data folder).</li>
+                    </ul>
+
+                    <h2>4. Batch-Fix Multiple Layouts at Once</h2>
+                    <p>Instead of updating 20 layout tabs one by one, save your fixed setup as a named <strong>Page Setup</strong> inside <code>PAGESETUP</code>. You can then apply that single clean configuration across an entire drawing set using <strong>Batch Plot (<code>PUBLISH</code>)</strong> in one click.</p>
+
+                    <blockquote>Pro Tip: If your physical printer still trims 5 mm off the edges on paper despite looking fine in PDF, open your PDF in Adobe Acrobat and choose <strong>Fit</strong> (or <em>Actual Size</em> with a <code>5–8 mm</code> inner border offset inside your AutoCAD title block template).</blockquote>
+                `
+            },{
+                slug: "fixing-wrong-dimension-scale-arrows-and-units-in-autocad",
+                title: "How to Fix Wrong Dimension Measurements, Invisible Arrows, and Tiny Text in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "August 4, 2026",
+                summary: "Solve dimensions showing the wrong real-world length, vanishing arrow ticks, and microscopic text by resetting DIMLFAC, DIMSCALE, and Primary Unit precision settings.",
+                content: `
+                    <h2>When Your Dimensions Lie or Disappear Completely</h2>
+                    <p>You measure a standard 3-meter room width and AutoCAD labels it <em>"3000"</em>, <em>"1.50"</em>, or <em>"0"</em>—or the arrows and numbers shrink so tiny they look like single pixels sitting on your wall lines. Before redrawing your dimension strings, check these three style variables inside <strong><code>DIMSTYLE</code></strong>.</p>
+
+                    <h2>1. Fix Wrong Numerical Measurements (<code>DIMLFAC</code>)</h2>
+                    <p>If a line that measures <code>5.00 m</code> with the <code>DI</code> (Distance) command shows up as <code>10.00</code> or <code>2.50</code> inside a dimension:</p>
+                    <ol>
+                        <li>Type <strong><code>D</code></strong> (for <code>DIMSTYLE</code>), select your active style, and click <strong>Modify...</strong></li>
+                        <li>Open the <strong>Primary Units</strong> tab and look at <strong>Scale factor</strong> under <em>Measurement scale</em>.</li>
+                        <li>Reset it to <strong><code>1</code></strong> (unless you intentionally want a millimeter drawing to display meters using <code>0.001</code>).</li>
+                        <li>Click <strong>OK &rarr; Close</strong>. Existing dimensions using that style immediately snap back to accurate real-world values.</li>
+                    </ol>
+
+                    <h2>2. Fix Invisible Arrows and Microscopic Text (<code>DIMSCALE</code>)</h2>
+                    <p>If your dimension line appears correctly, yet the text and tick marks are either microscopic dots or giant blocks covering the room:</p>
+                    <ol>
+                        <li>Open <strong><code>DIMSTYLE</code> &rarr; Modify... &rarr; Fit</strong> tab.</li>
+                        <li>Under <em>Scale for dimension features</em>, adjust <strong>Use overall scale of</strong> to match your target drawing scale (for example, set it to <code>100</code> for a 1:100 floor plan in millimeters, or <code>0.1</code> in meters).</li>
+                        <li>Alternatively, check <strong>Annotative</strong> so AutoCAD scales every arrow and text height automatically inside any Paper Space viewport.</li>
+                    </ol>
+
+                    <h2>3. Fix Dimensions Rounding to Whole Numbers or Too Many Decimals</h2>
+                    <p>If a <code>3.45 m</code> wall suddenly displays as <em>"3"</em> or <em>"3.4500"</em>, open <strong><code>DIMSTYLE</code> &rarr; Modify... &rarr; Primary Units</strong> and change <strong>Precision</strong> to match your standard (e.g., <code>0.00</code> for meters or <code>0</code> for whole millimeters).</p>
+
+                    <h2>4. Strip Stubborn Manual Overrides in One Step</h2>
+                    <p>If one specific dimension ignores your updated style, it likely has a manual text or scale override pasted onto it from another file. Select the dimension(s) and run <strong><code>-DIMSTYLE</code> &rarr; <code>A</code> (Apply)</strong> to force them back to your clean master style immediately.</p>
+
+                    <blockquote>Pro Tip: Never type fake numbers over a dimension using <code>DDEDIT</code> to hide a drawing error—always keep measurements live and associative (<code>DIMASSOC = 2</code>) so contractors never build from mismatched text overrides.</blockquote>
+                `
+            },{
+                slug: "fixing-missing-images-blank-underlays-and-frames-in-autocad",
+                title: "How to Fix Missing Images, Blank PDF Underlays, and Unwanted Frames in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "August 5, 2026",
+                summary: "Solve logos and site maps showing up as empty boxes with file paths, hide thick black borders around attached images, and fix PDF underlays that refuse to plot.",
+                content: `
+                    <h2>When Attached Logos or Site Maps Turn Into Empty Boxes</h2>
+                    <p>You open a title block or civil site plan and see a blank rectangle displaying only a file path like <code>C:\\Users\\Name\\logo.png</code> instead of your company logo—or a thick black border plots awkwardly around every attached photo. Because AutoCAD links images externally rather than embedding them inside the DWG, a few quick adjustments restore them cleanly.</p>
+
+                    <h2>1. Fix Images Showing Only as a File Path</h2>
+                    <p>When you move a drawing to another computer or email it without the attached image folder, AutoCAD loses track of the linked file:</p>
+                    <ol>
+                        <li>Open the <strong>External References</strong> palette by typing <strong><code>XR</code></strong>.</li>
+                        <li>Right-click the missing image (marked <em>Not Found</em>) and select <strong>Select New Path</strong> to browse to its current location inside your project folder.</li>
+                        <li>Right-click again and choose <strong>Change Path Type &rarr; Make Relative</strong> so the link stays intact whenever you zip or move the entire project folder.</li>
+                    </ol>
+
+                    <h2>2. Hide Ugly Borders Around Images and PDFs (<code>FRAME</code>)</h2>
+                    <p>If unwanted rectangular outlines print around your company logo or aerial site map, adjust the global frame variable:</p>
+                    <ul>
+                        <li>Type <strong><code>IMAGEFRAME</code></strong> (for JPG/PNG) or <strong><code>PDFFRAME</code></strong> (for PDF underlays) in the command line.</li>
+                        <li>Set the value to <strong><code>2</code></strong>—this keeps the frame faintly visible on screen so you can still select, move, or scale the image, while hiding the border completely when printing to PDF or paper.</li>
+                        <li><em>Quick alternative:</em> Type <strong><code>FRAME</code></strong> and set it to <strong><code>2</code></strong> to update images, PDFs, and wipeouts all at once.</li>
+                    </ul>
+
+                    <h2>3. Embed Small Logos Permanently (No External Links Needed)</h2>
+                    <p>For small company logos inside a title block template, avoid fragile external links altogether:</p>
+                    <ol>
+                        <li>Open the logo image in Windows Paint, press <strong><code>CTRL+A</code></strong>, and copy it with <strong><code>CTRL+C</code></strong>.</li>
+                        <li>Switch to AutoCAD and paste it directly inside your title block as an embedded OLE object using <strong><code>CTRL+V</code></strong>. Now it travels permanently inside the DWG with zero broken paths.</li>
+                    </ol>
+
+                    <h2>4. Fix Blank or Solid Black Underlays During Plotting</h2>
+                    <p>If a linked image looks fine on screen yet prints as a blank space or solid black block, select the image and check <strong>Properties (<code>CTRL+1</code>)</strong>: verify <em>Show image</em> is set to <strong>Yes</strong> and lower <em>Fade</em> back toward <code>0</code> if it was accidentally faded out to <code>100</code>. For high-resolution aerial photos that fail to plot on older drivers, switch your plotter to <strong><code>DWG To PDF.pc3</code></strong> and lower <em>Raster image quality</em> to <code>200 dpi</code> inside <em>PDF Options</em>.</p>
+
+                    <blockquote>Pro Tip: Always keep attached site photos, PDFs, and logos inside the exact same folder as your DWG file—or inside a subfolder named <code>Links</code>—and use <strong><code>ETRANSMIT</code></strong> whenever sending drawings to clients so nothing goes missing.</blockquote>
+                `
             }
         ];
 
