@@ -3102,6 +3102,349 @@ tags: ["Heavy Trucks CAD Blocks", "Buses and Trailers DWG", "Construction Machin
 
                     <blockquote>Pro Tip: Always run a quick zoom test at <strong>400%</strong> in your PDF viewer after exporting—crisp vector exports stay razor-sharp at any magnification, whereas accidentally rasterized plots break into fuzzy squares immediately.</blockquote>
                 `
+            },{
+                slug: "fixing-proxy-objects-aec-bloat-and-dwg-version-errors",
+                title: "How to Fix Proxy Objects, AEC Bloat, and 'Incompatible DWG Version' Errors",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "July 21, 2026",
+                summary: "Clean out stubborn proxy graphics from Revit, Civil 3D, or AutoCAD Architecture, remove unpurgeable AEC data using EXPORTTOAUTOCAD, and convert newer DWG files cleanly to older formats.",
+                content: `
+                    <h2>When a Consultant's Drawing Won't Edit or Open Properly</h2>
+                    <p>Opening a file created in Civil 3D, AutoCAD Architecture, or a newer AutoCAD release often triggers frustrating warnings: <strong>"Proxy Information,"</strong> rectangular boxes replacing smart walls and pipes, or <strong>"Incompatible Version"</strong> blocks that stop you from viewing the drawing at all. These issues happen because specialized vertical toolsets embed custom objects that plain AutoCAD cannot read natively.</p>
+
+                    <h2>1. Fix "Drawing File Is Not Valid" or Newer Version Errors</h2>
+                    <p>AutoCAD updates its internal <code>.dwg</code> file format every few years. If someone sends you a 2024/2027-format DWG while you are running an older release (such as AutoCAD 2016 or 2018), it will refuse to open:</p>
+                    <ol>
+                        <li>Download and install Autodesk's free <strong>DWG TrueView</strong> desktop viewer (no license required).</li>
+                        <li>Open DWG TrueView and click <strong>DWG Convert</strong> on the top Ribbon.</li>
+                        <li>Add the newer DWG file(s), choose your target older format (for example, <em>AutoCAD 2013/LT 2013</em> or <em>AutoCAD 2018</em>), and click <strong>Convert</strong> to generate clean, fully editable backwards-compatible copies.</li>
+                    </ol>
+
+                    <h2>2. Strip Uneditable Proxy Objects with <code>EXPORTTOAUTOCAD</code></h2>
+                    <p>If a Civil 3D or AutoCAD Architecture drawing shows mysterious hollow boxes or refuses to purge down below 25 MB, convert those custom AEC objects into standard 2D AutoCAD lines and blocks:</p>
+                    <ol>
+                        <li>Open the affected drawing inside AutoCAD and type <strong><code>EXPORTTOAUTOCAD</code></strong> (or <code>-EXPORTTOAUTOCAD</code>) in the command line.</li>
+                        <li>Confirm the default format and save location—AutoCAD creates a brand-new copy prefixed with <code>ACAD-</code> that explodes all proprietary AEC walls, contours, and proxy graphics into plain, lightweight DWG geometry.</li>
+                        <li>Run <code>PURGE</code> and <code>AUDIT</code> on the new copy to finish stripping residual bloat.</li>
+                    </ol>
+
+                    <h2>3. Hide Annoying Proxy Information Pop-Ups on Startup</h2>
+                    <p>If you routinely open consultant drawings containing harmless proxy data and want to stop the warning dialog box from interrupting your workflow every time:</p>
+                    <ul>
+                        <li>Type <strong><code>PROXYNOTICE</code></strong> in the command line and set it to <strong><code>0</code></strong> (turns off the startup alert banner).</li>
+                        <li>Type <strong><code>PROXYGRAPHICS</code></strong> and set it to <strong><code>1</code></strong> so visual previews remain saved inside the drawing when sharing with other offices.</li>
+                    </ul>
+
+                    <blockquote>Pro Tip: Always run <code>EXPORTTOAUTOCAD</code> on a <strong>duplicate copy</strong> of a consultant's file—never overwrite the original master drawing, because converting AEC objects permanently strips their smart BIM/Civil 3D properties.</blockquote>
+                `
+            },{
+                slug: "fixing-missing-text-boxes-and-garbled-fonts-in-autocad",
+                title: "How to Fix Text Showing as Rectangles, Missing Fonts, and Hollow Outlines in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "July 22, 2026",
+                summary: "Solve annoying text glitches—like annotations turning into empty boxes, hollow outlined letters, or unreadable question marks—by resetting QTEXT, TEXTFILL, and font substitution settings.",
+                content: `
+                    <h2>When Your Drawing Labels Suddenly Turn Into Boxes or Hollow Outlines</h2>
+                    <p>Opening a finished plan only to see room names replaced by empty rectangular frames, thick black titles reduced to hollow outlines, or foreign symbols scrambled into question marks usually means a display variable was toggled off—or a font file is missing from your workstation. Here is how to restore crisp, readable text immediately.</p>
+
+                    <h2>1. Fix Text Replaced by Empty Rectangles (<code>QTEXT</code>)</h2>
+                    <p>Older CAD optimization routines sometimes enable <em>Quick Text</em> mode, which draws lightweight bounding boxes instead of actual letters to speed up slow graphics cards:</p>
+                    <ol>
+                        <li>Type <strong><code>QTEXT</code></strong> in the command line and press Enter.</li>
+                        <li>Type <strong><code>OFF</code></strong> and press Enter.</li>
+                        <li>Run <strong><code>REGENALL</code> (<code>REA</code>)</strong> so every label, dimension, and title block snaps back into legible text immediately.</li>
+                    </ol>
+
+                    <h2>2. Fix Bold Fonts Printing as Hollow Outlines (<code>TEXTFILL</code>)</h2>
+                    <p>If TrueType fonts such as <strong>Arial</strong> or <strong>Calibri</strong> appear outlined instead of solid black when plotting to PDF or printing on paper:</p>
+                    <ul>
+                        <li>Type <strong><code>TEXTFILL</code></strong> in the command line and press Enter.</li>
+                        <li>Set the value to <strong><code>1</code></strong> (Filled) and run <code>REGENALL</code>. Also verify that your text is flat at <code>Z = 0</code>, as tilted 3D TrueType text frequently drops its solid fill during plotting.</li>
+                    </ul>
+
+                    <h2>3. Fix Missing SHX Fonts &amp; Scrambled Special Symbols</h2>
+                    <p>When a consultant's drawing uses a custom studio font you don't have installed, AutoCAD falls back unpredictably—often breaking diameter (<code>&Oslash;</code>), degree (<code>&deg;</code>), or plus/minus (<code>&plusmn;</code>) symbols:</p>
+                    <ol>
+                        <li>Type <strong><code>FONTALT</code></strong> in the command line and set it to a reliable default like <code>simplex.shx</code> so missing fonts always substitute cleanly instead of stalling startup.</li>
+                        <li>Type <strong><code>STYLE</code></strong> to inspect the active text styles in the drawing; any font displaying a yellow warning triangle should be remapped to an installed universal font (such as <em>Arial</em> or <em>romans.shx</em>).</li>
+                    </ol>
+
+                    <h2>4. Fix Text Appearing Tiny or Giant When Copying Between Files</h2>
+                    <p>If pasted annotations suddenly shrink to dots or explode across the screen, check whether the source text uses <strong>Annotative</strong> scaling. Select the text, open <strong>Properties (<code>CTRL+1</code>)</strong>, and either set <em>Annotative</em> to <strong>No</strong> or match your current viewport scale from the bottom-right status bar.</p>
+
+                    <blockquote>Pro Tip: If a single MText block still displays stubborn formatting overrides from someone else's computer, double-click inside it, press <strong><code>CTRL+A</code></strong>, right-click, and choose <strong>Remove Formatting &rarr; Remove All Formatting</strong> to snap it cleanly back to your active text style.</blockquote>
+                `
+            },{
+                slug: "fixing-frozen-blank-or-missing-autocad-viewports",
+                title: "How to Fix Locked, Blank, or Disappearing Paper Space Viewports in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "July 23, 2026",
+                summary: "Solve stuck zooming inside layouts, viewports showing empty white boxes on complex sheets, and accidentally trapped Model Space views using VPLAYER, MAXACTVP, and VPMAX.",
+                content: `
+                    <h2>When Paper Space Viewports Stop Cooperating</h2>
+                    <p>Switching to a layout tab only to find a viewport completely blank, accidentally zoomed inside a frame with no way to pan back out to your title block, or refusing to adjust its scale are classic AutoCAD layout headaches. Each issue stems from a specific viewport setting that takes seconds to fix.</p>
+
+                    <h2>1. Escape When Trapped Inside an Active Viewport</h2>
+                    <p>If you double-click inside a viewport that fills your entire screen and suddenly can't scroll back out to Paper Space:</p>
+                    <ol>
+                        <li>Type <strong><code>PS</code></strong> (for <code>PSPACE</code>) in the command line and press Enter—your crosshair immediately returns to Paper Space so you can zoom out cleanly.</li>
+                        <li>Alternatively, click the <strong>MODEL</strong> toggle button on the bottom-right status bar to switch it back to <strong>PAPER</strong>.</li>
+                    </ol>
+
+                    <h2>2. Fix Blank Viewports on Multi-Viewport Sheets (<code>MAXACTVP</code>)</h2>
+                    <p>If you place many detail viewports on a single cover sheet or schedule layout and suddenly notice the newest ones displaying completely empty:</p>
+                    <ol>
+                        <li>Type <strong><code>MAXACTVP</code></strong> in the command line and press Enter.</li>
+                        <li>AutoCAD limits active regenerated viewports to save memory—raise the value up to <strong><code>64</code></strong> (the maximum).</li>
+                        <li>Run <strong><code>REGENALL</code> (<code>REA</code>)</strong> to refresh all empty frames immediately.</li>
+                    </ol>
+
+                    <h2>3. Fix a Viewport That Won't Zoom or Scale Properly</h2>
+                    <p>When scrolling your mouse wheel inside an active viewport zooms the <em>entire sheet</em> instead of the floor plan inside it, the viewport's <strong>Display Locked</strong> property is enabled:</p>
+                    <ul>
+                        <li>Select the viewport border in Paper Space, open <strong>Properties (<code>CTRL+1</code>)</strong>, and temporarily switch <strong>Display locked</strong> from <em>Yes</em> to <strong>No</strong>.</li>
+                        <li>Adjust your scale or pan cleanly, then immediately switch <strong>Display locked</strong> back to <strong>Yes</strong> so you never ruin your calibrated scale by accident.</li>
+                    </ul>
+
+                    <h2>4. Fix Invisible Geometry Inside Only One Viewport</h2>
+                    <p>If your walls or dimensions appear fine in Model Space and on Sheet A-1, yet vanish completely inside Sheet A-2:</p>
+                    <ul>
+                        <li>Double-click inside the problem viewport and open the <strong>Layer Properties Manager (<code>LA</code>)</strong>.</li>
+                        <li>Check the <strong>VP Freeze</strong> column (the snowflake next to a tiny viewport icon) and unfreeze any hidden layers affecting that sheet.</li>
+                        <li>If the viewport border itself is missing, check whether the <code>VPORTS</code> layer was turned off or set to <em>No Plot</em>.</li>
+                    </ul>
+
+                    <blockquote>Pro Tip: If you need to edit tight details inside a locked viewport without unlocking its scale, click the <strong>Maximize Viewport (<code>VPMAX</code>)</strong> icon on the bottom-right status bar—you can zoom and pan freely in full screen, then click <strong>Minimize Viewport (<code>VPMIN</code>)</strong> to return seamlessly to the exact locked sheet view.</blockquote>
+                `
+            },{
+                slug: "fixing-autocad-drawings-that-print-in-color-instead-of-monochrome",
+                title: "Why Is My AutoCAD Drawing Printing in Color Instead of Black and White?",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "July 24, 2026",
+                summary: "Fix lines, hatches, and imported PDFs that stubbornly print in bright color even when Monochrome.ctb is selected by checking True Color RGB values, plot styles, and STB templates.",
+                content: `
+                    <h2>When Monochrome.ctb Refuses to Print Black and White</h2>
+                    <p>You select <strong>monochrome.ctb</strong> inside the <code>PLOT</code> dialog box, export your floor plan to PDF, and open it—only to see bright red dimensions, cyan walls, and green furniture printing in full color. This happens because AutoCAD plot style tables only convert specific color types. Here is how to track down the culprit and get crisp black-and-white sheets every time.</p>
+
+                    <h2>1. Check If Objects Use True Color (RGB) Instead of Index Colors</h2>
+                    <p>Color-dependent plot styles (<code>.ctb</code>) only convert AutoCAD's standard <strong>255 Index Colors (ACI)</strong>. If an architect or interior designer assigned a <em>True Color (RGB)</em> value (like <code>255,0,0</code>) or a <em>Color Book</em> shade, AutoCAD ignores <code>monochrome.ctb</code> and prints it in full color:</p>
+                    <ol>
+                        <li>Select the stubborn colored object and open <strong>Properties (<code>CTRL+1</code>)</strong>.</li>
+                        <li>Look at the <strong>Color</strong> row—if it shows three numbers separated by commas (e.g., <code>120,45,200</code>), it is a True Color.</li>
+                        <li>Switch it to a standard Index Color (such as <em>Red</em>, <em>Blue</em>, or <em>ByLayer</em>) and re-check your Plot Preview.</li>
+                    </ol>
+
+                    <h2>2. Check Your Layer Colors in Bulk</h2>
+                    <p>Open the <strong>Layer Properties Manager (<code>LA</code>)</strong> and sort by the <em>Color</em> column. Any layer showing an RGB triplet instead of a single color name or number will bypass monochrome conversion across every object placed on that layer. Change those layer colors to standard Index Colors so everything updates at once.</p>
+
+                    <h2>3. Verify "Plot with Plot Styles" Is Actually Checked</h2>
+                    <p>Even with <code>monochrome.ctb</code> selected in the top-right corner of the <code>PLOT</code> window, AutoCAD will ignore it completely if the checkbox below is disabled:</p>
+                    <ul>
+                        <li>Inside the <code>PLOT</code> dialog box, click the small arrow in the bottom-right corner to expand all options.</li>
+                        <li>Ensure <strong>Plot with plot styles</strong> is checked.</li>
+                        <li>If the drawing displays <code>.stb</code> files instead of <code>.ctb</code> files in the dropdown, run <strong><code>CONVERTPSTYLES</code></strong> to switch the drawing to a color-dependent workflow.</li>
+                    </ul>
+
+                    <h2>4. Quick Override for Imported PDFs or Raster Logos</h2>
+                    <p>If a stubborn color originates from an embedded raster logo or scanned PDF underlay, select the object and change its <strong>Monochrome</strong> property inside <code>CTRL+1</code> (or print directly using your PDF driver's grayscale/black-and-white output option).</p>
+
+                    <blockquote>Pro Tip: If you are rushing a permit deadline and need to fix dozens of True Color layers fast, select your entire drawing with <code>CTRL+A</code> and run <strong><code>SETBYLAYER</code></strong>—this strips accidental object-level RGB overrides across blocks and geometry in a single step.</blockquote>
+                `
+            },{
+                slug: "fixing-zoom-extents-shrinking-drawings-to-a-dot",
+                title: "How to Fix Zoom Extents Shrinking Your AutoCAD Drawing Into a Tiny Dot",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "July 25, 2026",
+                summary: "Track down stray, invisible, or distant objects causing ZOOM Extents to fly out into empty space—and bring your entire project safely back near the 0,0,0 origin.",
+                content: `
+                    <h2>Why Your Entire Floor Plan Suddenly Vanishes Into a Specks-Sized Dot</h2>
+                    <p>You double-click the middle mouse wheel to run <strong><code>ZOOM &rarr; Extents</code></strong>—expecting your floor plan to fill the screen—and instead AutoCAD zooms out so far that your entire building shrinks to a single invisible pixel. This almost always happens because a stray line, an empty text object, or a misplaced block is sitting millions of units away in empty space.</p>
+
+                    <h2>1. Find and Delete the Hidden Stray Object</h2>
+                    <p>Instead of hunting blindly across an endless blank canvas, force AutoCAD to spotlight every corner of your drawing:</p>
+                    <ol>
+                        <li>Run <code>ZOOM &rarr; Extents</code> (double-click the mouse wheel).</li>
+                        <li>Press <strong><code>CTRL+A</code></strong> to select all visible objects in the drawing. Blue grip dots will immediately appear in the far corners of your screen wherever stray objects are hiding—even if they are tiny dots or empty text strings.</li>
+                        <li>Hold down <strong><code>SHIFT</code></strong> and drag a crossing window directly over the main area where your actual floor plan sits to <em>deselect</em> your real drawing.</li>
+                        <li>Press <strong><code>Delete</code></strong> to erase only the distant stray geometry, then double-click the middle mouse wheel again to confirm your floor plan fills the screen.</li>
+                    </ol>
+
+                    <h2>2. Remove Invisible Empty Text &amp; Zero-Length Lines</h2>
+                    <p>If blue grips still refuse to appear, you likely have invisible zero-length lines or blank <code>MTEXT</code> boxes sitting far out in space:</p>
+                    <ul>
+                        <li>Type <strong><code>PURGE</code></strong> and remove any unused blocks that might contain stray geometry far from their insertion point.</li>
+                        <li>Run <strong><code>QSELECT</code></strong>, set <em>Object Type</em> to <strong>Text</strong> or <strong>MText</strong>, and delete any empty space-only text entries that are stretching your bounding box.</li>
+                        <li>Turn on and thaw <strong>all layers</strong> temporarily (<code>LAYON</code> and <code>LAYTHW</code>) before running the <code>CTRL+A</code> selection trick, as stray items often hide on frozen layers.</li>
+                    </ul>
+
+                    <h2>3. Fix Precision Glitches Caused by Drafting Far from <code>0,0,0</code></h2>
+                    <p>If your actual floor plan sits millions of coordinates away from the origin (common in imported GPS or civil surveys), you will notice jagged circles, broken hatches, and shaky cursor snaps. Select everything, run <strong><code>MOVE</code></strong>, pick the bottom-left corner of your building as the base point, and enter <strong><code>#0,0,0</code></strong> as the destination (only do this if your file does not require live real-world GIS coordinates).</p>
+
+                    <blockquote>Pro Tip: If a single block refuses to stay compact even after deleting distant geometry, open it in the <strong>Block Editor (<code>BEDIT</code>)</strong> and run <code>ZOOM &rarr; Extents</code> inside the block itself—stray points inside a block definition will throw off the entire host drawing's extents.</blockquote>
+                `
+            },{
+                slug: "fixing-tilted-crosshairs-and-rotated-views-in-autocad",
+                title: "How to Fix a Tilted Crosshair, Rotated Screen, or Crooked Ortho Mode in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "July 26, 2026",
+                summary: "Straighten a crooked AutoCAD crosshair and fix Ortho (F8) drawing at weird angles by resetting SNAPANG, returning to the World Coordinate System (WCS), and running PLAN.",
+                content: `
+                    <h2>When Ortho Mode Suddenly Draws at an Angle</h2>
+                    <p>You press <code>F8</code> to turn on Ortho Mode, start drawing a horizontal wall, and realize your crosshair is tilted at 23 degrees—causing every straight line to go out crooked. This usually happens after copying from an angled survey, accidentally twisting a viewport, or pressing an unintended shortcut that rotated your drawing's snap angle.</p>
+
+                    <h2>1. Reset a Crooked Crosshair Angle (<code>SNAPANG</code>)</h2>
+                    <p>If the drawing itself looks upright and horizontal, but only your X/Y cursor lines are tilted:</p>
+                    <ol>
+                        <li>Type <strong><code>SNAPANG</code></strong> in the command line and press Enter.</li>
+                        <li>Enter <strong><code>0</code></strong> (zero) and press Enter. Your crosshair snaps immediately back to a crisp horizontal and vertical 90-degree orientation.</li>
+                    </ol>
+
+                    <h2>2. Restore True North When the Entire Drawing Looks Tilted</h2>
+                    <p>If the building, grid lines, and ViewCube all look rotated diagonally across your screen:</p>
+                    <ol>
+                        <li>Type <strong><code>UCS</code></strong> in the command line, enter <strong><code>W</code></strong> (for <strong>World</strong>), and press Enter.</li>
+                        <li>Type <strong><code>PLAN</code></strong> and press Enter twice to accept <em>&lt;Current UCS&gt;</em>. AutoCAD rotates the entire view back to flat horizontal World coordinates immediately.</li>
+                    </ol>
+
+                    <h2>3. Fix Views That Keep Spinning Automatically (<code>UCSFOLLOW</code>)</h2>
+                    <p>If AutoCAD abruptly flips or zooms your entire screen every time you change a UCS angle:</p>
+                    <ul>
+                        <li>Type <strong><code>UCSFOLLOW</code></strong> in the command line and press Enter.</li>
+                        <li>Set the value to <strong><code>0</code></strong> (zero). This lets you change drafting angles freely without AutoCAD automatically resetting your zoom and panning you away from your work area.</li>
+                    </ul>
+
+                    <h2>4. Verify the Isometric Snap Isn't Stuck On</h2>
+                    <p>If your crosshair is locked in a slanted 30&deg;/150&deg; green-and-red isometric grid for 2D piping diagrams, press <strong><code>ISODRAFT</code></strong> &rarr; <strong><code>O</code> (Orthographic)</strong>—or click the small isometric cube icon on the bottom-right status bar to return to standard rectangular 2D drafting.</p>
+
+                    <blockquote>Pro Tip: If your screen still looks skewed after resetting <code>UCS</code> and <code>SNAPANG</code>, check the top-right <strong>ViewCube</strong> and click the word <strong>TOP</strong> (making sure the compass arrow <em>N</em> points straight up) to align your camera back to exact plan view.</blockquote>
+                `
+            },{
+                slug: "fixing-broken-or-slow-copy-paste-in-autocad",
+                title: "How to Fix Copy and Paste Freezing, Failing, or Lagging in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "July 27, 2026",
+                summary: "Fix CTRL+C and CTRL+V taking 30 seconds, pasting blank space, or throwing 'Copy to clipboard failed' errors by cleaning bloated scale lists, purging Regapps, and repairing clipboard conflicts.",
+                content: `
+                    <h2>Why a Simple CTRL+C Suddenly Freezes AutoCAD</h2>
+                    <p>Pressing <code>CTRL+C</code> to copy a single door block shouldn't freeze your screen for 20 seconds or return the frustrating message: <strong>"Copy to clipboard failed."</strong> Slow or broken copy-pasting almost always happens because AutoCAD is forced to carry hidden database bloat—like thousands of unused annotation scales or orphaned proxy references—along with the object you selected. Here is how to restore instant clipboard speed.</p>
+
+                    <h2>1. Reset Bloated Annotation Scale Lists (<code>SCALELISTEDIT</code>)</h2>
+                    <p>Drawings copied repeatedly between offices often accumulate hundreds of duplicate custom scales (such as <em>1:100_XREF_XREF_12</em>). Every time you copy an annotative object, AutoCAD processes the entire list:</p>
+                    <ol>
+                        <li>Type <strong><code>SCALELISTEDIT</code></strong> (or <code>-SCALELISTEDIT</code> for command-line mode) and press Enter.</li>
+                        <li>Click the <strong>Reset</strong> button on the right side of the dialog box.</li>
+                        <li>Choose <strong>Metric</strong> (or <em>Imperial</em> to match your drawing) and click <strong>OK</strong>. Try copying again—you will often feel an immediate speed boost.</li>
+                    </ol>
+
+                    <h2>2. Purge Invisible Regapps &amp; DGN Bloat</h2>
+                    <p>Hidden registered application tags and MicroStation DGN linetypes hitch a ride on copied objects and can choke the Windows clipboard:</p>
+                    <ol>
+                        <li>Type <strong><code>-PURGE</code></strong> (include the leading hyphen) and press Enter.</li>
+                        <li>Enter <strong><code>R</code></strong> for <strong>Regapps</strong>, press Enter to accept <code>*</code> (all), then enter <strong><code>N</code></strong> so AutoCAD deletes them silently without asking for each one.</li>
+                        <li>Run standard <strong><code>PURGE</code></strong>, check <strong>Purge orphaned data</strong>, and click <strong>Purge All</strong>.</li>
+                        <li>Finish with <strong><code>AUDIT</code></strong> &rarr; <strong><code>Y</code></strong> to repair any invalid entity pointers blocking the clipboard.</li>
+                    </ol>
+
+                    <h2>3. Fix "Copy to Clipboard Failed" Using <code>WBLOCK</code></h2>
+                    <p>When a specific drawing refuses to copy-paste between tabs entirely—even after purging—bypass the Windows clipboard by writing the selected geometry straight to a clean temporary file:</p>
+                    <ul>
+                        <li>Select the objects you want to transfer and type <strong><code>WBLOCK</code></strong> (<code>W</code>).</li>
+                        <li>Save the output to your Desktop as a clean <code>.dwg</code> file.</li>
+                        <li>In your destination drawing, run <strong><code>INSERT</code></strong> to bring that clean file in (and explode it if needed).</li>
+                    </ul>
+
+                    <h2>4. Verify Paste Origin &amp; Empty-Space Pasting</h2>
+                    <p>If <code>CTRL+V</code> finishes cleanly yet nothing appears near your cursor, the source objects may be far from the drawing origin or sitting on a frozen layer:</p>
+                    <ul>
+                        <li>Run <strong><code>LAYON</code></strong> and <strong><code>LAYTHW</code></strong> in the destination drawing to reveal any hidden layers receiving the pasted items.</li>
+                        <li>Use <strong><code>COPYBASE</code> (<code>CTRL+SHIFT+C</code>)</strong> and pick an exact corner right on the object instead of plain <code>CTRL+C</code> so the pasted geometry drops right under your cursor every time.</li>
+                    </ul>
+
+                    <blockquote>Pro Tip: If a single file crashes every time you copy out of it, save it to an older DWG format (such as <strong>AutoCAD 2013</strong>) and reopen it—AutoCAD strips many modern clipboard bugs automatically during the save-down conversion.</blockquote>
+                `
+            },{
+                slug: "fixing-read-only-dwg-and-drawing-in-use-lock-files",
+                title: "How to Fix 'Drawing Is Currently in Use' and Read-Only DWG Errors in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "July 28, 2026",
+                summary: "Resolve stubborn Read-Only warnings and false 'file is currently in use' locks after a crash or cloud sync conflict by safely clearing leftover .dwl and .dwl2 lock files.",
+                content: `
+                    <h2>When AutoCAD Locks You Out of Your Own Drawing</h2>
+                    <p>After an unexpected crash or a sudden power outage, you reopen your project drawing—only to see the warning: <strong>"Drawing file is currently in use by [Your Name]. Would you like to open the file read-only?"</strong> Even though no one else has the file open, AutoCAD refuses to let you save changes directly. Here is why it happens and how to unlock your DWG safely.</p>
+
+                    <h2>1. Delete Leftover <code>.dwl</code> and <code>.dwl2</code> Lock Files</h2>
+                    <p>Whenever you open a DWG, AutoCAD creates two tiny hidden lock files right beside it (with <code>.dwl</code> and <code>.dwl2</code> extensions) to prevent two teammates from overwriting each other's work. If AutoCAD crashes before closing properly, those lock files remain stranded on disk:</p>
+                    <ol>
+                        <li>Close the drawing completely in AutoCAD (verify no teammate actually has it open on your office network).</li>
+                        <li>Open Windows File Explorer and navigate to the project folder containing your DWG.</li>
+                        <li>Click <strong>View &rarr; Show</strong> and check both <strong>Hidden items</strong> and <strong>File name extensions</strong>.</li>
+                        <li>Locate the <code>.dwl</code> and <code>.dwl2</code> files matching your exact drawing name and press <strong><code>Delete</code></strong>.</li>
+                        <li>Reopen your <code>.dwg</code> file—it should now open normally with full write access.</li>
+                    </ol>
+
+                    <h2>2. Fix Read-Only Warnings Caused by Cloud Sync Folders</h2>
+                    <p>Working directly inside actively syncing <strong>OneDrive</strong>, <strong>Google Drive</strong>, or <strong>Dropbox</strong> folders frequently triggers false lock conflicts because the sync client briefly locks the file mid-upload every time you hit <code>CTRL+S</code>:</p>
+                    <ul>
+                        <li><strong>Pause Syncing Briefly:</strong> Pause your cloud app for 15 minutes during heavy editing or plotting, then resume once you close the file.</li>
+                        <li><strong>Use "Always Keep on This Device":</strong> Right-click your project folder and ensure it is marked for offline local storage so AutoCAD is not attempting to save over a streamed placeholder.</li>
+                    </ul>
+
+                    <h2>3. Check Windows File Properties &amp; Antivirus Locks</h2>
+                    <p>If no <code>.dwl</code> files exist and the drawing is still stuck in Read-Only mode:</p>
+                    <ul>
+                        <li>Right-click the <code>.dwg</code> file, select <strong>Properties</strong>, and verify that the <strong>Read-only</strong> checkbox at the bottom of the <em>General</em> tab is <strong>unchecked</strong>.</li>
+                        <li>Use <strong>Save As (<code>CTRL+SHIFT+S</code>)</strong> to save a fresh writable copy with a new revision tag (e.g., <code>_v2.dwg</code>) if a corporate network server refuses to release the original handle immediately.</li>
+                    </ul>
+
+                    <blockquote>Pro Tip: Never delete a <code>.dwl</code> file if you aren't sure whether a colleague still has the drawing open—right-click the <code>.dwl</code> file and open it in <strong>Notepad</strong> first to see the exact username and computer name holding the lock.</blockquote>
+                `
+            },{
+                slug: "fixing-disappearing-crosshairs-and-cursor-glitches-in-autocad",
+                title: "How to Fix Disappearing Crosshairs, Stuck Selection Boxes, and Cursor Glitches in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "July 29, 2026",
+                summary: "Restore a vanished AutoCAD crosshair, fix sluggish lasso selection boxes, and reset annoying dynamic tooltip pop-ups using CURSORSIZE, PICKBOX, and DYNMODE.",
+                content: `
+                    <h2>When Your Mouse Cursor Vanishes or Acts Unpredictably</h2>
+                    <p>Few glitches interrupt drafting flow faster than moving your mouse across Model Space and realizing your crosshair has vanished completely—or accidentally dragging a crooked lasso selection loop every time you click and hold instead of a clean rectangular window. These issues are controlled by simple display and selection variables that take seconds to fix.</p>
+
+                    <h2>1. Fix a Disappearing or Tiny Crosshair (<code>CURSORSIZE</code>)</h2>
+                    <p>If your crosshair disappears against a white Paper Space background or shrinks down to an invisible pinpoint:</p>
+                    <ol>
+                        <li>Type <strong><code>CURSORSIZE</code></strong> in the command line and press Enter.</li>
+                        <li>Enter <strong><code>100</code></strong> (for full-screen edge-to-edge crosshairs) or <strong><code>15</code></strong>–<strong><code>25</code></strong> for a compact cursor.</li>
+                        <li>If the cursor blends into your screen color, open <strong>Options &rarr; Display &rarr; Colors</strong>, select <em>Crosshairs</em>, and set it to a high-contrast color (like white on a black Model Space background).</li>
+                    </ol>
+
+                    <h2>2. Turn Off Accidental Lasso Selection (<code>PICKAUTO</code>)</h2>
+                    <p>In newer AutoCAD releases, clicking and holding the left mouse button triggers a freehand <em>lasso</em> loop instead of a standard rectangular selection box. To lock it back to clean rectangular windows permanently:</p>
+                    <ol>
+                        <li>Type <strong><code>OPTIONS</code></strong> in the command line and open the <strong>Selection</strong> tab.</li>
+                        <li>Uncheck <strong>Allow press and drag for Lasso</strong>.</li>
+                        <li>Click <strong>Apply &rarr; OK</strong>. Now dragging in any direction gives you a crisp blue (window) or green (crossing) box every time.</li>
+                    </ol>
+
+                    <h2>3. Fix Stuck or Missing Dynamic Input Boxes (<code>DYNMODE</code>)</h2>
+                    <p>If the floating coordinate and length box next to your cursor disappears—or lags heavily when typing distances:</p>
+                    <ul>
+                        <li>Press <strong><code>F12</code></strong> on your keyboard to toggle Dynamic Input on or off instantaneously.</li>
+                        <li>Alternatively, type <strong><code>DYNMODE</code></strong> and enter <strong><code>3</code></strong> (fully enabled) or <strong><code>0</code></strong> (classic command-line only).</li>
+                    </ul>
+
+                    <h2>4. Resize a Tiny or Overgrown Pickbox (<code>PICKBOX</code>)</h2>
+                    <p>If the little square in the center of your crosshair feels impossible to land on thin lines—or way too large around tight door jambs—type <strong><code>PICKBOX</code></strong> and set it to <strong><code>4</code></strong> or <strong><code>5</code></strong> pixels for balanced accuracy.</p>
+
+                    <blockquote>Pro Tip: If your crosshair visibly lags behind your physical mouse movements across a simple drawing, press <strong><code>F9</code></strong> to check that <strong>Snap Mode</strong> wasn't turned on accidentally—forcing the cursor to jump rigidly across an invisible grid.</blockquote>
+                `
             }
         ];
 
