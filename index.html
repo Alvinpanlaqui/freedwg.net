@@ -907,8 +907,9 @@
     </div>
 
     <!-- Single-Page Blog Article Reader Modal -->
-    <div id="article-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeArticleModal()">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full p-6 sm:p-8 relative shadow-2xl transform scale-95 opacity-0 transition-all duration-300 max-h-[88vh] flex flex-col" id="article-modal-container">
+    <div id="article-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden overflow-y-auto p-3 sm:p-6" onclick="if(event.target===this) closeArticleModal()">
+        <div class="min-h-full flex items-center justify-center">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-5xl w-full p-6 sm:p-8 relative shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col my-4" id="article-modal-container">
             <button onclick="closeArticleModal()" aria-label="Close Article" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark text-base"></i>
             </button>
@@ -922,18 +923,35 @@
                 <h2 id="article-modal-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug">Technical Article Title</h2>
                 <p id="article-modal-summary" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed"></p>
             </div>
-            <div id="article-modal-body" class="overflow-y-auto pr-2 pt-5 blog-prose flex-grow"></div>
-            <!-- Related CAD Tips Grid Block inside Article Modal -->
-            <div class="mt-6 pt-5 border-t border-slate-800">
-                <p class="text-xs uppercase font-bold text-amber-400 tracking-wider flex items-center gap-2 mb-3">
-                    <i class="fa-solid fa-book-open"></i> Related - CAD Tips &amp; Engineering Knowledge Base
-                </p>
-                <div id="article-modal-related-tips" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="article-modal-body" class="pt-5 blog-prose"></div>
+            <!-- Related Sections inside Article Modal -->
+            <div class="mt-8 pt-6 border-t border-slate-800 space-y-6">
+                <div>
+                    <p class="text-xs uppercase font-bold text-emerald-400 tracking-wider flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-diagram-project"></i> Related - Free DWG Blocks
+                    </p>
+                    <div id="article-modal-related-blocks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <div class="pt-5 border-t border-slate-800/80">
+                    <p class="text-xs uppercase font-bold text-sky-400 tracking-wider flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-cubes"></i> Related - Free3d
+                    </p>
+                    <div id="article-modal-related-models" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <div class="pt-5 border-t border-slate-800/80">
+                    <p class="text-xs uppercase font-bold text-amber-400 tracking-wider flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-book-open"></i> Related - CAD Tips &amp; Engineering Knowledge Base
+                    </p>
+                    <div id="article-modal-related-tips" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
+            <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
                 <span class="text-xs text-slate-400">By Alvin Panlaqui • FREEDWG Technical Editorial</span>
                 <button onclick="closeArticleModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl transition-colors text-xs">Back to Page</button>
             </div>
+        </div>
         </div>
     </div>
 
@@ -2451,24 +2469,70 @@
         }
 
         function renderRelatedTipsForArticle(currentSlug) {
+            const blocksContainer = document.getElementById('article-modal-related-blocks');
+            const modelsContainer = document.getElementById('article-modal-related-models');
             const container = document.getElementById('article-modal-related-tips');
-            if (!container) return;
-            const related = blogArticlesDatabase.filter(a => a.slug !== currentSlug).slice(0, 3);
-            container.innerHTML = related.map(art => `
-                <a href="?article=${art.slug}" onclick="openArticleModal('${art.slug}'); return false;" class="group bg-slate-950 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all shadow-md">
-                    <div>
-                        <div class="flex items-center justify-between text-[10px] mb-1.5">
-                            <span class="uppercase font-bold text-amber-400">${art.category}</span>
-                            <span class="text-slate-500">${art.readTime}</span>
+
+            if (blocksContainer) {
+                const relatedDwgs = dwgDatabase.slice(0, 3);
+                blocksContainer.innerHTML = relatedDwgs.map(rb => {
+                    const rbSlug = getBlockSlug(rb);
+                    return `
+                    <a href="?block=${rbSlug}" onclick="closeArticleModal(true); openImageModal(${rb.id}); return false;" class="group bg-slate-950 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-3.5 flex flex-col gap-3 transition-all shadow-md">
+                        <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+                            <img src="${rb.image}" alt="${rb.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute bottom-2 right-2 text-[10px] font-semibold text-slate-200 bg-slate-950/85 backdrop-blur-sm px-2 py-0.5 rounded-md border border-slate-800">${rb.fileSize}</span>
                         </div>
-                        <span class="block text-xs sm:text-sm font-bold text-slate-100 group-hover:text-white line-clamp-2 leading-snug mb-1.5">${art.title}</span>
-                        <span class="block text-[11px] text-slate-400 line-clamp-2 leading-relaxed">${art.summary}</span>
-                    </div>
-                    <span class="text-[11px] font-semibold text-amber-400 group-hover:text-amber-300 flex items-center gap-1 pt-2 border-t border-slate-800/80">
-                        Read Guide <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                    </span>
-                </a>
-            `).join('');
+                        <div class="min-w-0 flex-grow flex flex-col justify-between">
+                            <div>
+                                <span class="block text-[10px] uppercase font-bold text-accent-blue mb-1">${rb.category}</span>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-100 group-hover:text-white line-clamp-2 leading-snug">${rb.title}</span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+                }).join('');
+            }
+
+            if (modelsContainer) {
+                const relatedModels = modelsDatabase.slice(0, 3);
+                modelsContainer.innerHTML = relatedModels.map(rm => {
+                    const rmSlug = getBlockSlug(rm);
+                    return `
+                    <a href="?model=${rmSlug}" onclick="closeArticleModal(true); openImageModal(${rm.id}); return false;" class="group bg-slate-950 hover:bg-slate-800/90 border border-slate-800 hover:border-sky-500/40 rounded-2xl p-3.5 flex flex-col gap-3 transition-all shadow-md">
+                        <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+                            <img src="${rm.image}" alt="${rm.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute bottom-2 right-2 text-[10px] font-semibold text-slate-200 bg-slate-950/85 backdrop-blur-sm px-2 py-0.5 rounded-md border border-slate-800">${rm.fileSize}</span>
+                        </div>
+                        <div class="min-w-0 flex-grow flex flex-col justify-between">
+                            <div>
+                                <span class="block text-[10px] uppercase font-bold text-sky-400 mb-1">${rm.category}</span>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-100 group-hover:text-white line-clamp-2 leading-snug">${rm.title}</span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+                }).join('');
+            }
+
+            if (container) {
+                const related = blogArticlesDatabase.filter(a => a.slug !== currentSlug).slice(0, 3);
+                container.innerHTML = related.map(art => `
+                    <a href="?article=${art.slug}" onclick="openArticleModal('${art.slug}'); return false;" class="group bg-slate-950 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] mb-1.5">
+                                <span class="uppercase font-bold text-amber-400">${art.category}</span>
+                                <span class="text-slate-500">${art.readTime}</span>
+                            </div>
+                            <span class="block text-xs sm:text-sm font-bold text-slate-100 group-hover:text-white line-clamp-2 leading-snug mb-1.5">${art.title}</span>
+                            <span class="block text-[11px] text-slate-400 line-clamp-2 leading-relaxed">${art.summary}</span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-amber-400 group-hover:text-amber-300 flex items-center gap-1 pt-2 border-t border-slate-800/80">
+                            Read Guide <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </span>
+                    </a>
+                `).join('');
+            }
         }
 
         function openImageModal(id, skipPushState = false) {
