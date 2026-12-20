@@ -3754,6 +3754,771 @@ tags: ["Heavy Trucks CAD Blocks", "Buses and Trailers DWG", "Construction Machin
 
                     <blockquote>Pro Tip: Always keep attached site photos, PDFs, and logos inside the exact same folder as your DWG file—or inside a subfolder named <code>Links</code>—and use <strong><code>ETRANSMIT</code></strong> whenever sending drawings to clients so nothing goes missing.</blockquote>
                 `
+            },{
+                slug: "fixing-missing-dynamic-block-grips-and-wrong-insertion-scale",
+                title: "How to Fix Blocks Inserting at the Wrong Scale and Missing Dynamic Block Grips in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "5 min read",
+                date: "August 6, 2026",
+                summary: "Fix door and furniture blocks that insert 1000x too large or too small, restore missing stretch and flip grips on Dynamic Blocks, and reset distorted instances with RESETBLOCK.",
+                content: `
+                    <h2>When Your Blocks Insert Giant or Lose Their Smart Grips</h2>
+                    <p>You insert a standard 900 mm door block into a floor plan and it arrives either as a microscopic speck or covering the entire site—or a Dynamic Block suddenly loses its blue stretch, flip, and visibility dropdown grips. These issues almost always come from mismatched drawing units or accidentally exploded/nested block definitions.</p>
+
+                    <h2>1. Fix Blocks Inserting 1000x Too Large or Too Small (<code>INSUNITS</code>)</h2>
+                    <p>AutoCAD automatically scales incoming blocks based on the difference between the block's saved units and your current drawing units. If a millimeter block lands inside a meter-based drawing with mismatched settings, it scales wildly:</p>
+                    <ol>
+                        <li>Type <strong><code>UNITS</code></strong> (or <strong><code>INSUNITS</code></strong>) in the command line and press Enter.</li>
+                        <li>Check the <strong>Insertion scale</strong> dropdown—verify both your host drawing and your source block file match your actual drafting units (e.g., both set to <em>Millimeters</em> or both set to <em>Meters</em>).</li>
+                        <li>If you are mixing files intentionally without auto-scaling, set <code>INSUNITS</code> to <strong><code>0</code> (Unitless)</strong> and verify with <code>INSUNITSDEFSOURCE</code> and <code>INSUNITSDEFTARGET</code>.</li>
+                    </ol>
+
+                    <h2>2. Restore Missing Dynamic Block Grips</h2>
+                    <p>If a Dynamic Block behaves like a rigid static symbol with only a single blue insertion-point grip:</p>
+                    <ul>
+                        <li><strong>Check for Double-Wrapping:</strong> You may have accidentally created a block <em>inside</em> another block (often from pasting with <code>CTRL+SHIFT+V</code>). Select the object and run <strong><code>EXPLODE</code></strong> <em>once</em> to strip off the outer wrapper—the dynamic grips should reappear immediately.</li>
+                        <li><strong>Verify Grip Display Variable:</strong> Type <strong><code>GRIPS</code></strong> in the command line and confirm it is set to <strong><code>2</code></strong> (full grip display).</li>
+                        <li><strong>Check Maximum Grip Limit:</strong> If you selected many blocks at once and grips disappeared, raise <strong><code>GRIPOBJLIMIT</code></strong> from <code>100</code> up to <code>250</code>.</li>
+                    </ul>
+
+                    <h2>3. Fix Distorted or Glitched Dynamic Block Instances</h2>
+                    <p>If a single door or window block stretches weirdly or disconnects its attribute tag from its frame after mirroring:</p>
+                    <ol>
+                        <li>Select the glitched block instance.</li>
+                        <li>Right-click and choose <strong>Reset Block</strong> (or type <strong><code>RESETBLOCK</code></strong>) to snap its geometry, stretch parameters, and attributes cleanly back to default without deleting it.</li>
+                    </ol>
+
+                    <h2>4. Sync Updated Block Attributes Across Existing Copies (<code>ATTSYNC</code>)</h2>
+                    <p>Whenever you add, move, or reformat an attribute tag inside the Block Editor (<code>BEDIT</code>), previously inserted copies won't update visually until you run <strong><code>ATTSYNC</code></strong>, choose <strong>Select</strong>, and click any instance of that block to refresh every copy in the drawing at once.</p>
+
+                    <blockquote>Pro Tip: Always build your reusable block library files with their base point snapped exactly to <strong><code>0,0,0</code></strong> and their geometry drawn on <strong>Layer <code>0</code></strong>—this ensures every block adopts the color, linetype, and lineweight of whichever layer you insert it onto.</blockquote>
+                `
+            },{
+                slug: "fixing-missing-shx-fonts-and-question-mark-text-in-autocad",
+                title: "How to Fix Missing SHX Fonts, Garbled Characters, and Substitution Prompts in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 7, 2026",
+                summary: "Resolve missing SHX font warnings when opening consultant drawings, replace ugly fallback lettering, and map substitute fonts cleanly using FONTALT and STYLE.",
+                content: `
+                    <h2>When Consultant Drawings Open With Broken Fonts</h2>
+                    <p>You open a structural or MEP drawing from another firm and a dialog box pops up warning that one or more SHX font files are missing. When you click through, room labels overlap walls and special diameter or degree symbols turn into question marks. Here is how to fix font substitution permanently.</p>
+
+                    <h2>1. Set a Reliable Fallback Font (<code>FONTALT</code>)</h2>
+                    <p>If a custom SHX font is unavailable, tell AutoCAD which clean, standard font to substitute automatically:</p>
+                    <ol>
+                        <li>Type <strong><code>FONTALT</code></strong> in the command line and press Enter.</li>
+                        <li>Enter <strong><code>simplex.shx</code></strong> (or <strong><code>arial.ttf</code></strong> if your office prefers TrueType fonts) and press Enter.</li>
+                    </ol>
+
+                    <h2>2. Replace Missing Fonts Inside Text Styles (<code>STYLE</code>)</h2>
+                    <p>To clean up the warning for everyone who opens the file next, swap out the missing font directly inside the drawing:</p>
+                    <ol>
+                        <li>Type <strong><code>ST</code></strong> (for <code>STYLE</code>) and press Enter.</li>
+                        <li>Look for any text style displaying a small yellow warning triangle beside its font name.</li>
+                        <li>Change the <em>Font Name</em> dropdown to a standard installed font such as <strong><code>romans.shx</code></strong>, <strong><code>simplex.shx</code></strong>, or <strong><code>Arial</code></strong>.</li>
+                        <li>Click <strong>Apply</strong> and run <strong><code>REGENALL</code></strong>.</li>
+                    </ol>
+
+                    <h2>3. Fix Custom Special Symbols Turning Into Boxes</h2>
+                    <p>If symbols like <code>%%c</code> (diameter), <code>%%d</code> (degree), or <code>%%p</code> (plus or minus) appear corrupted, verify that your text style uses an AutoCAD SHX font or a Unicode-compatible TrueType font like <code>Arial</code> or <code>ISOCPEUR</code>.</p>
+
+                    <blockquote>Pro Tip: Always keep your office standard fonts inside a shared support path or package drawings with <strong><code>ETRANSMIT</code></strong> (with <em>Include fonts</em> checked) before sending DWG files to clients.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-slow-object-snaps-and-magnetic-cursor-lag-in-autocad",
+                title: "How to Fix Slow Object Snaps, Magnetic Cursor Lag, and Wrong Snap Points in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 8, 2026",
+                summary: "Eliminate cursor freezing near dense hatches or curved geometry by tuning OSNAP options, disabling Nearest snap clutter, and adjusting APERTURE size.",
+                content: `
+                    <h2>When Your Cursor Stutters Near Dense Linework</h2>
+                    <p>Your drawing feels smooth in empty areas, yet the moment your cursor hovers over a dense ceiling grid, hatch pattern, or contour map, AutoCAD pauses for half a second before locking onto a point. That stutter usually comes from AutoCAD trying to calculate too many Object Snaps simultaneously.</p>
+
+                    <h2>1. Turn Off High-Cost Running Snaps</h2>
+                    <p>Press <strong><code>F3</code></strong> to verify OSNAP is active, then type <strong><code>OS</code></strong> to open Drafting Settings:</p>
+                    <ul>
+                        <li><strong>Uncheck <em>Nearest</em> and <em>Apparent Intersection</em>:</strong> These two modes evaluate every single segment and edge under your cursor continuously, causing severe slowdown and accidental off-axis clicks.</li>
+                        <li><strong>Keep only essentials active:</strong> Endpoint, Midpoint, Center, Intersection, and Perpendicular cover almost all everyday drafting cleanly.</li>
+                    </ul>
+
+                    <h2>2. Stop AutoCAD From Snapping to Hatch Patterns (<code>OSOPTIONS</code>)</h2>
+                    <p>Dense brick, gravel, or tile hatches contain thousands of hidden endpoints that hijack your cursor:</p>
+                    <ol>
+                        <li>Type <strong><code>OPTIONS</code></strong> and open the <strong>Drafting</strong> tab.</li>
+                        <li>Under <em>Object Snap Options</em>, check <strong>Ignore hatch objects</strong> (this sets <code>OSOPTIONS</code> properly so your cursor glides smoothly across filled areas).</li>
+                    </ol>
+
+                    <h2>3. Shrink the Snap Aperture Box (<code>APERTURE</code>)</h2>
+                    <p>An oversized snap target catches competing geometry far away from your crosshairs. Type <strong><code>APERTURE</code></strong> and set it between <strong><code>6</code> and <code>10</code> pixels</strong> for crisp, predictable precision.</p>
+
+                    <blockquote>Pro Tip: Hold <strong><code>SHIFT</code> + Right-Click</strong> whenever you need a temporary one-time snap like <em>Nearest</em>, <em>Tangent</em>, or <em>Mid Between 2 Points</em> without leaving it turned on all day.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-hatch-pattern-scale-solid-black-fills-in-autocad",
+                title: "How to Fix Hatch Patterns That Turn Solid Black or Appear Invisible in AutoCAD",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 9, 2026",
+                summary: "Fix concrete, brick, and tile hatches that look solid black or completely blank by checking measurement units, hatch scale factors, and HPMAXLINES limits.",
+                content: `
+                    <h2>When Your Brick or Concrete Hatch Looks Solid Black</h2>
+                    <p>You apply a standard <code>AR-CONC</code> or <code>ANSI31</code> hatch pattern to a wall or slab and the entire region turns solid black—or appears completely empty with no pattern lines at all. That means the pattern spacing is either far too tight for your drawing scale or far too wide to fit inside the boundary.</p>
+
+                    <h2>1. Adjust Hatch Scale to Match Your Units</h2>
+                    <p>Select the problematic hatch to open the Hatch Editor ribbon (or press <strong><code>CTRL+1</code></strong> for Properties) and change <strong>Scale</strong>:</p>
+                    <ul>
+                        <li><strong>If it looks solid black:</strong> The pattern lines are packed too closely together. Multiply the scale by <code>10</code>, <code>50</code>, or <code>100</code> until the pattern opens up clearly.</li>
+                        <li><strong>If it looks empty:</strong> The pattern lines are spaced wider than the boundary itself. Divide the scale down (for example, from <code>1.0</code> to <code>0.05</code> or <code>0.01</code> for meter-based drawings).</li>
+                    </ul>
+
+                    <h2>2. Match Imperial vs. Metric Pattern Definitions (<code>MEASUREMENT</code>)</h2>
+                    <p>A common culprit behind wildly wrong hatch scales is a mismatched <code>MEASUREMENT</code> variable:</p>
+                    <ol>
+                        <li>Type <strong><code>MEASUREMENT</code></strong> in the command line.</li>
+                        <li>Set it to <strong><code>0</code></strong> for Imperial drawings (inches/feet) or <strong><code>1</code></strong> for Metric drawings (millimeters/meters).</li>
+                    </ol>
+
+                    <h2>3. Fix Hatches Exceeding Line Density Limits (<code>HPMAXLINES</code>)</h2>
+                    <p>If AutoCAD warns <em>"Hatch spacing too dense, or dash size too small"</em> and refuses to display lines, avoid forcing millions of strokes. Either increase the hatch scale or raise <code>HPMAXLINES</code> carefully (default is <code>1000000</code>).</p>
+
+                    <blockquote>Pro Tip: Use <strong><code>MATCHPROP</code> (<code>MA</code>)</strong> to copy a correctly scaled hatch pattern from an existing wall onto new areas in one click.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-messed-up-layout-tabs-and-recovering-deleted-sheets",
+                title: "How to Reorder, Rename, and Recover Layout Tabs Using Quick Commands in AutoCAD",
+                category: "Drafting Standards",
+                readTime: "4 min read",
+                date: "August 10, 2026",
+                summary: "Organize sprawling 50-sheet drawing sets cleanly by sorting layout tabs, importing missing layouts from backup DWGs, and showing layout tabs when hidden.",
+                content: `
+                    <h2>Keeping Large Permit Sets Clean and Navigable</h2>
+                    <p>Once a residential or commercial project passes 15 layout tabs, finding sheet <code>A-104</code> or recovering a tab someone deleted by mistake can slow down an entire deadline afternoon. AutoCAD includes built-in layout management tools that save hours of manual setup.</p>
+
+                    <h2>1. Restore Hidden Model and Layout Tabs</h2>
+                    <p>If your bottom bar with <em>Model</em> and <em>Layout1</em> tabs vanished completely, type <strong><code>LAYOUTTAB</code></strong> (or go to <strong><code>OPTIONS</code> &rarr; Display &rarr; Display Layout and Model tabs</strong>) and set it to <strong><code>1</code></strong>.</p>
+
+                    <h2>2. Import a Deleted Layout Tab From a Backup DWG</h2>
+                    <p>If a finished title block layout was accidentally deleted, pull it straight back from a <code>.bak</code> or earlier save without copying viewports manually:</p>
+                    <ol>
+                        <li>Right-click any existing layout tab at the bottom of the screen and choose <strong>From template...</strong></li>
+                        <li>Change the file type dropdown from <code>.dwt</code> to <strong>Drawing (<code>.dwg</code>)</strong>.</li>
+                        <li>Browse to your backup drawing, select the exact layout tab name you need, and click <strong>OK</strong>.</li>
+                    </ol>
+
+                    <h2>3. Copy Existing Layouts Cleanly Without Overlapping</h2>
+                    <p>Right-click any finished sheet tab, select <strong>Move or Copy...</strong>, check <strong>Create a copy</strong>, and place it directly after the previous sheet. Rename it cleanly using a consistent sheet numbering system such as <code>A-01</code>, <code>A-02</code>, and <code>S-01</code>.</p>
+
+                    <blockquote>Pro Tip: If your project has too many tabs to fit across the bottom bar, drag them neatly or use <strong><code>Sheet Set Manager</code> (<code>SSM</code>)</strong> to open any sheet from a vertical docked list.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-mleader-arrow-size-and-dogleg-alignment-in-autocad",
+                title: "How to Fix Messy Multileaders, Crooked Landing Lines, and Uneven Callouts in AutoCAD",
+                category: "Drafting Standards",
+                readTime: "4 min read",
+                date: "August 11, 2026",
+                summary: "Standardize architectural callouts quickly by adjusting MLeader landing gaps, aligning stacked notes vertically with MLEADERALIGN, and collecting bubble tags.",
+                content: `
+                    <h2>Making Callouts Look Crisp and Architecturally Consistent</h2>
+                    <p>Hand-placed leader lines with uneven angles and jagged text margins instantly make an otherwise great floor plan look rushed. Using AutoCAD's built-in Multileader cleanup tools keeps every sheet sharp and easy to read on site.</p>
+
+                    <h2>1. Align Stacked Callouts in One Second (<code>MLEADERALIGN</code>)</h2>
+                    <p>Instead of dragging each note by hand until they look straight:</p>
+                    <ol>
+                        <li>Type <strong><code>MLEADERALIGN</code></strong> in the command line and press Enter.</li>
+                        <li>Select all callouts along one side of your elevation or detail and press Enter.</li>
+                        <li>Select the one leader you want others to match, then hold <strong>Ortho (<code>F8</code>)</strong> vertically and click once. Every text note snaps into a flawless vertical column.</li>
+                    </ol>
+
+                    <h2>2. Group Multiple Bubble Tags Onto One Leader (<code>MLEADERCOLLECT</code>)</h2>
+                    <p>When several grid tags, steel bar marks, or keynote bubbles point to the same assembly, run <strong><code>MLEADERCOLLECT</code></strong> to stack them neatly onto a single horizontal or vertical leader line automatically.</p>
+
+                    <h2>3. Fix Oversized Doglegs and Text Gaps (<code>MLEADERSTYLE</code>)</h2>
+                    <p>Open <strong><code>MLEADERSTYLE</code> &rarr; Modify...</strong> and check the <em>Content</em> and <em>Leader Structure</em> tabs to set a clean, uniform landing distance and gap between the leader line and the first letter of text.</p>
+
+                    <blockquote>Pro Tip: Use <strong><code>MLEADEREDIT</code></strong> (or right-click a leader) to add or remove extra arrows pointing to matching materials without duplicating text notes.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-divide-and-measure-for-even-spacing-in-autocad",
+                title: "How to Space Posts, Lights, and Stair Steps Evenly Using DIVIDE and MEASURE in AutoCAD",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 12, 2026",
+                summary: "Place fence posts, ceiling lights, and rebar dowels accurately along any straight or curved line using DIVIDE, MEASURE, and custom point styles (PTYPE).",
+                content: `
+                    <h2>Stop Calculating Equal Spacing With a Calculator</h2>
+                    <p>Whenever you need 7 evenly spaced fence posts along a curved boundary or ceiling downlights spaced every 1.2 meters down a hallway, skip manual offset math. AutoCAD offers two dedicated commands built exactly for equal divisions and fixed intervals.</p>
+
+                    <h2>1. Equal Segments: <code>DIVIDE</code></h2>
+                    <p>Use <strong><code>DIVIDE</code></strong> when you know <em>how many segments</em> you want:</p>
+                    <ol>
+                        <li>Type <strong><code>DIVIDE</code></strong> (alias <code>DIV</code>) and select your line, arc, or polyline.</li>
+                        <li>Enter the number of equal segments (for example, <strong><code>8</code></strong>) and press Enter.</li>
+                        <li>AutoCAD drops evenly spaced nodes—or type <strong><code>B</code></strong> before entering the count to insert an existing Block directly at each division point.</li>
+                    </ol>
+
+                    <h2>2. Fixed Distances: <code>MEASURE</code></h2>
+                    <p>Use <strong><code>MEASURE</code></strong> when you know the <em>exact spacing distance</em> (such as rebar spaced every <code>150 mm</code>):</p>
+                    <ol>
+                        <li>Type <strong><code>MEASURE</code></strong> (alias <code>ME</code>) and select the path near the starting end.</li>
+                        <li>Enter your exact interval length (or choose <strong><code>B</code></strong> to align blocks along the path automatically).</li>
+                    </ol>
+
+                    <h2>3. Make Division Points Easy to See (<code>PTYPE</code>)</h2>
+                    <p>Default point nodes are single invisible pixels. Type <strong><code>PTYPE</code></strong> and pick a bold crosshair or circle marker set to an absolute size so you can snap cleanly using the <strong>Node</strong> Object Snap.</p>
+
+                    <blockquote>Pro Tip: Delete temporary construction point markers once you finish snapping—or place them on a dedicated non-plotting layer so they never show up as stray dots in PDF plots.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-rotate-objects-precisely-using-reference-angle-in-autocad",
+                title: "How to Rotate Floor Plans and Blocks Exactly Straight Using Rotate Reference in AutoCAD",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 13, 2026",
+                summary: "Match tilted site boundaries or skewed imported geometry to an exact horizontal or diagonal edge without guessing angles using the Rotate Reference option.",
+                content: `
+                    <h2>Never Guess Odd Decimal Rotation Angles Again</h2>
+                    <p>You import a survey plan or scanned site boundary tilted at something awkward like <code>37.4182 degrees</code>. Measuring the angle and typing it manually almost always introduces rounding errors down the line. The built-in <strong>Reference</strong> option inside <code>ROTATE</code> aligns objects with mathematical perfection.</p>
+
+                    <h2>Step-by-Step: Rotate With Reference</h2>
+                    <ol>
+                        <li>Type <strong><code>RO</code></strong> (for <code>ROTATE</code>), select your objects, and press Enter.</li>
+                        <li>Click your pivot base point (typically one corner of the tilted wall or lot line).</li>
+                        <li>Type <strong><code>R</code></strong> (for Reference) and press Enter.</li>
+                        <li>Click the <strong>same pivot point</strong> again, then click the <strong>opposite end</strong> of the tilted edge you want to align.</li>
+                        <li>Move your cursor horizontally with <strong>Ortho (<code>F8</code>)</strong> active and click—or type <strong><code>P</code></strong> (Points) to snap directly onto two points of another target wall or line.</li>
+                    </ol>
+
+                    <h2>Bonus: Copy While Rotating (<code>C</code>)</h2>
+                    <p>Right after choosing your base point in <code>ROTATE</code>, type <strong><code>C</code></strong> to keep the original geometry intact while spinning a clean duplicate to your new angle.</p>
+
+                    <blockquote>Pro Tip: The exact same <strong>Reference (<code>R</code>)</strong> workflow works inside the <strong><code>SCALE</code></strong> command—letting you rescale an entire imported floor plan accurately from one known doorway width.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-accidental-double-clicks-and-pickadd-selection-issues",
+                title: "How to Fix Selection Replacing Previous Objects and Double-Click Editing Issues (PICKADD)",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 14, 2026",
+                summary: "Fix AutoCAD unselecting your previous lines every time you click a new one, restore broken double-click text editing, and unlock Properties pane shortcuts.",
+                content: `
+                    <h2>When Selecting One Line Deselects Everything Else</h2>
+                    <p>Out of nowhere, clicking a second wall line deselects the first one—forcing you to hold down <code>SHIFT</code> just to build a selection set. Or double-clicking a block or text label does nothing at all. Both glitches are controlled by single system variables that reset cleanly in seconds.</p>
+
+                    <h2>1. Fix Single-Item Selection Resetting (<code>PICKADD</code>)</h2>
+                    <p>Type <strong><code>PICKADD</code></strong> in the command line and press Enter:</p>
+                    <ul>
+                        <li>Change the value from <code>0</code> back to <strong><code>2</code></strong> (the default setting that lets every click add items cumulatively to your selection).</li>
+                        <li><em>Quick check:</em> You can also click the small <strong><code>+</code> / <code>1</code></strong> toggle button at the very top-right corner of the Properties palette (<code>CTRL+1</code>).</li>
+                    </ul>
+
+                    <h2>2. Restore Double-Click Editing (<code>DBLCLKEDIT</code>)</h2>
+                    <p>If double-clicking text, hatches, or blocks stopped opening their editors:</p>
+                    <ol>
+                        <li>Type <strong><code>DBLCLKEDIT</code></strong> in the command line and set it to <strong><code>1</code></strong> (On).</li>
+                        <li>Check <strong><code>PICKFIRST</code></strong> and confirm it is also set to <strong><code>1</code></strong> so noun/verb selection works smoothly.</li>
+                    </ol>
+
+                    <h2>3. Fix Dragging Windows vs. Clicking Twice (<code>PICKDRAG</code>)</h2>
+                    <p>If AutoCAD suddenly forces you to hold down the left mouse button while dragging a selection rectangle instead of click-and-release, type <strong><code>PICKDRAG</code></strong> and set it back to <strong><code>2</code></strong> (supports both click-click and click-drag smoothly).</p>
+
+                    <blockquote>Pro Tip: If selection previews flicker or feel sluggish on dense drawings, type <strong><code>SELECTIONPREVIEW</code></strong> and lower it to <strong><code>2</code></strong> so outlines only highlight when a command is not active.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-calculate-roof-slopes-and-areas-using-list-and-area",
+                title: "How to Measure Areas, Perimeters, and Sloped Roof Lengths Quickly in AutoCAD",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 15, 2026",
+                summary: "Extract exact floor areas, wall perimeters, and summed polyline lengths quickly using AREA, LIST, MEASUREGEOM, and Properties without manual arithmetic.",
+                content: `
+                    <h2>Getting Accurate Quantities Straight From Your Plan</h2>
+                    <p>Estimating floor tile quantities, paint areas, or perimeter molding doesn't require sketching dimensions over every room. AutoCAD already stores precise geometric area and perimeter values inside every closed boundary.</p>
+
+                    <h2>1. Quickest Live Readout: <code>MEASUREGEOM</code> (Quick Mode)</h2>
+                    <p>Type <strong><code>MEASUREGEOM</code></strong>, choose <strong>Quick</strong> (or click the Quick ruler icon on the Home ribbon), and simply hover your cursor inside any closed room:</p>
+                    <ul>
+                        <li>AutoCAD instantly displays every wall length and perpendicular distance in bright orange.</li>
+                        <li>Click inside any enclosed room boundary to calculate its live area and perimeter highlighted in green—hold <strong><code>SHIFT</code></strong> and click multiple rooms to add them together automatically.</li>
+                    </ul>
+
+                    <h2>2. Subtract Openings Using <code>AREA</code></h2>
+                    <p>When calculating net painted wall area or floor tiles around a stair cutout:</p>
+                    <ol>
+                        <li>Type <strong><code>AA</code></strong> (for <code>AREA</code>) and choose <strong><code>A</code> (Add area)</strong>.</li>
+                        <li>Choose <strong><code>O</code> (Object)</strong> and click the outer closed polyline boundary.</li>
+                        <li>Switch to <strong><code>S</code> (Subtract area)</strong>, choose <strong><code>O</code></strong>, and click any interior cutouts or column footprints to read the exact net area instantly.</li>
+                    </ol>
+
+                    <h2>3. Read Exact Polyline Totals Inside Properties (<code>CTRL+1</code>)</h2>
+                    <p>For any closed polyline representing a slab, lot boundary, or roof plane, click it once and read both <strong>Area</strong> and <strong>Length</strong> (perimeter) directly under the <em>Geometry</em> section of Properties.</p>
+
+                    <blockquote>Pro Tip: Always double-check your unit conversion when reading Areas from millimeter drawings: divide square millimeters by <strong><code>1,000,000</code></strong> to convert cleanly into square meters.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-slow-startup-and-trimming-unnecessary-templates-in-autocad",
+                title: "How to Speed Up AutoCAD Startup Time and Bypass Unnecessary Welcome Screens",
+                category: "CAD Optimization",
+                readTime: "4 min read",
+                date: "August 16, 2026",
+                summary: "Cut AutoCAD loading times significantly by bypassing the Start tab on launch, disabling unused plugins, and removing dead network search paths.",
+                content: `
+                    <h2>Getting Straight Into Your Drawing Faster Every Morning</h2>
+                    <p>If AutoCAD takes nearly a minute to become usable every time you launch it—spinning over cloud previews, recent document thumbnails, or missing network drives—a few small configuration tweaks can trim startup time dramatically.</p>
+
+                    <h2>1. Remove Dead Network Paths From Options</h2>
+                    <p>When AutoCAD checks disconnected server folders or unplugged external drives during startup, it waits for each network timeout before moving forward:</p>
+                    <ol>
+                        <li>Type <strong><code>OPTIONS</code></strong> and open the <strong>Files</strong> tab.</li>
+                        <li>Expand <strong>Support File Search Path</strong> and <strong>Trusted Locations</strong>.</li>
+                        <li>Remove any old mapped drives (such as <code>Z:\</code>) that no longer exist on your machine.</li>
+                    </ol>
+
+                    <h2>2. Turn Off Heavy Start Tab Previews (<code>STARTMODE</code>)</h2>
+                    <p>If you prefer launching straight into a clean blank workspace instead of waiting for recent file thumbnails to load:</p>
+                    <ul>
+                        <li>Type <strong><code>STARTMODE</code></strong> in the command line and set it to <strong><code>0</code></strong> (Off).</li>
+                        <li>Combine with <strong><code>STARTUP</code></strong> set to <strong><code>0</code></strong> to open directly into your default template.</li>
+                    </ul>
+
+                    <h2>3. Skip Splash Screens Via Shortcut Flags</h2>
+                    <p>Right-click your desktop AutoCAD shortcut, open <strong>Properties</strong>, and add <strong><code>/nologo</code></strong> to the end of the <em>Target</em> field (with a space before the slash) to bypass the splash banner on launch.</p>
+
+                    <blockquote>Pro Tip: Keep your default drawing template (<code>.dwt</code>) lightweight and purged of unused blocks and line styles so every new drawing boots quickly.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-quick-calc-and-inline-math-in-autocad",
+                title: "How to Do Exact Math Directly Inside AutoCAD Prompts Using QuickCalc and Inline Expressions",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 17, 2026",
+                summary: "Run unit conversions, midpoint calculations, and exact fractions directly inside Offset or Move commands using QuickCalc (CTRL+8) and the 'CAL command.",
+                content: `
+                    <h2>Stop Reaching for Your Desk Calculator While Drafting</h2>
+                    <p>Whether you need to offset a beam to half of <code>4375 mm</code> or convert <code>18.5 feet</code> straight into millimeters mid-command, AutoCAD has a built-in engineering calculator ready inside every single prompt.</p>
+
+                    <h2>1. Open the Dockable Calculator (<code>CTRL+8</code>)</h2>
+                    <p>Press <strong><code>CTRL+8</code></strong> (or type <strong><code>QC</code></strong>) to open <strong>QuickCalc</strong>. Beyond standard arithmetic, it includes:</p>
+                    <ul>
+                        <li><strong>Units Conversion panel:</strong> Convert effortlessly between millimeters, meters, inches, feet, square meters, and radians.</li>
+                        <li><strong>One-click geometry tools:</strong> Grab the exact angle, distance, or intersection of two lines straight from your drawing without typing numbers manually.</li>
+                    </ul>
+
+                    <h2>2. Run Transparent Math Inside Any Command (<code>'CAL</code>)</h2>
+                    <p>The apostrophe before <code>CAL</code> lets you run math right inside active prompts like <code>OFFSET</code>, <code>MOVE</code>, or <code>COPY</code>:</p>
+                    <ol>
+                        <li>Start <strong><code>OFFSET</code></strong> (<code>O</code>) and press Enter.</li>
+                        <li>When AutoCAD asks for the offset distance, type <strong><code>'CAL</code></strong> and press Enter.</li>
+                        <li>Type your exact expression—such as <strong><code>(4375/2)-75</code></strong>—and press Enter. AutoCAD feeds the exact calculated result straight into your offset immediately.</li>
+                    </ol>
+
+                    <h2>3. Snap Exactly Between Two Unconnected Corners</h2>
+                    <p>At any point prompt, type <strong><code>M2P</code></strong> (Mid Between 2 Points) to snap effortlessly to the exact geometric center of any hallway, column bay, or window opening without drawing temporary guide lines.</p>
+
+                    <blockquote>Pro Tip: Inside Properties (<code>CTRL+1</code>), click the small calculator icon next to any numerical field (like length, rotation, or X/Y coordinate) to adjust it with exact math formulas.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-accidental-3d-orbiting-and-locking-2d-top-view",
+                title: "How to Fix Accidental 3D Tilting and Lock Your Drawing Flat in 2D Top View",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 18, 2026",
+                summary: "Fix accidental SHIFT plus middle-mouse orbiting that tilts 2D floor plans into awkward 3D angles and snap immediately back to flat Plan view.",
+                content: `
+                    <h2>When One Wrong Keypress Turns Your Floor Plan Sideways</h2>
+                    <p>You hold <code>SHIFT</code> while pressing the middle mouse button to pan or snap, and suddenly your entire flat 2D floor plan tilts into an awkward isometric 3D perspective. Even worse, dimensions disappear or linework turns blurry. Here is how to flatten your view right back to Top View.</p>
+
+                    <h2>1. Snap Back to Flat 2D Immediately (<code>PLAN</code>)</h2>
+                    <ol>
+                        <li>Type <strong><code>PLAN</code></strong> in the command line and press Enter.</li>
+                        <li>Press Enter again to accept <strong>Current UCS</strong> (or type <strong><code>W</code></strong> for World). Your view snaps cleanly back to flat top-down 2D immediately.</li>
+                    </ol>
+
+                    <h2>2. Use the ViewCube Corner Reset</h2>
+                    <p>Look at the ViewCube in the upper-right corner of the canvas and simply click the face labeled <strong>TOP</strong> (ensure the small compass arrows point North upward).</p>
+
+                    <h2>3. Switch Visual Style Back to 2D Wireframe</h2>
+                    <p>Accidental 3D orbits sometimes kick drawings into shaded or conceptual styles that slow down panning. Type <strong><code>VSCURRENT</code></strong> and type <strong><code>2</code></strong> (for <strong>2D Wireframe</strong>) to restore razor-sharp black-and-white/colored vector drafting speed.</p>
+
+                    <h2>4. Disable Accidental Perspective Distortion</h2>
+                    <p>If parallel walls appear to converge toward a vanishing point, type <strong><code>PERSPECTIVE</code></strong> and set it to <strong><code>0</code></strong> (Parallel Projection).</p>
+
+                    <blockquote>Pro Tip: If your entire team works strictly in 2D, check that your mouse middle-button drag only uses pan without holding <code>SHIFT</code>, and avoid clicking the ViewCube ring edges unintentionally.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-export-clean-dwf-and-share-read-only-drawings-safely",
+                title: "How to Share Read-Only CAD Drawings Safely Using DWF, PDF Layers, and ETRANSMIT",
+                category: "Drafting Standards",
+                readTime: "4 min read",
+                date: "August 19, 2026",
+                summary: "Protect your intellectual property and prevent broken references when sending drawings to clients using layer-rich PDFs, DWFx exports, and ETRANSMIT packages.",
+                content: `
+                    <h2>Choosing the Right File Format Before Hitting Send</h2>
+                    <p>Sending a raw working DWG to a client or contractor gives away editable blocks and layer standards while risking broken external images on their machine. Picking the right export method keeps your project clean, professional, and protected.</p>
+
+                    <h2>1. Layered PDFs for Site Review (No Editable CAD Data)</h2>
+                    <p>When exporting with <strong><code>DWG To PDF.pc3</code></strong>, open <strong>PDF Options...</strong> and check <strong>Include layer information</strong>. Contractors can toggle electrical, plumbing, or framing layers directly inside free Adobe Acrobat Reader without touching your original DWG.</p>
+
+                    <h2>2. Complete Client Packages With <code>ETRANSMIT</code></h2>
+                    <p>When another consultant genuinely needs the editable DWG files:</p>
+                    <ol>
+                        <li>Save your drawing and run <strong><code>ETRANSMIT</code></strong>.</li>
+                        <li>AutoCAD gathers the main DWG, every attached XREF, site photo, PDF underlay, custom font, and CTB plot style automatically into a single zipped archive.</li>
+                        <li>In <em>Transmittal Setups</em>, choose <strong>Bind external references</strong> if you want everything merged into one self-contained DWG.</li>
+                    </ol>
+
+                    <h2>3. Lightweight Markup Files With DWFx</h2>
+                    <p>If clients need accurate measurements and markups without raw geometry access, plot using <strong><code>DWFx ePlot</code></strong>—lightweight, secure, and viewable inside Autodesk Design Review or web viewers.</p>
+
+                    <blockquote>Pro Tip: Before running <code>ETRANSMIT</code> for an external consultant, always run a quick <code>PURGE</code> and <code>AUDIT</code> to shrink the archive size and avoid sending confidential unused layout tabs.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-fix-slow-xref-reloading-and-overlay-vs-attachment",
+                title: "XREF Attachment vs. Overlay: How to Stop Circular Reference Errors in AutoCAD",
+                category: "Drafting Standards",
+                readTime: "4 min read",
+                date: "August 20, 2026",
+                summary: "Prevent infinite circular reference loops and keep consultant coordination clean by setting XREFs to Overlay instead of Attachment and using relative paths.",
+                content: `
+                    <h2>Why Circular Reference Warnings Happen</h2>
+                    <p>You attach an architectural floor plan into an electrical sheet, and an electrical engineer attaches that sheet back into the architectural plan. Suddenly AutoCAD throws a <strong>Circular Reference Detected</strong> warning and files bog down during saving. Understanding one checkbox eliminates this error permanently.</p>
+
+                    <h2>1. Attachment vs. Overlay Explained</h2>
+                    <ul>
+                        <li><strong>Attachment:</strong> Carries nested XREFs along automatically into any third file that references your drawing. Only use Attachment for assets like title blocks that must travel everywhere.</li>
+                        <li><strong>Overlay:</strong> Displays reference files strictly inside your current drawing without passing them downstream to other team members. <strong>Always choose Overlay</strong> for architectural backgrounds, grids, and MEP coordination plans.</li>
+                    </ul>
+
+                    <h2>2. Fix Existing Circular Loops in Seconds</h2>
+                    <ol>
+                        <li>Open the External References palette (<strong><code>XR</code></strong>).</li>
+                        <li>Right-click any nested reference file under the <em>Type</em> column.</li>
+                        <li>Switch it from <em>Attach</em> to <strong>Overlay</strong>—no need to detach or re-insert anything.</li>
+                    </ol>
+
+                    <h2>3. Use Relative Paths for Seamless Cloud Syncing</h2>
+                    <p>Whenever multiple staff access drawings across Google Drive, OneDrive, or Dropbox, right-click each XREF and choose <strong>Change Path Type &rarr; Make Relative</strong> so links never break when drive letters or usernames differ across computers.</p>
+
+                    <blockquote>Pro Tip: Set <strong><code>XLOADCTL</code></strong> to <strong><code>2</code></strong> (Enabled with copy) so AutoCAD opens temporary reference copies—preventing read-only lockouts when two designers work simultaneously.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-boundary-command-for-instant-closed-polylines",
+                title: "How to Create Instant Closed Room Boundaries Using the BOUNDARY (BO) Command",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 21, 2026",
+                summary: "Generate clean, sealed polyline outlines around irregular rooms and lot parcels with one click using BOUNDARY (BO) without tracing individual walls.",
+                content: `
+                    <h2>Stop Manually Tracing Walls Just to Get a Floor Area</h2>
+                    <p>When a room outline consists of separate wall lines, door thresholds, column corners, and curved bays, manually redrawing a closed polyline around the perimeter takes minutes and invites errors. The <strong><code>BOUNDARY</code></strong> command traces the interior automatically in one click.</p>
+
+                    <h2>How to Generate Instant Closed Polylines</h2>
+                    <ol>
+                        <li>Switch to a dedicated layer (such as <code>A-AREA-BOUNDARY</code>) so your new outline stays organized.</li>
+                        <li>Type <strong><code>BO</code></strong> (for <code>BOUNDARY</code>) and press Enter.</li>
+                        <li>Verify <em>Object type</em> is set to <strong>Polyline</strong>, then click <strong>Pick Points</strong>.</li>
+                        <li>Click directly inside the open center of any room or lot parcel and press Enter.</li>
+                    </ol>
+
+                    <h2>What AutoCAD Creates Immediately</h2>
+                    <p>AutoCAD drops a single watertight closed polyline tightly tracing every wall face, column bump-out, and bay edge—leaving all your original separate wall lines untouched underneath. You can now measure exact area, offset for skirting boards, or drop a hatch cleanly.</p>
+
+                    <h2>If Boundary Fails to Detect the Room</h2>
+                    <p>Check for tiny gaps at wall intersections by zooming into corners—or turn off clutter layers temporarily (like furniture and text) so AutoCAD scans only clean wall geometry.</p>
+
+                    <blockquote>Pro Tip: Combine <strong><code>BO</code></strong> with <strong><code>ISLAND DETECTION</code></strong> disabled if you only want the outer room perimeter while ignoring freestanding kitchen islands or interior columns.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-messed-up-viewports-scale-locking-and-vplayer",
+                title: "How to Lock Viewports and Control Individual Layer Visibility With VPLAYER",
+                category: "Drafting Standards",
+                readTime: "4 min read",
+                date: "August 22, 2026",
+                summary: "Stop accidentally zooming inside Paper Space viewports and display completely different layer combinations on adjacent sheets from one single Model Space plan.",
+                content: `
+                    <h2>One Floor Plan, Ten Clean Trade Sheets</h2>
+                    <p>You never need to copy your floor plan five times side by side inside Model Space just to make separate furniture, ceiling, lighting, and dimension sheets. Using viewport-specific layer overrides keeps everything linked to one master source of truth.</p>
+
+                    <h2>1. Lock Every Viewport Scale Immediately</h2>
+                    <p>One accidental scroll wheel roll inside an unlocked viewport ruins carefully set print scales like <code>1:100</code> or <code>1:50</code>:</p>
+                    <ol>
+                        <li>Select the outer edge frame of your viewport in Paper Space.</li>
+                        <li>Click the small <strong>Padlock icon</strong> on the bottom-right status bar (or change <em>Display locked</em> to <strong>Yes</strong> inside Properties <code>CTRL+1</code>).</li>
+                        <li>Now scrolling zooms the entire paper sheet safely while keeping the drawing locked at exact scale.</li>
+                    </ol>
+
+                    <h2>2. Freeze Layers Inside One Viewport Only (VP Freeze)</h2>
+                    <ol>
+                        <li>Double-click <em>inside</em> the specific Paper Space viewport you want to customize.</li>
+                        <li>Open the Layer Properties Manager (<strong><code>LA</code></strong>).</li>
+                        <li>Instead of clicking the global snowflake icon, click the <strong>VP Freeze</strong> column (a small page with a sun/snowflake) next to any layer such as <code>A-FURN</code> or <code>E-LIGHT</code>.</li>
+                        <li>That layer disappears strictly inside that viewport while staying completely visible on every other sheet.</li>
+                    </ol>
+
+                    <blockquote>Pro Tip: You can also override layer color and lineweight strictly inside a single viewport using the <strong>VP Color</strong> column—ideal for turning architectural walls light gray on electrical or plumbing layouts.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-chspace-to-move-objects-between-model-and-paper-space",
+                title: "How to Move Objects Between Model Space and Paper Space Cleanly With CHSPACE",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 23, 2026",
+                summary: "Transfer mistakenly drafted notes, title blocks, or boundary lines seamlessly between Paper Space and Model Space while preserving exact visual scale using CHSPACE.",
+                content: `
+                    <h2>Fixing Annotations Drafted in the Wrong Space</h2>
+                    <p>Almost every drafter eventually realizes they sketched a key site boundary, detail note, or grid bubble inside Paper Space instead of Model Space—or pasted a company logo into Model Space instead of a layout sheet. Copying and manually rescaling takes guesswork; <strong><code>CHSPACE</code></strong> handles it perfectly in one command.</p>
+
+                    <h2>Step-by-Step: Transfer With Zero Scale Errors</h2>
+                    <ol>
+                        <li>Go to the Paper Space layout containing an active viewport looking at your drawing.</li>
+                        <li>If moving objects <em>from Paper Space to Model Space</em>, select them while in Paper Space. (If moving <em>from Model Space to Paper Space</em>, double-click inside the viewport first, then select them.)</li>
+                        <li>Type <strong><code>CHSPACE</code></strong> in the command line and press Enter.</li>
+                        <li>AutoCAD pushes the geometry straight through the viewport window and automatically scales it accurately to match the viewport factor (for example, scaling Paper Space objects by 100x when entering a 1:100 viewport).</li>
+                    </ol>
+
+                    <h2>Why It Beats Cut and Paste</h2>
+                    <p>Unlike <code>CTRL+X</code> / <code>CTRL+V</code>, <strong><code>CHSPACE</code></strong> keeps objects aligned in their exact visual screen position on top of the floor plan without shifting coordinates by a single millimeter.</p>
+
+                    <blockquote>Pro Tip: Always double-check that your destination viewport is active and set to its final desired scale before executing <code>CHSPACE</code> so transferred linework lands at the exact right size.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-unwanted-lineweight-thickness-on-screen-with-lwt",
+                title: "How to Toggle Thick Lineweights On and Off Without Ruining Your Print Output (LWT)",
+                category: "Drafting Standards",
+                readTime: "4 min read",
+                date: "August 24, 2026",
+                summary: "Stop thick wall outlines from hiding fine drafting details on screen using LWDISPLAY and learn the difference between display lineweights and plot weights.",
+                content: `
+                    <h2>When Thick Black Lines Hide Crisp Intersections</h2>
+                    <p>While zooming out over a detailed wall section, heavy <code>0.50 mm</code> lineweights blob together into muddy bars—making it nearly impossible to pick exact snap endpoints. Turning off screen lineweight display gives you razor-thin drafting clarity without affecting your final PDF thickness.</p>
+
+                    <h2>1. Toggle On-Screen Lineweights Instantly (<code>LWDISPLAY</code>)</h2>
+                    <ol>
+                        <li>Type <strong><code>LWDISPLAY</code></strong> in the command line and press Enter.</li>
+                        <li>Set it to <strong><code>0</code> (Off)</strong> for razor-thin editing clarity in Model Space, or <strong><code>1</code> (On)</strong> to preview visual weight contrast.</li>
+                        <li><em>Quick shortcut:</em> Click the <strong>Show/Hide Lineweight</strong> icon (three horizontal bars of varying thickness) on the bottom-right status bar.</li>
+                    </ol>
+
+                    <h2>2. Adjust Preview Thickness Contrast (<code>LWUNITS</code>)</h2>
+                    <p>If lineweights appear far too thick even on small displays, open <strong><code>LWEIGHT</code></strong> and drag the <em>Adjust Display Scale</em> slider left toward lower contrast. This affects monitor visuals only—PDF plots remain mathematically exact.</p>
+
+                    <h2>3. Verify CTB Overrides Always Win at Print Time</h2>
+                    <p>Remember that if your office prints using color-dependent plot styles (<code>.ctb</code>), pen table lineweights override individual layer lineweights unless explicitly set to <em>Use object lineweight</em>.</p>
+
+                    <blockquote>Pro Tip: Keep screen lineweights turned off while drafting in Model Space, and preview real plotted line thickness exclusively inside Paper Space or <code>PLOT</code> Print Preview.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-extrim-to-trim-everything-outside-a-boundary",
+                title: "How to Crop Entire Details and Hatch Regions Cleanly Using EXTRIM in AutoCAD",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 25, 2026",
+                summary: "Trim dozens of lines, arcs, and hatching simultaneously inside or outside any closed shape or circle using the Express Tools command EXTRIM.",
+                content: `
+                    <h2>One-Click Cookie Cutter Cropping for Detail Callouts</h2>
+                    <p>Creating an enlarged circular bathroom detail or slicing a site contour map neatly along a property line can take dozens of manual clicks with standard <code>TRIM</code>. Express Tools includes a dedicated cookie-cutter command that trims everything on one side instantly.</p>
+
+                    <h2>How to Run <code>EXTRIM</code> Safely</h2>
+                    <ol>
+                        <li>Draw a closed boundary shape (a circle, rectangle, or closed polyline) defining your exact crop edge.</li>
+                        <li>Type <strong><code>EXTRIM</code></strong> in the command line and press Enter.</li>
+                        <li>Click your cutting boundary shape once.</li>
+                        <li>Click <strong>outside</strong> the boundary to slice away everything extending outward—or click <strong>inside</strong> the boundary to hollow out the center cleanly.</li>
+                    </ol>
+
+                    <h2>When to Use <code>XCLIP</code> Instead of <code>EXTRIM</code></h2>
+                    <p>If your geometry is already stored inside an XREF or Block and you want non-destructive cropping (meaning you might expand the view later), use <strong><code>XCLIP</code></strong> instead of permanently trimming lines with <code>EXTRIM</code>.</p>
+
+                    <blockquote>Pro Tip: Make sure you zoom out so the entire boundary shape fits comfortably on screen before running <code>EXTRIM</code>—AutoCAD trims accurately based on visible screen extents.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-messed-up-text-mirroring-with-mirrtext",
+                title: "How to Fix Mirrored Backwards Text and Keep Annotations Readable (MIRRTEXT)",
+                category: "Troubleshooting",
+                readTime: "3 min read",
+                date: "August 26, 2026",
+                summary: "Stop room labels and door tags from flipping upside down or backwards when mirroring symmetrical floor plans by setting MIRRTEXT to 0.",
+                content: `
+                    <h2>When Symmetrical Floor Plans Flip Text Backwards</h2>
+                    <p>Duplexes, mirrored apartment units, and symmetrical wings save hours when you copy them with the <strong><code>MIRROR</code></strong> command. Yet if one setting is wrong, every room label, callout note, and dimension flips horizontally into unreadable mirror writing.</p>
+
+                    <h2>1. Keep Text Always Readable (<code>MIRRTEXT</code>)</h2>
+                    <ol>
+                        <li>Type <strong><code>MIRRTEXT</code></strong> in the command line and press Enter.</li>
+                        <li>Change the value from <code>1</code> back to <strong><code>0</code></strong> and press Enter.</li>
+                    </ol>
+
+                    <h2>2. What Changes Immediately</h2>
+                    <p>With <code>MIRRTEXT = 0</code>, mirroring walls, doors, windows, and furniture flips geometry symmetrically while automatically keeping all single-line text, MText, and block attributes reading cleanly left-to-right.</p>
+
+                    <h2>3. Watch Out for Exploded Text or Logos</h2>
+                    <p>Remember that <code>MIRRTEXT</code> governs true AutoCAD text objects only. If company logos or architectural titles were exploded into raw vector outlines (using <code>TXTEXP</code>), they behave as regular lines and will still mirror backwards.</p>
+
+                    <blockquote>Pro Tip: Check <code>MIRRTEXT</code> right after installing AutoCAD or inheriting a fresh workstation profile—leaving it set to <code>0</code> prevents embarrassing reversed labels on final PDF submissions.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-tcount-to-number-parking-slots-and-doors-automatically",
+                title: "How to Auto-Number Doors, Rooms, and Parking Slots Instantly Using TCOUNT",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 27, 2026",
+                summary: "Replace tedious manual editing of sequential labels across parking layouts, apartment units, and grid lines using Express Tools sequential numbering command TCOUNT.",
+                content: `
+                    <h2>Never Manually Edit Numbers 1 Through 50 Again</h2>
+                    <p>Labeling 40 consecutive parking stalls, stair risers, or grid bubbles by double-clicking each piece of text and typing <em>1, 2, 3...</em> wastes time and creates skipped numbers. The built-in Express Tools command <strong><code>TCOUNT</code></strong> handles automatic sequential numbering in seconds.</p>
+
+                    <h2>Step-by-Step Sequential Numbering</h2>
+                    <ol>
+                        <li>Place duplicate placeholder text (such as <code>P-00</code>) across all stalls or rooms first.</li>
+                        <li>Type <strong><code>TCOUNT</code></strong> in the command line and press Enter.</li>
+                        <li>Select your text objects—choose <strong>Select order</strong> (to number in exact click sequence), <strong>X</strong> (left to right), or <strong>Y</strong> (top to bottom).</li>
+                        <li>Enter your starting number and increment separated by a comma (for example, <strong><code>1,1</code></strong> to start at 1 and count by 1s).</li>
+                        <li>Choose <strong>Overwrite</strong> to replace the placeholder completely, or <strong>Prefix/Suffix</strong> to add numbers cleanly before or after existing text.</li>
+                    </ol>
+
+                    <h2>Works on Both Text and MText</h2>
+                    <p><code>TCOUNT</code> updates both standard single-line <code>TEXT</code> and multi-line <code>MTEXT</code> effortlessly—making it ideal for condo unit layouts, cabinet schedules, and column schedules.</p>
+
+                    <blockquote>Pro Tip: For grid bubbles built as <strong>block attributes</strong> rather than plain text, use a simple numbering Lisp or copy the attributes sequentially once your row spacing is finalized.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-messed-up-hatch-boundaries-and-self-intersecting-warnings",
+                title: "How to Fix Self-Intersecting Hatches and Leaking Boundaries With HPGAPTOL",
+                category: "Troubleshooting",
+                readTime: "4 min read",
+                date: "August 28, 2026",
+                summary: "Stop AutoCAD from refusing to hatch rooms with tiny microscopic wall gaps by adjusting HPGAPTOL tolerance and isolating clean boundary layers.",
+                content: `
+                    <h2>When One Microscopic Gap Breaks an Entire Room Hatch</h2>
+                    <p>You click inside a seemingly sealed living room to apply floor tiling, and AutoCAD throws red circles across corners with the warning: <strong>"A closed boundary could not be determined."</strong> Zooming in reveals a microscopic 0.5 mm gap where two wall segments barely miss touching.</p>
+
+                    <h2>1. Bridge Tiny Gaps Automatically (<code>HPGAPTOL</code>)</h2>
+                    <p>Instead of hunting down every single microscopic opening on a complex drawing:</p>
+                    <ol>
+                        <li>Type <strong><code>HPGAPTOL</code></strong> in the command line and press Enter.</li>
+                        <li>Enter a small tolerance slightly larger than the gap (for example, <strong><code>5</code></strong> in a millimeter drawing or <strong><code>0.02</code></strong> in a meter drawing).</li>
+                        <li>Retry hatching—AutoCAD automatically bridges tiny openings up to that threshold cleanly.</li>
+                    </ol>
+
+                    <h2>2. Always Reset Gap Tolerance Afterward</h2>
+                    <p>Once finished hatching, reset <strong><code>HPGAPTOL</code></strong> back to <strong><code>0</code></strong> so intentional doorways or narrow hallway openings don't accidentally seal shut during future hatching.</p>
+
+                    <h2>3. Isolate Walls First Before Clicking</h2>
+                    <p>On dense drawings packed with furniture, electrical wiring, and text, run <strong><code>LAYISO</code></strong> to isolate only your wall layer first. Hatch detection runs five times faster and ignores distracting interior objects completely.</p>
+
+                    <blockquote>Pro Tip: If a hatch still refuses to fill cleanly, set <em>Boundary Set</em> inside the Hatch Creation ribbon to <strong>Select Objects</strong> and pick only the four walls enclosing that room.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-quick-properties-without-cluttering-your-screen",
+                title: "How to Customize Quick Properties (QP) for Fast Editing Without Screen Clutter",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 29, 2026",
+                summary: "Replace bulky docked panels with a streamlined floating Quick Properties card showing only essential layer, color, and length settings for fast clicks.",
+                content: `
+                    <h2>Fast Edits Without Sacrificing Canvas Space</h2>
+                    <p>Leaving the full Properties palette (<code>CTRL+1</code>) docked permanently steals valuable drafting width on laptop displays. AutoCAD's floating <strong>Quick Properties (<code>QP</code>)</strong> pop-up gives you instant access to essential edits right beside your cursor—when tuned properly.</p>
+
+                    <h2>1. Toggle Quick Properties Cleanly (<code>CTRL+SHIFT+P</code>)</h2>
+                    <p>Press <strong><code>CTRL+SHIFT+P</code></strong> (or type <strong><code>QPMODE</code></strong>) to toggle the pop-up card on or off instantly whenever you need distraction-free clicking.</p>
+
+                    <h2>2. Keep the Pop-Up Compact and Stationary</h2>
+                    <p>By default, the pop-up chases your mouse around the canvas. To make it behave smoothly:</p>
+                    <ol>
+                        <li>Click the tiny gear/options icon on the Quick Properties pop-up edge and choose <strong>Settings...</strong></li>
+                        <li>Change <em>Location mode</em> from Cursor to <strong>Static</strong> so the card always opens neatly in one quiet corner of your screen.</li>
+                        <li>Keep <em>Auto-collapse</em> enabled so it stays compact until hovered.</li>
+                    </ol>
+
+                    <h2>3. Choose Only Fields You Actually Edit</h2>
+                    <p>Click <strong>Customize...</strong> inside the Quick Properties header to strip away rarely used options and display strictly high-value fields like <em>Layer</em>, <em>Color</em>, <em>Length</em>, and <em>Closed</em> state for polylines.</p>
+
+                    <blockquote>Pro Tip: When reviewing drawings quickly for BOQ verification, keeping <strong>Area</strong> and <strong>Length</strong> enabled inside Quick Properties lets you read measurements in one click without opening <code>CTRL+1</code>.</blockquote>
+                `
+            },
+            {
+                slug: "fixing-messed-up-workspace-icons-and-saving-custom-workspaces",
+                title: "How to Lock and Save Your Custom AutoCAD Workspace So Toolbars Never Reset",
+                category: "CAD Optimization",
+                readTime: "4 min read",
+                date: "August 30, 2026",
+                summary: "Protect carefully arranged ribbon panels, docked palettes, and status bar icons by saving a named custom Workspace and locking UI locations with LOCKUI.",
+                content: `
+                    <h2>Stop Losing Your Favorite Setup After Every Crash</h2>
+                    <p>You spend twenty minutes docking your Layer palette on the left, Properties on the right, and setting the ribbon tabs exactly how you work fastest—only for an unexpected crash or update to wipe everything back to raw factory defaults. Saving a custom workspace takes ten seconds and protects your layout forever.</p>
+
+                    <h2>1. Save Your Exact Setup as a Named Workspace</h2>
+                    <ol>
+                        <li>Arrange all your toolbars, ribbons, command line height, and docked palettes exactly as you prefer.</li>
+                        <li>Click the <strong>Gear icon</strong> (Workspace Switching) at the bottom-right corner of the status bar.</li>
+                        <li>Select <strong>Save Current As...</strong>, type a memorable name (such as <strong><code>My 2D Drafting</code></strong>), and click Save.</li>
+                    </ol>
+
+                    <h2>2. Freeze Floating Panels With <code>LOCKUI</code></h2>
+                    <p>To prevent accidentally dragging a docked palette loose while reaching for an edge toolbar:</p>
+                    <ul>
+                        <li>Type <strong><code>LOCKUI</code></strong> in the command line and enter <strong><code>15</code></strong> (locks all docked toolbars, floating palettes, and windows completely).</li>
+                        <li>Hold down <strong><code>CTRL</code></strong> whenever you genuinely want to drag a locked panel temporarily without unlocking the setting globally.</li>
+                    </ul>
+
+                    <h2>3. Restore Your Clean Setup Anytime in One Click</h2>
+                    <p>If your interface ever gets cluttered, click the Workspace gear icon and switch briefly to <em>3D Basics</em> and right back to your saved workspace—every panel snaps instantly back into place.</p>
+
+                    <blockquote>Pro Tip: Turn on <strong>Automatically save workspace changes</strong> inside <em>Workspace Settings</em> only after perfecting your layout, or leave it off to prevent accidental messes from saving permanently.</blockquote>
+                `
+            },
+            {
+                slug: "how-to-use-spell-check-and-find-replace-across-entire-drawings",
+                title: "How to Catch Typos and Update Room Names Across All Sheets With FIND and SPELL",
+                category: "Drafting Productivity",
+                readTime: "4 min read",
+                date: "August 31, 2026",
+                summary: "Eliminate embarrassing typos on permit plans and batch-rename outdated room labels or sheet notes across every layout tab simultaneously using FIND and SPELL.",
+                content: `
+                    <h2>Final Quality Control Before Sending Permit Sets to Print</h2>
+                    <p>Nothing undermines an otherwise immaculate engineering drawing faster than a misspelled room label on Sheet <code>A-101</code> or outdated concrete strength notes copied across twelve details. AutoCAD includes fast global proofreading tools built specifically for final checks.</p>
+
+                    <h2>1. Batch-Update Notes Everywhere With <code>FIND</code></h2>
+                    <p>Whenever a client renames a room or updates a concrete specification from <code>3000 PSI</code> to <code>4000 PSI</code> across the entire project:</p>
+                    <ol>
+                        <li>Type <strong><code>FIND</code></strong> in the command line and press Enter.</li>
+                        <li>Enter the outdated phrase in <em>Find what</em> and the updated wording in <em>Replace with</em>.</li>
+                        <li>Set <em>Search</em> to <strong>Entire drawing</strong> (it scans Model Space, Paper Space layouts, MLeaders, tables, and block attributes automatically).</li>
+                        <li>Click <strong>Replace All</strong> to update every occurrence cleanly in under a second.</li>
+                    </ol>
+
+                    <h2>2. Run Full-Set Spell Checking (<code>SPELL</code>)</h2>
+                    <ol>
+                        <li>Type <strong><code>SP</code></strong> (for <code>SPELL</code>) and press Enter.</li>
+                        <li>Choose <strong>Entire drawing</strong> under <em>Where to check</em> and click <strong>Start</strong>.</li>
+                        <li>AutoCAD highlights every suspected typo directly on screen—click <strong>Change</strong> to fix it or <strong>Add to Dictionary</strong> for legitimate structural abbreviations like <code>THK</code>, <code>OC</code>, or <code>TYP</code>.</li>
+                    </ol>
+
+                    <blockquote>Pro Tip: Always run a quick <code>FIND</code> pass for placeholder words like <code>TBD</code>, <code>XXX</code>, or <code>CHECK</code> immediately before plotting your final PDF permit package.</blockquote>
+                `
             }
 
         ];
