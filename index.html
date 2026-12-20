@@ -114,11 +114,20 @@
                 </div>
             </a>
 
-            <div class="hidden xl:flex items-center gap-4">
-                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/50 text-xs text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span id="total-count-badge">14 Free Assets</span>
-                </div>
+            <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/50 text-xs text-slate-300 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="total-count-badge">16 Free Assets</span>
+    </div>
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-sky-500/30 text-xs text-sky-300 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span id="models-count-badge">6 Free 3D</span>
+    </div>
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-amber-500/30 text-xs text-amber-300 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="cadtips-count-badge">18 CAD Tips</span>
+    </div>
+</div>
                 <a href="#library-dwg" id="nav-library" onclick="navigateToSection('library-dwg', 'library-dwg'); return false;" class="text-sm font-medium text-slate-300 hover:text-accent-blue transition-colors">Free DWG</a>
                 <a href="#library-models" id="nav-models" onclick="navigateToSection('library-models', 'library-models'); return false;" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Free 3D Models</a>
                 <a href="?page=pdf-to-dwg" id="nav-pdf-to-dwg" onclick="openPdfConverterSubpage(); return false;" class="text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5">
@@ -4595,24 +4604,38 @@ tags: ["Heavy Trucks CAD Blocks", "Buses and Trailers DWG", "Construction Machin
 
         // ================= CATEGORY FILTERS & 2-BLOCK GRIDS =================
         function updateAllCounters(dwgCount, modCount) {
-            const totalFiltered = dwgCount + modCount;
-            const totalAll = dwgDatabase.length + modelsDatabase.length;
-            const totalBadge = document.getElementById('total-count-badge');
-            if (totalBadge) {
-                totalBadge.textContent = searchQuery.trim()
-                    ? `${totalFiltered} Matching Assets`
-                    : `${totalAll} Free Assets`;
-            }
-            const heroDwg = document.getElementById('hero-dwg-count');
-            const heroMod = document.getElementById('hero-models-count');
-            if (heroDwg) heroDwg.textContent = dwgCount;
-            if (heroMod) heroMod.textContent = modCount;
+    const totalFiltered = dwgCount + modCount;
+    const totalAll = dwgDatabase.length + modelsDatabase.length;
 
-            const mobDwg = document.getElementById('mobile-dwg-badge');
-            const mobMod = document.getElementById('mobile-models-badge');
-            if (mobDwg) mobDwg.textContent = dwgDatabase.length;
-            if (mobMod) mobMod.textContent = modelsDatabase.length;
-        }
+    const totalBadge = document.getElementById('total-count-badge');
+    if (totalBadge) {
+        totalBadge.textContent = searchQuery.trim()
+            ? `${totalFiltered} Matching Assets`
+            : `${totalAll} Free Assets`;
+    }
+
+    const modelsBadge = document.getElementById('models-count-badge');
+    if (modelsBadge) {
+        modelsBadge.textContent = searchQuery.trim()
+            ? `${modCount} Free 3D`
+            : `${modelsDatabase.length} Free 3D`;
+    }
+
+    const cadTipsBadge = document.getElementById('cadtips-count-badge');
+    if (cadTipsBadge) {
+        cadTipsBadge.textContent = `${blogArticlesDatabase.length} CAD Tips`;
+    }
+
+    const heroDwg = document.getElementById('hero-dwg-count');
+    const heroMod = document.getElementById('hero-models-count');
+    if (heroDwg) heroDwg.textContent = dwgCount;
+    if (heroMod) heroMod.textContent = modCount;
+
+    const mobDwg = document.getElementById('mobile-dwg-badge');
+    const mobMod = document.getElementById('mobile-models-badge');
+    if (mobDwg) mobDwg.textContent = dwgDatabase.length;
+    if (mobMod) mobMod.textContent = modelsDatabase.length;
+}
 
         function renderCategoryFilters() {
             const container = document.getElementById('category-filters');
