@@ -4604,14 +4604,11 @@ tags: ["Heavy Trucks CAD Blocks", "Buses and Trailers DWG", "Construction Machin
 
         // ================= CATEGORY FILTERS & 2-BLOCK GRIDS =================
         function updateAllCounters(dwgCount, modCount) {
-    const totalFiltered = dwgCount + modCount;
-    const totalAll = dwgDatabase.length + modelsDatabase.length;
-
     const totalBadge = document.getElementById('total-count-badge');
     if (totalBadge) {
         totalBadge.textContent = searchQuery.trim()
-            ? `${totalFiltered} Matching Assets`
-            : `${totalAll} Free CAD`;
+            ? `${dwgCount} Free CAD`
+            : `${dwgDatabase.length} Free CAD`;
     }
 
     const modelsBadge = document.getElementById('models-count-badge');
