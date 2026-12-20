@@ -1,753 +1,689 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Main Repository & Home -->
   <url>
     <loc>https://freedwg.net/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <!-- Primary Tools & Informational Pages -->
   <url>
     <loc>https://freedwg.net/?page=pdf-to-dwg</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?page=about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?page=contact</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?page=privacy</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?page=terms</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
+
+  <!-- Library Section Anchors -->
   <url>
     <loc>https://freedwg.net/#library-dwg</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://freedwg.net/#library-models</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://freedwg.net/#cad-shortcuts</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://freedwg.net/#cad-tips</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/#cad-practice</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+
+  <!-- CAD Tips & Engineering Knowledge Base Articles (66 Articles) -->
   <url>
     <loc>https://freedwg.net/?article=purge-heavy-autocad-dwg</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-06-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?article=commercial-layer-management-standards</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-06-14</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?article=creating-custom-dynamic-blocks</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-06-16</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?article=fix-almost-any-autocad-problem</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-06-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?article=mastering-annotative-scaling-and-paper-space-viewports</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-06-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=1</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=2</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=3</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=4</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=5</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=6</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=7</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=8</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=9</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=10</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=11</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=12</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=13</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=14</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=15</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=16</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=17</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=18</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=19</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=20</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=21</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=22</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=23</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=24</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=25</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=26</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=27</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=28</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=29</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freedwg.net/?dwg=30</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=31</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=managing-external-references-xrefs-for-team-coordination</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=32</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=ctb-vs-stb-plot-styles-and-lineweight-hierarchy</loc>
+    <lastmod>2026-06-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=33</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=automating-title-blocks-and-sheet-sets-in-autocad</loc>
+    <lastmod>2026-06-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=34</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=automated-quantity-takeoffs-with-autocad-data-extraction</loc>
+    <lastmod>2026-06-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=35</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=converting-3d-autocad-models-to-2d-drawings-flatshot</loc>
+    <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=36</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=customizing-autocad-command-aliases-and-autolisp-routines</loc>
+    <lastmod>2026-06-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=37</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=converting-pdf-blueprints-to-editable-dwg-files</loc>
+    <lastmod>2026-06-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=38</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-dynamic-blocks-and-visibility-states</loc>
+    <lastmod>2026-06-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=39</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-layer-states-filters-and-viewport-overrides</loc>
+    <lastmod>2026-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=40</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-hatching-boundary-gaps-and-presentation-plans</loc>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=41</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=working-with-angled-plans-ucs-plan-and-dview-twist</loc>
+    <lastmod>2026-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=42</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-dimension-styles-and-multileaders</loc>
+    <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=43</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-object-snaps-and-polar-tracking</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=44</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=building-a-bulletproof-autocad-drawing-template-dwt</loc>
+    <lastmod>2026-07-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=45</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-selection-tools-qselect-and-isolateobjects</loc>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=46</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-associative-arrays-rectangular-polar-path</loc>
+    <lastmod>2026-07-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=47</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=cleaning-messy-linework-pedit-join-overkill-and-boundary</loc>
+    <lastmod>2026-07-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=48</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=mastering-autocad-clipboard-matchprop-copybase-pasteorig</loc>
+    <lastmod>2026-07-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=49</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-dashed-and-hidden-linetype-scales-in-autocad</loc>
+    <lastmod>2026-07-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=50</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fast-2d-floor-plan-drafting-with-xline-offset-fillet-and-trim</loc>
+    <lastmod>2026-07-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=51</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=aligning-and-scaling-floor-plans-and-images-with-align</loc>
+    <lastmod>2026-07-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=52</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=comparing-drawing-revisions-with-autocad-dwg-compare</loc>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=53</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=organizing-reusable-blocks-with-tool-palettes-and-designcenter</loc>
+    <lastmod>2026-07-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=54</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=automating-repetitive-tasks-with-autocad-action-recorder</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=55</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=using-wipeout-and-background-masks-for-clean-autocad-drawings</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=56</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=automating-room-area-tags-with-autocad-fields-and-tables</loc>
+    <lastmod>2026-07-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=57</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-non-coplanar-lines-and-z-elevation-errors-in-autocad</loc>
+    <lastmod>2026-07-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=58</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-dialog-boxes-and-delete-key-in-autocad</loc>
+    <lastmod>2026-07-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=59</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-autocad-lag-freezing-and-slow-performance</loc>
+    <lastmod>2026-07-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=60</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=recovering-crashed-or-lost-autocad-drawings-bak-sv-recovery</loc>
+    <lastmod>2026-07-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=61</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-blurry-oversized-or-garbled-autocad-pdf-exports</loc>
+    <lastmod>2026-07-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=62</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-proxy-objects-aec-bloat-and-dwg-version-errors</loc>
+    <lastmod>2026-07-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=63</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-text-boxes-and-garbled-fonts-in-autocad</loc>
+    <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=64</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-frozen-blank-or-missing-autocad-viewports</loc>
+    <lastmod>2026-07-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=65</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-autocad-drawings-that-print-in-color-instead-of-monochrome</loc>
+    <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=66</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-zoom-extents-shrinking-drawings-to-a-dot</loc>
+    <lastmod>2026-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=67</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-tilted-crosshairs-and-rotated-views-in-autocad</loc>
+    <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=68</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-broken-or-slow-copy-paste-in-autocad</loc>
+    <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=69</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-read-only-dwg-and-drawing-in-use-lock-files</loc>
+    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=70</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-disappearing-crosshairs-and-cursor-glitches-in-autocad</loc>
+    <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=71</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-ribbon-command-line-and-toolbars-in-autocad</loc>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=72</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-middle-mouse-button-pan-and-zoom-issues-in-autocad</loc>
+    <lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=73</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-jagged-circles-and-faceted-arcs-in-autocad</loc>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=74</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-uneditable-objects-locked-layers-and-unexplodable-blocks</loc>
+    <lastmod>2026-08-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=75</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-plotters-and-cut-off-margins-in-autocad</loc>
+    <lastmod>2026-08-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=76</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-wrong-dimension-scale-arrows-and-units-in-autocad</loc>
+    <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=77</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-images-blank-underlays-and-frames-in-autocad</loc>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=78</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-dynamic-block-grips-and-wrong-insertion-scale</loc>
+    <lastmod>2026-08-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=79</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-missing-shx-fonts-and-question-mark-text-in-autocad</loc>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=80</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-slow-object-snaps-and-magnetic-cursor-lag-in-autocad</loc>
+    <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=81</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-hatch-pattern-scale-solid-black-fills-in-autocad</loc>
+    <lastmod>2026-08-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=82</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-messed-up-layout-tabs-and-recovering-deleted-sheets</loc>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=83</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-mleader-arrow-size-and-dogleg-alignment-in-autocad</loc>
+    <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=84</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-divide-and-measure-for-even-spacing-in-autocad</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=85</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-rotate-objects-precisely-using-reference-angle-in-autocad</loc>
+    <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=86</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-accidental-double-clicks-and-pickadd-selection-issues</loc>
+    <lastmod>2026-08-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=87</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-calculate-roof-slopes-and-areas-using-list-and-area</loc>
+    <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=88</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-slow-startup-and-trimming-unnecessary-templates-in-autocad</loc>
+    <lastmod>2026-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=89</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-quick-calc-and-inline-math-in-autocad</loc>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=90</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-accidental-3d-orbiting-and-locking-2d-top-view</loc>
+    <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=91</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-export-clean-dwf-and-share-read-only-drawings-safely</loc>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=92</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-fix-slow-xref-reloading-and-overlay-vs-attachment</loc>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=93</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-boundary-command-for-instant-closed-polylines</loc>
+    <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=94</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-messed-up-viewports-scale-locking-and-vplayer</loc>
+    <lastmod>2026-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=95</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-chspace-to-move-objects-between-model-and-paper-space</loc>
+    <lastmod>2026-08-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=96</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-unwanted-lineweight-thickness-on-screen-with-lwt</loc>
+    <lastmod>2026-08-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=97</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-extrim-to-trim-everything-outside-a-boundary</loc>
+    <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=98</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-messed-up-text-mirroring-with-mirrtext</loc>
+    <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=99</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-tcount-to-number-parking-slots-and-doors-automatically</loc>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=100</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-messed-up-hatch-boundaries-and-self-intersecting-warnings</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=101</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-quick-properties-without-cluttering-your-screen</loc>
+    <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=102</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=fixing-messed-up-workspace-icons-and-saving-custom-workspaces</loc>
+    <lastmod>2026-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freedwg.net/?dwg=103</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://freedwg.net/?article=how-to-use-spell-check-and-find-replace-across-entire-drawings</loc>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Free 3D Models (IDs 3001 - 3006) -->
   <url>
     <loc>https://freedwg.net/?model=3001</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?model=3002</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?model=3003</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?model=3004</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?model=3005</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freedwg.net/?model=3006</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Free DWG Blocks (IDs 1 - 103) -->
+  <url><loc>https://freedwg.net/?dwg=1</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=2</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=3</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=4</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=5</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=6</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=7</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=8</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=9</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=10</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=11</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=12</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=13</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=14</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=15</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=16</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=17</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=18</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=19</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=20</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=21</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=22</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=23</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=24</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=25</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=26</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=27</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=28</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=29</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=30</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=31</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=32</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=33</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=34</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=35</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=36</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=37</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=38</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=39</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=40</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=41</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=42</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=43</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=44</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=45</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=46</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=47</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=48</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=49</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=50</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=51</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=52</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=53</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=54</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=55</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=56</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=57</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=58</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=59</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=60</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=61</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=62</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=63</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=64</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=65</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=66</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=67</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=68</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=69</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=70</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=71</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=72</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=73</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=74</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=75</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=76</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=77</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=78</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=79</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=80</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=81</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=82</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=83</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=84</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=85</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=86</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=87</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=88</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=89</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=90</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=91</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=92</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=93</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=94</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=95</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=96</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=97</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=98</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=99</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=100</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=101</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=102</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freedwg.net/?dwg=103</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
 </urlset>
